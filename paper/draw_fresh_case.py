@@ -8,12 +8,12 @@ import json
 import zipfile
 from pathlib import Path
 
-import matplotlib
-
-matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+from matplotlib.lines import Line2D
 from matplotlib.patches import Rectangle
 from PIL import Image
+
+from figure_style import HIGHLIGHT, INK, MUTED, RULE, TEXT_WIDTH, save
 
 HERE = Path(__file__).resolve().parent
 DATA = HERE / "evidence"
@@ -88,12 +88,12 @@ def main(archive):
                 return source.convert("RGB").crop(crop)
 
         imgs = [read(d) for d in digests]
-    fig, axes = plt.subplots(1, 3, figsize=(7.0, 2.15))
-    fig.subplots_adjust(left=0.03, right=0.98, top=0.88, bottom=0.19, wspace=0.05)
-    titles = ("Earlier reference", "Target retained", "Target removed")
+    fig, axes = plt.subplots(1, 3, figsize=(TEXT_WIDTH, 1.42))
+    fig.subplots_adjust(left=0.005, right=0.995, top=0.86, bottom=0.17, wspace=0.03)
+    titles = ("Earlier image with the box", "Revisit, object kept", "Revisit, object removed")
     for i, (ax, im, title) in enumerate(zip(axes, imgs, titles)):
-        ax.imshow(im, interpolation="nearest")
-        ax.set_title(title, fontsize=9, pad=2.5)
+        ax.imshow(im, interpolation="none")
+        ax.set_title(title, fontsize=8, pad=2.5)
         ax.set_xticks([])
         ax.set_yticks([])
         if i == 0:
@@ -103,22 +103,22 @@ def main(archive):
                     right - left,
                     bottom - top,
                     fill=False,
-                    edgecolor="#ffdf5a",
-                    lw=1.55,
+                    edgecolor=HIGHLIGHT,
+                    lw=1.4,
                 )
             )
         for spine in ax.spines.values():
-            spine.set_color("#9dabad")
+            spine.set_color(RULE)
             spine.set_linewidth(0.5)
-    fig.text(
-        0.5,
-        0.04,
-        f"{p['arrangement']}   ·   {p['engine']}   ·   {p['level']} / {p['stop']}   ·   {p['placement']} blocker",
-        ha="center",
-        fontsize=8,
-    )
-    fig.savefig(HERE / "figures/fresh-matched-pair.png", dpi=220, facecolor="white")
-    plt.close(fig)
+    if digests[1] != digests[2]:
+        raise ValueError("The figure states that the two revisits are identical")
+    x0 = axes[1].get_position().x0
+    x1 = axes[2].get_position().x1
+    y = axes[1].get_position().y0 - 0.035
+    fig.add_artist(Line2D([x0, x0, x1, x1], [y + 0.03, y, y, y + 0.03], color=MUTED, lw=0.7))
+    fig.text((x0 + x1) / 2, y - 0.025, "The two revisit images are identical, pixel for pixel",
+             ha="center", va="top", fontsize=7.5, color=INK)
+    save(fig, "fresh-matched-pair.pdf")
     record = {
         "selection_rank": rank(entry)[0],
         "pair": p,

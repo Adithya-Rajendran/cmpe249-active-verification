@@ -1,0 +1,7 @@
+Source: runs/2026-11-20-still-verifier/infer-main.log
+Source sha256: a9420ec540ba413fcff90f8ca235f489922a5d073ef85b02419601e1b9c7f9c9
+Batch setting (runs/2026-11-20-still-verifier/batch-place.json): batch_size 1
+Exact lines (line number: text):
+2:main: 1192 unique scene queries, 958 valid places
+5:main place 1/958 cases, 0.9s
+35:main place 958/958 cases, 210.3s

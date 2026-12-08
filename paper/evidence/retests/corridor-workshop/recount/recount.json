@@ -1,0 +1,2770 @@
+{
+ "checks": [
+  {
+   "check": "corridor: local packet image sha256 equals cases.json",
+   "ok": true,
+   "detail": "mismatches=0"
+  },
+  {
+   "check": "corridor: all images 1200x675",
+   "ok": true,
+   "detail": "{(1200, 675): 384}"
+  },
+  {
+   "check": "corridor: alias grouping same with raw pixel box",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "corridor: my alias map equals aliases-corridor.json",
+   "ok": true,
+   "detail": "mine distinct=168, theirs distinct=168, diff ids=[]"
+  },
+  {
+   "check": "corridor: manifest ids = my representatives",
+   "ok": true,
+   "detail": "manifest rows=168, my distinct=168"
+  },
+  {
+   "check": "corridor: manifest boxes equal prepare.py conversion",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "corridor: anchor keys = representatives",
+   "ok": true,
+   "detail": "anchors=168"
+  },
+  {
+   "check": "corridor: probability binding count = rows",
+   "ok": true,
+   "detail": "count=91 rows=91"
+  },
+  {
+   "check": "corridor: place rows exactly the reps with a valid crop",
+   "ok": true,
+   "detail": "rows=91 valid crops=91 extra=[] missing=[]"
+  },
+  {
+   "check": "corridor: decision ids = case ids",
+   "ok": true,
+   "detail": "192"
+  },
+  {
+   "check": "corridor: 3 methods per id",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "corridor: truth/engine/layout/state consistent across 3 rows",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "corridor: state suffix agrees with truth",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "workshop: local packet image sha256 equals cases.json",
+   "ok": true,
+   "detail": "mismatches=0"
+  },
+  {
+   "check": "workshop: all images 1200x675",
+   "ok": true,
+   "detail": "{(1200, 675): 640}"
+  },
+  {
+   "check": "workshop: alias grouping same with raw pixel box",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "workshop: my alias map equals aliases-workshop.json",
+   "ok": true,
+   "detail": "mine distinct=280, theirs distinct=280, diff ids=[]"
+  },
+  {
+   "check": "workshop: manifest ids = my representatives",
+   "ok": true,
+   "detail": "manifest rows=280, my distinct=280"
+  },
+  {
+   "check": "workshop: manifest boxes equal prepare.py conversion",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "workshop: anchor keys = representatives",
+   "ok": true,
+   "detail": "anchors=280"
+  },
+  {
+   "check": "workshop: probability binding count = rows",
+   "ok": true,
+   "detail": "count=160 rows=160"
+  },
+  {
+   "check": "workshop: place rows exactly the reps with a valid crop",
+   "ok": true,
+   "detail": "rows=160 valid crops=160 extra=[] missing=[]"
+  },
+  {
+   "check": "workshop: decision ids = case ids",
+   "ok": true,
+   "detail": "320"
+  },
+  {
+   "check": "workshop: 3 methods per id",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "workshop: truth/engine/layout/state consistent across 3 rows",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "workshop: state suffix agrees with truth",
+   "ok": true,
+   "detail": "[]"
+  }
+ ],
+ "all_checks_ok": true,
+ "threshold": 0.00071,
+ "pi3_min": 0.3,
+ "band": "partly repeats",
+ "counts": {
+  "pooled": {
+   "n": 512,
+   "removed": 256,
+   "retained": 256,
+   "pair": {
+    "detected": 120,
+    "false_deletions": 0
+   },
+   "still_place_nogate": {
+    "detected": 122,
+    "false_deletions": 0
+   },
+   "baseline_200": {
+    "detected": 126,
+    "false_deletions": 5
+   },
+   "geometry": {
+    "detected": 120,
+    "false_deletions": 9
+   },
+   "vggt_qwen": {
+    "detected": 133,
+    "false_deletions": 16
+   },
+   "gate_pass": {
+    "removed": 133,
+    "retained": 102
+   },
+   "no_crop_queries": 261,
+   "distinct_inputs": 448,
+   "no_crop_distinct_inputs": 197,
+   "gate_pass_no_crop": 23,
+   "gate_pass_retained_with_crop": 91,
+   "gate_pass_removed_with_crop": 121,
+   "gate_fail_with_crop": 39,
+   "identical_pairs": 64,
+   "identical_pairs_any_pair_removed": 0,
+   "identical_pairs_any_still_removed": 0,
+   "identical_pairs_both_withheld": 64
+  },
+  "corridor": {
+   "n": 192,
+   "removed": 96,
+   "retained": 96,
+   "pair": {
+    "detected": 40,
+    "false_deletions": 0
+   },
+   "still_place_nogate": {
+    "detected": 42,
+    "false_deletions": 0
+   },
+   "baseline_200": {
+    "detected": 46,
+    "false_deletions": 5
+   },
+   "geometry": {
+    "detected": 41,
+    "false_deletions": 1
+   },
+   "vggt_qwen": {
+    "detected": 53,
+    "false_deletions": 10
+   },
+   "gate_pass": {
+    "removed": 53,
+    "retained": 46
+   },
+   "no_crop_queries": 101,
+   "distinct_inputs": 168,
+   "no_crop_distinct_inputs": 77,
+   "gate_pass_no_crop": 23,
+   "gate_pass_retained_with_crop": 35,
+   "gate_pass_removed_with_crop": 41,
+   "gate_fail_with_crop": 15,
+   "identical_pairs": 24,
+   "identical_pairs_any_pair_removed": 0,
+   "identical_pairs_any_still_removed": 0,
+   "identical_pairs_both_withheld": 24
+  },
+  "workshop": {
+   "n": 320,
+   "removed": 160,
+   "retained": 160,
+   "pair": {
+    "detected": 80,
+    "false_deletions": 0
+   },
+   "still_place_nogate": {
+    "detected": 80,
+    "false_deletions": 0
+   },
+   "baseline_200": {
+    "detected": 80,
+    "false_deletions": 0
+   },
+   "geometry": {
+    "detected": 79,
+    "false_deletions": 8
+   },
+   "vggt_qwen": {
+    "detected": 80,
+    "false_deletions": 6
+   },
+   "gate_pass": {
+    "removed": 80,
+    "retained": 56
+   },
+   "no_crop_queries": 160,
+   "distinct_inputs": 280,
+   "no_crop_distinct_inputs": 120,
+   "gate_pass_no_crop": 0,
+   "gate_pass_retained_with_crop": 56,
+   "gate_pass_removed_with_crop": 80,
+   "gate_fail_with_crop": 24,
+   "identical_pairs": 40,
+   "identical_pairs_any_pair_removed": 0,
+   "identical_pairs_any_still_removed": 0,
+   "identical_pairs_both_withheld": 40
+  },
+  "isaac": {
+   "n": 256,
+   "removed": 128,
+   "retained": 128,
+   "pair": {
+    "detected": 64,
+    "false_deletions": 0
+   },
+   "still_place_nogate": {
+    "detected": 64,
+    "false_deletions": 0
+   },
+   "baseline_200": {
+    "detected": 68,
+    "false_deletions": 4
+   },
+   "geometry": {
+    "detected": 64,
+    "false_deletions": 3
+   },
+   "vggt_qwen": {
+    "detected": 66,
+    "false_deletions": 7
+   },
+   "gate_pass": {
+    "removed": 66,
+    "retained": 49
+   },
+   "no_crop_queries": 128,
+   "distinct_inputs": 256,
+   "no_crop_distinct_inputs": 128,
+   "gate_pass_no_crop": 5,
+   "gate_pass_retained_with_crop": 46,
+   "gate_pass_removed_with_crop": 64,
+   "gate_fail_with_crop": 18,
+   "identical_pairs": 0,
+   "identical_pairs_any_pair_removed": 0,
+   "identical_pairs_any_still_removed": 0,
+   "identical_pairs_both_withheld": 0
+  },
+  "mujoco": {
+   "n": 256,
+   "removed": 128,
+   "retained": 128,
+   "pair": {
+    "detected": 56,
+    "false_deletions": 0
+   },
+   "still_place_nogate": {
+    "detected": 58,
+    "false_deletions": 0
+   },
+   "baseline_200": {
+    "detected": 58,
+    "false_deletions": 1
+   },
+   "geometry": {
+    "detected": 56,
+    "false_deletions": 6
+   },
+   "vggt_qwen": {
+    "detected": 67,
+    "false_deletions": 9
+   },
+   "gate_pass": {
+    "removed": 67,
+    "retained": 53
+   },
+   "no_crop_queries": 133,
+   "distinct_inputs": 192,
+   "no_crop_distinct_inputs": 69,
+   "gate_pass_no_crop": 18,
+   "gate_pass_retained_with_crop": 45,
+   "gate_pass_removed_with_crop": 57,
+   "gate_fail_with_crop": 21,
+   "identical_pairs": 64,
+   "identical_pairs_any_pair_removed": 0,
+   "identical_pairs_any_still_removed": 0,
+   "identical_pairs_both_withheld": 64
+  },
+  "corridor/isaac": {
+   "n": 96,
+   "removed": 48,
+   "retained": 48,
+   "pair": {
+    "detected": 24,
+    "false_deletions": 0
+   },
+   "still_place_nogate": {
+    "detected": 24,
+    "false_deletions": 0
+   },
+   "baseline_200": {
+    "detected": 28,
+    "false_deletions": 4
+   },
+   "geometry": {
+    "detected": 24,
+    "false_deletions": 0
+   },
+   "vggt_qwen": {
+    "detected": 26,
+    "false_deletions": 3
+   },
+   "gate_pass": {
+    "removed": 26,
+    "retained": 21
+   },
+   "no_crop_queries": 48,
+   "distinct_inputs": 96,
+   "no_crop_distinct_inputs": 48,
+   "gate_pass_no_crop": 5,
+   "gate_pass_retained_with_crop": 18,
+   "gate_pass_removed_with_crop": 24,
+   "gate_fail_with_crop": 6,
+   "identical_pairs": 0,
+   "identical_pairs_any_pair_removed": 0,
+   "identical_pairs_any_still_removed": 0,
+   "identical_pairs_both_withheld": 0
+  },
+  "corridor/mujoco": {
+   "n": 96,
+   "removed": 48,
+   "retained": 48,
+   "pair": {
+    "detected": 16,
+    "false_deletions": 0
+   },
+   "still_place_nogate": {
+    "detected": 18,
+    "false_deletions": 0
+   },
+   "baseline_200": {
+    "detected": 18,
+    "false_deletions": 1
+   },
+   "geometry": {
+    "detected": 17,
+    "false_deletions": 1
+   },
+   "vggt_qwen": {
+    "detected": 27,
+    "false_deletions": 7
+   },
+   "gate_pass": {
+    "removed": 27,
+    "retained": 25
+   },
+   "no_crop_queries": 53,
+   "distinct_inputs": 72,
+   "no_crop_distinct_inputs": 29,
+   "gate_pass_no_crop": 18,
+   "gate_pass_retained_with_crop": 17,
+   "gate_pass_removed_with_crop": 17,
+   "gate_fail_with_crop": 9,
+   "identical_pairs": 24,
+   "identical_pairs_any_pair_removed": 0,
+   "identical_pairs_any_still_removed": 0,
+   "identical_pairs_both_withheld": 24
+  },
+  "workshop/isaac": {
+   "n": 160,
+   "removed": 80,
+   "retained": 80,
+   "pair": {
+    "detected": 40,
+    "false_deletions": 0
+   },
+   "still_place_nogate": {
+    "detected": 40,
+    "false_deletions": 0
+   },
+   "baseline_200": {
+    "detected": 40,
+    "false_deletions": 0
+   },
+   "geometry": {
+    "detected": 40,
+    "false_deletions": 3
+   },
+   "vggt_qwen": {
+    "detected": 40,
+    "false_deletions": 4
+   },
+   "gate_pass": {
+    "removed": 40,
+    "retained": 28
+   },
+   "no_crop_queries": 80,
+   "distinct_inputs": 160,
+   "no_crop_distinct_inputs": 80,
+   "gate_pass_no_crop": 0,
+   "gate_pass_retained_with_crop": 28,
+   "gate_pass_removed_with_crop": 40,
+   "gate_fail_with_crop": 12,
+   "identical_pairs": 0,
+   "identical_pairs_any_pair_removed": 0,
+   "identical_pairs_any_still_removed": 0,
+   "identical_pairs_both_withheld": 0
+  },
+  "workshop/mujoco": {
+   "n": 160,
+   "removed": 80,
+   "retained": 80,
+   "pair": {
+    "detected": 40,
+    "false_deletions": 0
+   },
+   "still_place_nogate": {
+    "detected": 40,
+    "false_deletions": 0
+   },
+   "baseline_200": {
+    "detected": 40,
+    "false_deletions": 0
+   },
+   "geometry": {
+    "detected": 39,
+    "false_deletions": 5
+   },
+   "vggt_qwen": {
+    "detected": 40,
+    "false_deletions": 2
+   },
+   "gate_pass": {
+    "removed": 40,
+    "retained": 28
+   },
+   "no_crop_queries": 80,
+   "distinct_inputs": 120,
+   "no_crop_distinct_inputs": 40,
+   "gate_pass_no_crop": 0,
+   "gate_pass_retained_with_crop": 28,
+   "gate_pass_removed_with_crop": 40,
+   "gate_fail_with_crop": 12,
+   "identical_pairs": 40,
+   "identical_pairs_any_pair_removed": 0,
+   "identical_pairs_any_still_removed": 0,
+   "identical_pairs_both_withheld": 40
+  },
+  "layout/COR01": {
+   "n": 64,
+   "removed": 32,
+   "retained": 32,
+   "pair": {
+    "detected": 15,
+    "false_deletions": 0
+   },
+   "still_place_nogate": {
+    "detected": 15,
+    "false_deletions": 0
+   },
+   "baseline_200": {
+    "detected": 14,
+    "false_deletions": 0
+   },
+   "geometry": {
+    "detected": 16,
+    "false_deletions": 0
+   },
+   "vggt_qwen": {
+    "detected": 17,
+    "false_deletions": 1
+   },
+   "gate_pass": {
+    "removed": 17,
+    "retained": 8
+   },
+   "no_crop_queries": 33,
+   "distinct_inputs": 56,
+   "no_crop_distinct_inputs": 25,
+   "gate_pass_no_crop": 3,
+   "gate_pass_retained_with_crop": 7,
+   "gate_pass_removed_with_crop": 15,
+   "gate_fail_with_crop": 9,
+   "identical_pairs": 8,
+   "identical_pairs_any_pair_removed": 0,
+   "identical_pairs_any_still_removed": 0,
+   "identical_pairs_both_withheld": 8
+  },
+  "layout/COR01/corridor": {
+   "n": 24,
+   "removed": 12,
+   "retained": 12,
+   "pair": {
+    "detected": 5,
+    "false_deletions": 0
+   },
+   "still_place_nogate": {
+    "detected": 5,
+    "false_deletions": 0
+   },
+   "baseline_200": {
+    "detected": 4,
+    "false_deletions": 0
+   },
+   "geometry": {
+    "detected": 6,
+    "false_deletions": 0
+   },
+   "vggt_qwen": {
+    "detected": 7,
+    "false_deletions": 1
+   },
+   "gate_pass": {
+    "removed": 7,
+    "retained": 2
+   },
+   "no_crop_queries": 13,
+   "distinct_inputs": 21,
+   "no_crop_distinct_inputs": 10,
+   "gate_pass_no_crop": 3,
+   "gate_pass_retained_with_crop": 1,
+   "gate_pass_removed_with_crop": 5,
+   "gate_fail_with_crop": 5,
+   "identical_pairs": 3,
+   "identical_pairs_any_pair_removed": 0,
+   "identical_pairs_any_still_removed": 0,
+   "identical_pairs_both_withheld": 3
+  },
+  "layout/COR01/workshop": {
+   "n": 40,
+   "removed": 20,
+   "retained": 20,
+   "pair": {
+    "detected": 10,
+    "false_deletions": 0
+   },
+   "still_place_nogate": {
+    "detected": 10,
+    "false_deletions": 0
+   },
+   "baseline_200": {
+    "detected": 10,
+    "false_deletions": 0
+   },
+   "geometry": {
+    "detected": 10,
+    "false_deletions": 0
+   },
+   "vggt_qwen": {
+    "detected": 10,
+    "false_deletions": 0
+   },
+   "gate_pass": {
+    "removed": 10,
+    "retained": 6
+   },
+   "no_crop_queries": 20,
+   "distinct_inputs": 35,
+   "no_crop_distinct_inputs": 15,
+   "gate_pass_no_crop": 0,
+   "gate_pass_retained_with_crop": 6,
+   "gate_pass_removed_with_crop": 10,
+   "gate_fail_with_crop": 4,
+   "identical_pairs": 5,
+   "identical_pairs_any_pair_removed": 0,
+   "identical_pairs_any_still_removed": 0,
+   "identical_pairs_both_withheld": 5
+  },
+  "layout/COR02": {
+   "n": 64,
+   "removed": 32,
+   "retained": 32,
+   "pair": {
+    "detected": 15,
+    "false_deletions": 0
+   },
+   "still_place_nogate": {
+    "detected": 16,
+    "false_deletions": 0
+   },
+   "baseline_200": {
+    "detected": 15,
+    "false_deletions": 0
+   },
+   "geometry": {
+    "detected": 15,
+    "false_deletions": 2
+   },
+   "vggt_qwen": {
+    "detected": 15,
+    "false_deletions": 0
+   },
+   "gate_pass": {
+    "removed": 15,
+    "retained": 16
+   },
+   "no_crop_queries": 32,
+   "distinct_inputs": 56,
+   "no_crop_distinct_inputs": 24,
+   "gate_pass_no_crop": 0,
+   "gate_pass_retained_with_crop": 16,
+   "gate_pass_removed_with_crop": 15,
+   "gate_fail_with_crop": 1,
+   "identical_pairs": 8,
+   "identical_pairs_any_pair_removed": 0,
+   "identical_pairs_any_still_removed": 0,
+   "identical_pairs_both_withheld": 8
+  },
+  "layout/COR02/corridor": {
+   "n": 24,
+   "removed": 12,
+   "retained": 12,
+   "pair": {
+    "detected": 5,
+    "false_deletions": 0
+   },
+   "still_place_nogate": {
+    "detected": 6,
+    "false_deletions": 0
+   },
+   "baseline_200": {
+    "detected": 5,
+    "false_deletions": 0
+   },
+   "geometry": {
+    "detected": 5,
+    "false_deletions": 1
+   },
+   "vggt_qwen": {
+    "detected": 5,
+    "false_deletions": 0
+   },
+   "gate_pass": {
+    "removed": 5,
+    "retained": 6
+   },
+   "no_crop_queries": 12,
+   "distinct_inputs": 21,
+   "no_crop_distinct_inputs": 9,
+   "gate_pass_no_crop": 0,
+   "gate_pass_retained_with_crop": 6,
+   "gate_pass_removed_with_crop": 5,
+   "gate_fail_with_crop": 1,
+   "identical_pairs": 3,
+   "identical_pairs_any_pair_removed": 0,
+   "identical_pairs_any_still_removed": 0,
+   "identical_pairs_both_withheld": 3
+  },
+  "layout/COR02/workshop": {
+   "n": 40,
+   "removed": 20,
+   "retained": 20,
+   "pair": {
+    "detected": 10,
+    "false_deletions": 0
+   },
+   "still_place_nogate": {
+    "detected": 10,
+    "false_deletions": 0
+   },
+   "baseline_200": {
+    "detected": 10,
+    "false_deletions": 0
+   },
+   "geometry": {
+    "detected": 10,
+    "false_deletions": 1
+   },
+   "vggt_qwen": {
+    "detected": 10,
+    "false_deletions": 0
+   },
+   "gate_pass": {
+    "removed": 10,
+    "retained": 10
+   },
+   "no_crop_queries": 20,
+   "distinct_inputs": 35,
+   "no_crop_distinct_inputs": 15,
+   "gate_pass_no_crop": 0,
+   "gate_pass_retained_with_crop": 10,
+   "gate_pass_removed_with_crop": 10,
+   "gate_fail_with_crop": 0,
+   "identical_pairs": 5,
+   "identical_pairs_any_pair_removed": 0,
+   "identical_pairs_any_still_removed": 0,
+   "identical_pairs_both_withheld": 5
+  },
+  "layout/COR03": {
+   "n": 64,
+   "removed": 32,
+   "retained": 32,
+   "pair": {
+    "detected": 15,
+    "false_deletions": 0
+   },
+   "still_place_nogate": {
+    "detected": 15,
+    "false_deletions": 0
+   },
+   "baseline_200": {
+    "detected": 16,
+    "false_deletions": 1
+   },
+   "geometry": {
+    "detected": 15,
+    "false_deletions": 1
+   },
+   "vggt_qwen": {
+    "detected": 16,
+    "false_deletions": 1
+   },
+   "gate_pass": {
+    "removed": 16,
+    "retained": 8
+   },
+   "no_crop_queries": 32,
+   "distinct_inputs": 56,
+   "no_crop_distinct_inputs": 24,
+   "gate_pass_no_crop": 2,
+   "gate_pass_retained_with_crop": 7,
+   "gate_pass_removed_with_crop": 15,
+   "gate_fail_with_crop": 10,
+   "identical_pairs": 8,
+   "identical_pairs_any_pair_removed": 0,
+   "identical_pairs_any_still_removed": 0,
+   "identical_pairs_both_withheld": 8
+  },
+  "layout/COR03/corridor": {
+   "n": 24,
+   "removed": 12,
+   "retained": 12,
+   "pair": {
+    "detected": 5,
+    "false_deletions": 0
+   },
+   "still_place_nogate": {
+    "detected": 5,
+    "false_deletions": 0
+   },
+   "baseline_200": {
+    "detected": 6,
+    "false_deletions": 1
+   },
+   "geometry": {
+    "detected": 5,
+    "false_deletions": 0
+   },
+   "vggt_qwen": {
+    "detected": 6,
+    "false_deletions": 1
+   },
+   "gate_pass": {
+    "removed": 6,
+    "retained": 5
+   },
+   "no_crop_queries": 12,
+   "distinct_inputs": 21,
+   "no_crop_distinct_inputs": 9,
+   "gate_pass_no_crop": 2,
+   "gate_pass_retained_with_crop": 4,
+   "gate_pass_removed_with_crop": 5,
+   "gate_fail_with_crop": 3,
+   "identical_pairs": 3,
+   "identical_pairs_any_pair_removed": 0,
+   "identical_pairs_any_still_removed": 0,
+   "identical_pairs_both_withheld": 3
+  },
+  "layout/COR03/workshop": {
+   "n": 40,
+   "removed": 20,
+   "retained": 20,
+   "pair": {
+    "detected": 10,
+    "false_deletions": 0
+   },
+   "still_place_nogate": {
+    "detected": 10,
+    "false_deletions": 0
+   },
+   "baseline_200": {
+    "detected": 10,
+    "false_deletions": 0
+   },
+   "geometry": {
+    "detected": 10,
+    "false_deletions": 1
+   },
+   "vggt_qwen": {
+    "detected": 10,
+    "false_deletions": 0
+   },
+   "gate_pass": {
+    "removed": 10,
+    "retained": 3
+   },
+   "no_crop_queries": 20,
+   "distinct_inputs": 35,
+   "no_crop_distinct_inputs": 15,
+   "gate_pass_no_crop": 0,
+   "gate_pass_retained_with_crop": 3,
+   "gate_pass_removed_with_crop": 10,
+   "gate_fail_with_crop": 7,
+   "identical_pairs": 5,
+   "identical_pairs_any_pair_removed": 0,
+   "identical_pairs_any_still_removed": 0,
+   "identical_pairs_both_withheld": 5
+  },
+  "layout/COR04": {
+   "n": 64,
+   "removed": 32,
+   "retained": 32,
+   "pair": {
+    "detected": 15,
+    "false_deletions": 0
+   },
+   "still_place_nogate": {
+    "detected": 15,
+    "false_deletions": 0
+   },
+   "baseline_200": {
+    "detected": 16,
+    "false_deletions": 1
+   },
+   "geometry": {
+    "detected": 14,
+    "false_deletions": 2
+   },
+   "vggt_qwen": {
+    "detected": 16,
+    "false_deletions": 5
+   },
+   "gate_pass": {
+    "removed": 16,
+    "retained": 16
+   },
+   "no_crop_queries": 34,
+   "distinct_inputs": 56,
+   "no_crop_distinct_inputs": 26,
+   "gate_pass_no_crop": 4,
+   "gate_pass_retained_with_crop": 13,
+   "gate_pass_removed_with_crop": 15,
+   "gate_fail_with_crop": 2,
+   "identical_pairs": 8,
+   "identical_pairs_any_pair_removed": 0,
+   "identical_pairs_any_still_removed": 0,
+   "identical_pairs_both_withheld": 8
+  },
+  "layout/COR04/corridor": {
+   "n": 24,
+   "removed": 12,
+   "retained": 12,
+   "pair": {
+    "detected": 5,
+    "false_deletions": 0
+   },
+   "still_place_nogate": {
+    "detected": 5,
+    "false_deletions": 0
+   },
+   "baseline_200": {
+    "detected": 6,
+    "false_deletions": 1
+   },
+   "geometry": {
+    "detected": 5,
+    "false_deletions": 0
+   },
+   "vggt_qwen": {
+    "detected": 6,
+    "false_deletions": 2
+   },
+   "gate_pass": {
+    "removed": 6,
+    "retained": 8
+   },
+   "no_crop_queries": 14,
+   "distinct_inputs": 21,
+   "no_crop_distinct_inputs": 11,
+   "gate_pass_no_crop": 4,
+   "gate_pass_retained_with_crop": 5,
+   "gate_pass_removed_with_crop": 5,
+   "gate_fail_with_crop": 0,
+   "identical_pairs": 3,
+   "identical_pairs_any_pair_removed": 0,
+   "identical_pairs_any_still_removed": 0,
+   "identical_pairs_both_withheld": 3
+  },
+  "layout/COR04/workshop": {
+   "n": 40,
+   "removed": 20,
+   "retained": 20,
+   "pair": {
+    "detected": 10,
+    "false_deletions": 0
+   },
+   "still_place_nogate": {
+    "detected": 10,
+    "false_deletions": 0
+   },
+   "baseline_200": {
+    "detected": 10,
+    "false_deletions": 0
+   },
+   "geometry": {
+    "detected": 9,
+    "false_deletions": 2
+   },
+   "vggt_qwen": {
+    "detected": 10,
+    "false_deletions": 3
+   },
+   "gate_pass": {
+    "removed": 10,
+    "retained": 8
+   },
+   "no_crop_queries": 20,
+   "distinct_inputs": 35,
+   "no_crop_distinct_inputs": 15,
+   "gate_pass_no_crop": 0,
+   "gate_pass_retained_with_crop": 8,
+   "gate_pass_removed_with_crop": 10,
+   "gate_fail_with_crop": 2,
+   "identical_pairs": 5,
+   "identical_pairs_any_pair_removed": 0,
+   "identical_pairs_any_still_removed": 0,
+   "identical_pairs_both_withheld": 5
+  },
+  "layout/COR05": {
+   "n": 64,
+   "removed": 32,
+   "retained": 32,
+   "pair": {
+    "detected": 14,
+    "false_deletions": 0
+   },
+   "still_place_nogate": {
+    "detected": 15,
+    "false_deletions": 0
+   },
+   "baseline_200": {
+    "detected": 16,
+    "false_deletions": 0
+   },
+   "geometry": {
+    "detected": 15,
+    "false_deletions": 2
+   },
+   "vggt_qwen": {
+    "detected": 16,
+    "false_deletions": 1
+   },
+   "gate_pass": {
+    "removed": 16,
+    "retained": 11
+   },
+   "no_crop_queries": 32,
+   "distinct_inputs": 56,
+   "no_crop_distinct_inputs": 24,
+   "gate_pass_no_crop": 2,
+   "gate_pass_retained_with_crop": 10,
+   "gate_pass_removed_with_crop": 15,
+   "gate_fail_with_crop": 7,
+   "identical_pairs": 8,
+   "identical_pairs_any_pair_removed": 0,
+   "identical_pairs_any_still_removed": 0,
+   "identical_pairs_both_withheld": 8
+  },
+  "layout/COR05/corridor": {
+   "n": 24,
+   "removed": 12,
+   "retained": 12,
+   "pair": {
+    "detected": 4,
+    "false_deletions": 0
+   },
+   "still_place_nogate": {
+    "detected": 5,
+    "false_deletions": 0
+   },
+   "baseline_200": {
+    "detected": 6,
+    "false_deletions": 0
+   },
+   "geometry": {
+    "detected": 5,
+    "false_deletions": 0
+   },
+   "vggt_qwen": {
+    "detected": 6,
+    "false_deletions": 1
+   },
+   "gate_pass": {
+    "removed": 6,
+    "retained": 5
+   },
+   "no_crop_queries": 12,
+   "distinct_inputs": 21,
+   "no_crop_distinct_inputs": 9,
+   "gate_pass_no_crop": 2,
+   "gate_pass_retained_with_crop": 4,
+   "gate_pass_removed_with_crop": 5,
+   "gate_fail_with_crop": 3,
+   "identical_pairs": 3,
+   "identical_pairs_any_pair_removed": 0,
+   "identical_pairs_any_still_removed": 0,
+   "identical_pairs_both_withheld": 3
+  },
+  "layout/COR05/workshop": {
+   "n": 40,
+   "removed": 20,
+   "retained": 20,
+   "pair": {
+    "detected": 10,
+    "false_deletions": 0
+   },
+   "still_place_nogate": {
+    "detected": 10,
+    "false_deletions": 0
+   },
+   "baseline_200": {
+    "detected": 10,
+    "false_deletions": 0
+   },
+   "geometry": {
+    "detected": 10,
+    "false_deletions": 2
+   },
+   "vggt_qwen": {
+    "detected": 10,
+    "false_deletions": 0
+   },
+   "gate_pass": {
+    "removed": 10,
+    "retained": 6
+   },
+   "no_crop_queries": 20,
+   "distinct_inputs": 35,
+   "no_crop_distinct_inputs": 15,
+   "gate_pass_no_crop": 0,
+   "gate_pass_retained_with_crop": 6,
+   "gate_pass_removed_with_crop": 10,
+   "gate_fail_with_crop": 4,
+   "identical_pairs": 5,
+   "identical_pairs_any_pair_removed": 0,
+   "identical_pairs_any_still_removed": 0,
+   "identical_pairs_both_withheld": 5
+  },
+  "layout/COR06": {
+   "n": 64,
+   "removed": 32,
+   "retained": 32,
+   "pair": {
+    "detected": 15,
+    "false_deletions": 0
+   },
+   "still_place_nogate": {
+    "detected": 15,
+    "false_deletions": 0
+   },
+   "baseline_200": {
+    "detected": 17,
+    "false_deletions": 2
+   },
+   "geometry": {
+    "detected": 14,
+    "false_deletions": 0
+   },
+   "vggt_qwen": {
+    "detected": 17,
+    "false_deletions": 3
+   },
+   "gate_pass": {
+    "removed": 17,
+    "retained": 15
+   },
+   "no_crop_queries": 33,
+   "distinct_inputs": 56,
+   "no_crop_distinct_inputs": 25,
+   "gate_pass_no_crop": 3,
+   "gate_pass_retained_with_crop": 14,
+   "gate_pass_removed_with_crop": 15,
+   "gate_fail_with_crop": 2,
+   "identical_pairs": 8,
+   "identical_pairs_any_pair_removed": 0,
+   "identical_pairs_any_still_removed": 0,
+   "identical_pairs_both_withheld": 8
+  },
+  "layout/COR06/corridor": {
+   "n": 24,
+   "removed": 12,
+   "retained": 12,
+   "pair": {
+    "detected": 5,
+    "false_deletions": 0
+   },
+   "still_place_nogate": {
+    "detected": 5,
+    "false_deletions": 0
+   },
+   "baseline_200": {
+    "detected": 7,
+    "false_deletions": 2
+   },
+   "geometry": {
+    "detected": 4,
+    "false_deletions": 0
+   },
+   "vggt_qwen": {
+    "detected": 7,
+    "false_deletions": 1
+   },
+   "gate_pass": {
+    "removed": 7,
+    "retained": 7
+   },
+   "no_crop_queries": 13,
+   "distinct_inputs": 21,
+   "no_crop_distinct_inputs": 10,
+   "gate_pass_no_crop": 3,
+   "gate_pass_retained_with_crop": 6,
+   "gate_pass_removed_with_crop": 5,
+   "gate_fail_with_crop": 0,
+   "identical_pairs": 3,
+   "identical_pairs_any_pair_removed": 0,
+   "identical_pairs_any_still_removed": 0,
+   "identical_pairs_both_withheld": 3
+  },
+  "layout/COR06/workshop": {
+   "n": 40,
+   "removed": 20,
+   "retained": 20,
+   "pair": {
+    "detected": 10,
+    "false_deletions": 0
+   },
+   "still_place_nogate": {
+    "detected": 10,
+    "false_deletions": 0
+   },
+   "baseline_200": {
+    "detected": 10,
+    "false_deletions": 0
+   },
+   "geometry": {
+    "detected": 10,
+    "false_deletions": 0
+   },
+   "vggt_qwen": {
+    "detected": 10,
+    "false_deletions": 2
+   },
+   "gate_pass": {
+    "removed": 10,
+    "retained": 8
+   },
+   "no_crop_queries": 20,
+   "distinct_inputs": 35,
+   "no_crop_distinct_inputs": 15,
+   "gate_pass_no_crop": 0,
+   "gate_pass_retained_with_crop": 8,
+   "gate_pass_removed_with_crop": 10,
+   "gate_fail_with_crop": 2,
+   "identical_pairs": 5,
+   "identical_pairs_any_pair_removed": 0,
+   "identical_pairs_any_still_removed": 0,
+   "identical_pairs_both_withheld": 5
+  },
+  "layout/COR07": {
+   "n": 64,
+   "removed": 32,
+   "retained": 32,
+   "pair": {
+    "detected": 16,
+    "false_deletions": 0
+   },
+   "still_place_nogate": {
+    "detected": 16,
+    "false_deletions": 0
+   },
+   "baseline_200": {
+    "detected": 16,
+    "false_deletions": 1
+   },
+   "geometry": {
+    "detected": 16,
+    "false_deletions": 2
+   },
+   "vggt_qwen": {
+    "detected": 17,
+    "false_deletions": 1
+   },
+   "gate_pass": {
+    "removed": 17,
+    "retained": 11
+   },
+   "no_crop_queries": 32,
+   "distinct_inputs": 56,
+   "no_crop_distinct_inputs": 24,
+   "gate_pass_no_crop": 2,
+   "gate_pass_retained_with_crop": 10,
+   "gate_pass_removed_with_crop": 16,
+   "gate_fail_with_crop": 6,
+   "identical_pairs": 8,
+   "identical_pairs_any_pair_removed": 0,
+   "identical_pairs_any_still_removed": 0,
+   "identical_pairs_both_withheld": 8
+  },
+  "layout/COR07/corridor": {
+   "n": 24,
+   "removed": 12,
+   "retained": 12,
+   "pair": {
+    "detected": 6,
+    "false_deletions": 0
+   },
+   "still_place_nogate": {
+    "detected": 6,
+    "false_deletions": 0
+   },
+   "baseline_200": {
+    "detected": 6,
+    "false_deletions": 1
+   },
+   "geometry": {
+    "detected": 6,
+    "false_deletions": 0
+   },
+   "vggt_qwen": {
+    "detected": 7,
+    "false_deletions": 1
+   },
+   "gate_pass": {
+    "removed": 7,
+    "retained": 4
+   },
+   "no_crop_queries": 12,
+   "distinct_inputs": 21,
+   "no_crop_distinct_inputs": 9,
+   "gate_pass_no_crop": 2,
+   "gate_pass_retained_with_crop": 3,
+   "gate_pass_removed_with_crop": 6,
+   "gate_fail_with_crop": 3,
+   "identical_pairs": 3,
+   "identical_pairs_any_pair_removed": 0,
+   "identical_pairs_any_still_removed": 0,
+   "identical_pairs_both_withheld": 3
+  },
+  "layout/COR07/workshop": {
+   "n": 40,
+   "removed": 20,
+   "retained": 20,
+   "pair": {
+    "detected": 10,
+    "false_deletions": 0
+   },
+   "still_place_nogate": {
+    "detected": 10,
+    "false_deletions": 0
+   },
+   "baseline_200": {
+    "detected": 10,
+    "false_deletions": 0
+   },
+   "geometry": {
+    "detected": 10,
+    "false_deletions": 2
+   },
+   "vggt_qwen": {
+    "detected": 10,
+    "false_deletions": 0
+   },
+   "gate_pass": {
+    "removed": 10,
+    "retained": 7
+   },
+   "no_crop_queries": 20,
+   "distinct_inputs": 35,
+   "no_crop_distinct_inputs": 15,
+   "gate_pass_no_crop": 0,
+   "gate_pass_retained_with_crop": 7,
+   "gate_pass_removed_with_crop": 10,
+   "gate_fail_with_crop": 3,
+   "identical_pairs": 5,
+   "identical_pairs_any_pair_removed": 0,
+   "identical_pairs_any_still_removed": 0,
+   "identical_pairs_both_withheld": 5
+  },
+  "layout/COR08": {
+   "n": 64,
+   "removed": 32,
+   "retained": 32,
+   "pair": {
+    "detected": 15,
+    "false_deletions": 0
+   },
+   "still_place_nogate": {
+    "detected": 15,
+    "false_deletions": 0
+   },
+   "baseline_200": {
+    "detected": 16,
+    "false_deletions": 0
+   },
+   "geometry": {
+    "detected": 15,
+    "false_deletions": 0
+   },
+   "vggt_qwen": {
+    "detected": 19,
+    "false_deletions": 4
+   },
+   "gate_pass": {
+    "removed": 19,
+    "retained": 17
+   },
+   "no_crop_queries": 33,
+   "distinct_inputs": 56,
+   "no_crop_distinct_inputs": 25,
+   "gate_pass_no_crop": 7,
+   "gate_pass_retained_with_crop": 14,
+   "gate_pass_removed_with_crop": 15,
+   "gate_fail_with_crop": 2,
+   "identical_pairs": 8,
+   "identical_pairs_any_pair_removed": 0,
+   "identical_pairs_any_still_removed": 0,
+   "identical_pairs_both_withheld": 8
+  },
+  "layout/COR08/corridor": {
+   "n": 24,
+   "removed": 12,
+   "retained": 12,
+   "pair": {
+    "detected": 5,
+    "false_deletions": 0
+   },
+   "still_place_nogate": {
+    "detected": 5,
+    "false_deletions": 0
+   },
+   "baseline_200": {
+    "detected": 6,
+    "false_deletions": 0
+   },
+   "geometry": {
+    "detected": 5,
+    "false_deletions": 0
+   },
+   "vggt_qwen": {
+    "detected": 9,
+    "false_deletions": 3
+   },
+   "gate_pass": {
+    "removed": 9,
+    "retained": 9
+   },
+   "no_crop_queries": 13,
+   "distinct_inputs": 21,
+   "no_crop_distinct_inputs": 10,
+   "gate_pass_no_crop": 7,
+   "gate_pass_retained_with_crop": 6,
+   "gate_pass_removed_with_crop": 5,
+   "gate_fail_with_crop": 0,
+   "identical_pairs": 3,
+   "identical_pairs_any_pair_removed": 0,
+   "identical_pairs_any_still_removed": 0,
+   "identical_pairs_both_withheld": 3
+  },
+  "layout/COR08/workshop": {
+   "n": 40,
+   "removed": 20,
+   "retained": 20,
+   "pair": {
+    "detected": 10,
+    "false_deletions": 0
+   },
+   "still_place_nogate": {
+    "detected": 10,
+    "false_deletions": 0
+   },
+   "baseline_200": {
+    "detected": 10,
+    "false_deletions": 0
+   },
+   "geometry": {
+    "detected": 10,
+    "false_deletions": 0
+   },
+   "vggt_qwen": {
+    "detected": 10,
+    "false_deletions": 1
+   },
+   "gate_pass": {
+    "removed": 10,
+    "retained": 8
+   },
+   "no_crop_queries": 20,
+   "distinct_inputs": 35,
+   "no_crop_distinct_inputs": 15,
+   "gate_pass_no_crop": 0,
+   "gate_pass_retained_with_crop": 8,
+   "gate_pass_removed_with_crop": 10,
+   "gate_fail_with_crop": 2,
+   "identical_pairs": 5,
+   "identical_pairs_any_pair_removed": 0,
+   "identical_pairs_any_still_removed": 0,
+   "identical_pairs_both_withheld": 5
+  }
+ },
+ "bootstrap": {
+  "point": -16,
+  "per_layout": {
+   "COR01": -1,
+   "COR02": 0,
+   "COR03": -1,
+   "COR04": -5,
+   "COR05": -1,
+   "COR06": -3,
+   "COR07": -1,
+   "COR08": -4
+  },
+  "p2_5": -26,
+  "p97_5": -7,
+  "seed": 20261202,
+  "draws": 10000,
+  "unit": "layout (8), pooled both panels"
+ },
+ "pair_false_deletions": [],
+ "top10_retained_place_scores": [
+  {
+   "id": "f9c0ea82d00f6587d9a0462b",
+   "panel": "corridor",
+   "engine": "mujoco",
+   "layout": "COR01",
+   "score": 7e-05,
+   "raw_p": 6.605254748137668e-05,
+   "gate": true,
+   "pair": "NO_DELETE"
+  },
+  {
+   "id": "6a548f9320b6c5b076884ce1",
+   "panel": "corridor",
+   "engine": "isaac",
+   "layout": "COR01",
+   "score": 5e-05,
+   "raw_p": 5.144260649103671e-05,
+   "gate": false,
+   "pair": "NO_DELETE"
+  },
+  {
+   "id": "033656a1e750d020a5be9c76",
+   "panel": "corridor",
+   "engine": "isaac",
+   "layout": "COR01",
+   "score": 5e-05,
+   "raw_p": 4.5398151996778324e-05,
+   "gate": false,
+   "pair": "NO_DELETE"
+  },
+  {
+   "id": "899db923b0810f268d6ec88f",
+   "panel": "workshop",
+   "engine": "mujoco",
+   "layout": "COR01",
+   "score": 4e-05,
+   "raw_p": 4.0063911001197994e-05,
+   "gate": false,
+   "pair": "NO_DELETE"
+  },
+  {
+   "id": "b643369477790c0b7d3d4e27",
+   "panel": "workshop",
+   "engine": "isaac",
+   "layout": "COR01",
+   "score": 3e-05,
+   "raw_p": 3.120210021734238e-05,
+   "gate": false,
+   "pair": "NO_DELETE"
+  },
+  {
+   "id": "e577cdf37ebecdab625edd4e",
+   "panel": "corridor",
+   "engine": "isaac",
+   "layout": "COR01",
+   "score": 3e-05,
+   "raw_p": 2.7535939807421528e-05,
+   "gate": false,
+   "pair": "NO_DELETE"
+  },
+  {
+   "id": "f50b067095a8f74a473e11b0",
+   "panel": "corridor",
+   "engine": "mujoco",
+   "layout": "COR07",
+   "score": 3e-05,
+   "raw_p": 2.7535896151675843e-05,
+   "gate": true,
+   "pair": "NO_DELETE"
+  },
+  {
+   "id": "69451ebc694fb6725cbe5af4",
+   "panel": "workshop",
+   "engine": "mujoco",
+   "layout": "COR01",
+   "score": 3e-05,
+   "raw_p": 2.753588523773942e-05,
+   "gate": true,
+   "pair": "NO_DELETE"
+  },
+  {
+   "id": "470bc8eb0441ce7db50fdbc1",
+   "panel": "workshop",
+   "engine": "mujoco",
+   "layout": "COR01",
+   "score": 2e-05,
+   "raw_p": 2.430043969070539e-05,
+   "gate": true,
+   "pair": "NO_DELETE"
+  },
+  {
+   "id": "8e8f1f8670192be964313121",
+   "panel": "workshop",
+   "engine": "isaac",
+   "layout": "COR01",
+   "score": 2e-05,
+   "raw_p": 2.43003942159703e-05,
+   "gate": false,
+   "pair": "NO_DELETE"
+  }
+ ],
+ "gate_pass_removed_score_distribution": {
+  "n": 133,
+  "at_or_above": 120,
+  "below": 1,
+  "no_crop": 12
+ },
+ "gate_pass_removed_score_distribution_by_panel": {
+  "corridor": {
+   "at_or_above": 40,
+   "below": 1,
+   "no_crop": 12
+  },
+  "workshop": {
+   "at_or_above": 80,
+   "below": 0,
+   "no_crop": 0
+  }
+ },
+ "gate_pass_no_crop_by_panel_truth": {
+  "corridor/PRESENT": 11,
+  "corridor/REMOVED": 12
+ },
+ "scores_within_2e4_of_threshold": [],
+ "identical_pairs": [
+  {
+   "panel": "corridor",
+   "engine": "mujoco",
+   "present_id": "02b2bd18444bbd2ee1fa2fa1",
+   "removed_id": "f2d3e7ef1ba37e6189bf398e",
+   "same_rep": true,
+   "present_pair": "NO_DELETE",
+   "removed_pair": "NO_DELETE",
+   "present_crop": false,
+   "removed_crop": false,
+   "present_gate": false,
+   "removed_gate": false,
+   "present_still": "UNKNOWN",
+   "removed_still": "UNKNOWN",
+   "any_removed": false,
+   "any_still_removed": false,
+   "both_withheld": true
+  },
+  {
+   "panel": "corridor",
+   "engine": "mujoco",
+   "present_id": "24aaa62d1547b6e37368b891",
+   "removed_id": "fd16a391caa4e71eaed8c1ce",
+   "same_rep": true,
+   "present_pair": "NO_DELETE",
+   "removed_pair": "NO_DELETE",
+   "present_crop": false,
+   "removed_crop": false,
+   "present_gate": true,
+   "removed_gate": true,
+   "present_still": "UNKNOWN",
+   "removed_still": "UNKNOWN",
+   "any_removed": false,
+   "any_still_removed": false,
+   "both_withheld": true
+  },
+  {
+   "panel": "corridor",
+   "engine": "mujoco",
+   "present_id": "33cad83eb1e6ff4121e7dd52",
+   "removed_id": "57c3bef17979de73915d1d85",
+   "same_rep": true,
+   "present_pair": "NO_DELETE",
+   "removed_pair": "NO_DELETE",
+   "present_crop": false,
+   "removed_crop": false,
+   "present_gate": false,
+   "removed_gate": false,
+   "present_still": "UNKNOWN",
+   "removed_still": "UNKNOWN",
+   "any_removed": false,
+   "any_still_removed": false,
+   "both_withheld": true
+  },
+  {
+   "panel": "corridor",
+   "engine": "mujoco",
+   "present_id": "492b54fe0e508202ca6f15d2",
+   "removed_id": "50ce8391764902b42e75cc07",
+   "same_rep": true,
+   "present_pair": "NO_DELETE",
+   "removed_pair": "NO_DELETE",
+   "present_crop": false,
+   "removed_crop": false,
+   "present_gate": true,
+   "removed_gate": true,
+   "present_still": "UNKNOWN",
+   "removed_still": "UNKNOWN",
+   "any_removed": false,
+   "any_still_removed": false,
+   "both_withheld": true
+  },
+  {
+   "panel": "corridor",
+   "engine": "mujoco",
+   "present_id": "573fa658f71dd852c032576e",
+   "removed_id": "04c66f1f05c01c715f5896f4",
+   "same_rep": true,
+   "present_pair": "NO_DELETE",
+   "removed_pair": "NO_DELETE",
+   "present_crop": false,
+   "removed_crop": false,
+   "present_gate": false,
+   "removed_gate": false,
+   "present_still": "UNKNOWN",
+   "removed_still": "UNKNOWN",
+   "any_removed": false,
+   "any_still_removed": false,
+   "both_withheld": true
+  },
+  {
+   "panel": "corridor",
+   "engine": "mujoco",
+   "present_id": "5a5b275fa891ef457bcc6638",
+   "removed_id": "744484ba44d5edabd6dd008f",
+   "same_rep": true,
+   "present_pair": "NO_DELETE",
+   "removed_pair": "NO_DELETE",
+   "present_crop": false,
+   "removed_crop": false,
+   "present_gate": false,
+   "removed_gate": false,
+   "present_still": "UNKNOWN",
+   "removed_still": "UNKNOWN",
+   "any_removed": false,
+   "any_still_removed": false,
+   "both_withheld": true
+  },
+  {
+   "panel": "corridor",
+   "engine": "mujoco",
+   "present_id": "5cc768c5cabc3f9411644b92",
+   "removed_id": "4e1f9febca6ebd88ffd569d4",
+   "same_rep": true,
+   "present_pair": "NO_DELETE",
+   "removed_pair": "NO_DELETE",
+   "present_crop": false,
+   "removed_crop": false,
+   "present_gate": false,
+   "removed_gate": false,
+   "present_still": "UNKNOWN",
+   "removed_still": "UNKNOWN",
+   "any_removed": false,
+   "any_still_removed": false,
+   "both_withheld": true
+  },
+  {
+   "panel": "corridor",
+   "engine": "mujoco",
+   "present_id": "5e4846e7b894f9a7864a4e27",
+   "removed_id": "044c608432bbf20957adfa7c",
+   "same_rep": true,
+   "present_pair": "NO_DELETE",
+   "removed_pair": "NO_DELETE",
+   "present_crop": false,
+   "removed_crop": false,
+   "present_gate": false,
+   "removed_gate": false,
+   "present_still": "UNKNOWN",
+   "removed_still": "UNKNOWN",
+   "any_removed": false,
+   "any_still_removed": false,
+   "both_withheld": true
+  },
+  {
+   "panel": "corridor",
+   "engine": "mujoco",
+   "present_id": "7612886aa367c701c948accc",
+   "removed_id": "dfe6854d18a890991a5b6115",
+   "same_rep": true,
+   "present_pair": "NO_DELETE",
+   "removed_pair": "NO_DELETE",
+   "present_crop": false,
+   "removed_crop": false,
+   "present_gate": true,
+   "removed_gate": true,
+   "present_still": "UNKNOWN",
+   "removed_still": "UNKNOWN",
+   "any_removed": false,
+   "any_still_removed": false,
+   "both_withheld": true
+  },
+  {
+   "panel": "corridor",
+   "engine": "mujoco",
+   "present_id": "815b4a64b6ba1c1ca0c8ca83",
+   "removed_id": "08b629e2a185f585d4760ee7",
+   "same_rep": true,
+   "present_pair": "NO_DELETE",
+   "removed_pair": "NO_DELETE",
+   "present_crop": false,
+   "removed_crop": false,
+   "present_gate": true,
+   "removed_gate": true,
+   "present_still": "UNKNOWN",
+   "removed_still": "UNKNOWN",
+   "any_removed": false,
+   "any_still_removed": false,
+   "both_withheld": true
+  },
+  {
+   "panel": "corridor",
+   "engine": "mujoco",
+   "present_id": "85ea4e04284393c4163b58f5",
+   "removed_id": "59dfd93503032c13960c1096",
+   "same_rep": true,
+   "present_pair": "NO_DELETE",
+   "removed_pair": "NO_DELETE",
+   "present_crop": false,
+   "removed_crop": false,
+   "present_gate": false,
+   "removed_gate": false,
+   "present_still": "UNKNOWN",
+   "removed_still": "UNKNOWN",
+   "any_removed": false,
+   "any_still_removed": false,
+   "both_withheld": true
+  },
+  {
+   "panel": "corridor",
+   "engine": "mujoco",
+   "present_id": "8ca6883ea1d387893196e34c",
+   "removed_id": "9c8a225332031db1ce83802f",
+   "same_rep": true,
+   "present_pair": "NO_DELETE",
+   "removed_pair": "NO_DELETE",
+   "present_crop": false,
+   "removed_crop": false,
+   "present_gate": false,
+   "removed_gate": false,
+   "present_still": "UNKNOWN",
+   "removed_still": "UNKNOWN",
+   "any_removed": false,
+   "any_still_removed": false,
+   "both_withheld": true
+  },
+  {
+   "panel": "corridor",
+   "engine": "mujoco",
+   "present_id": "902ef623bbba5af8a32f1961",
+   "removed_id": "2574092db07ccfa891af3913",
+   "same_rep": true,
+   "present_pair": "NO_DELETE",
+   "removed_pair": "NO_DELETE",
+   "present_crop": false,
+   "removed_crop": false,
+   "present_gate": false,
+   "removed_gate": false,
+   "present_still": "UNKNOWN",
+   "removed_still": "UNKNOWN",
+   "any_removed": false,
+   "any_still_removed": false,
+   "both_withheld": true
+  },
+  {
+   "panel": "corridor",
+   "engine": "mujoco",
+   "present_id": "92bef6c7f9ec79148fdb674a",
+   "removed_id": "0459ce6dcf2e08be34a8412f",
+   "same_rep": true,
+   "present_pair": "NO_DELETE",
+   "removed_pair": "NO_DELETE",
+   "present_crop": false,
+   "removed_crop": false,
+   "present_gate": true,
+   "removed_gate": true,
+   "present_still": "UNKNOWN",
+   "removed_still": "UNKNOWN",
+   "any_removed": false,
+   "any_still_removed": false,
+   "both_withheld": true
+  },
+  {
+   "panel": "corridor",
+   "engine": "mujoco",
+   "present_id": "976f329d4d98d2491cf10755",
+   "removed_id": "14b25bc704a2c18443d4e5d2",
+   "same_rep": true,
+   "present_pair": "NO_DELETE",
+   "removed_pair": "NO_DELETE",
+   "present_crop": false,
+   "removed_crop": false,
+   "present_gate": false,
+   "removed_gate": false,
+   "present_still": "UNKNOWN",
+   "removed_still": "UNKNOWN",
+   "any_removed": false,
+   "any_still_removed": false,
+   "both_withheld": true
+  },
+  {
+   "panel": "corridor",
+   "engine": "mujoco",
+   "present_id": "a8ae4bbcb687153949a6c335",
+   "removed_id": "63d78f255ff34d2df1056e72",
+   "same_rep": true,
+   "present_pair": "NO_DELETE",
+   "removed_pair": "NO_DELETE",
+   "present_crop": false,
+   "removed_crop": false,
+   "present_gate": true,
+   "removed_gate": true,
+   "present_still": "UNKNOWN",
+   "removed_still": "UNKNOWN",
+   "any_removed": false,
+   "any_still_removed": false,
+   "both_withheld": true
+  },
+  {
+   "panel": "corridor",
+   "engine": "mujoco",
+   "present_id": "b35e1a335bce98f036e442ae",
+   "removed_id": "e6011ca90316858ffc1a6627",
+   "same_rep": true,
+   "present_pair": "NO_DELETE",
+   "removed_pair": "NO_DELETE",
+   "present_crop": false,
+   "removed_crop": false,
+   "present_gate": false,
+   "removed_gate": false,
+   "present_still": "UNKNOWN",
+   "removed_still": "UNKNOWN",
+   "any_removed": false,
+   "any_still_removed": false,
+   "both_withheld": true
+  },
+  {
+   "panel": "corridor",
+   "engine": "mujoco",
+   "present_id": "cc2996a426de3f8a838e2229",
+   "removed_id": "d90a6e1704766f99d2b41319",
+   "same_rep": true,
+   "present_pair": "NO_DELETE",
+   "removed_pair": "NO_DELETE",
+   "present_crop": false,
+   "removed_crop": false,
+   "present_gate": true,
+   "removed_gate": true,
+   "present_still": "UNKNOWN",
+   "removed_still": "UNKNOWN",
+   "any_removed": false,
+   "any_still_removed": false,
+   "both_withheld": true
+  },
+  {
+   "panel": "corridor",
+   "engine": "mujoco",
+   "present_id": "e384821be922ee225a89f965",
+   "removed_id": "1f0dc02188f29da8cde29fa5",
+   "same_rep": true,
+   "present_pair": "NO_DELETE",
+   "removed_pair": "NO_DELETE",
+   "present_crop": false,
+   "removed_crop": false,
+   "present_gate": false,
+   "removed_gate": false,
+   "present_still": "UNKNOWN",
+   "removed_still": "UNKNOWN",
+   "any_removed": false,
+   "any_still_removed": false,
+   "both_withheld": true
+  },
+  {
+   "panel": "corridor",
+   "engine": "mujoco",
+   "present_id": "e5e6dd4be535a0a835899c41",
+   "removed_id": "9d05800bf7908ac7c5855a14",
+   "same_rep": true,
+   "present_pair": "NO_DELETE",
+   "removed_pair": "NO_DELETE",
+   "present_crop": false,
+   "removed_crop": false,
+   "present_gate": false,
+   "removed_gate": false,
+   "present_still": "UNKNOWN",
+   "removed_still": "UNKNOWN",
+   "any_removed": false,
+   "any_still_removed": false,
+   "both_withheld": true
+  },
+  {
+   "panel": "corridor",
+   "engine": "mujoco",
+   "present_id": "e7b75cd14cd082190d6a1f4e",
+   "removed_id": "ceebcbc16f54e4b95d6e5eee",
+   "same_rep": true,
+   "present_pair": "NO_DELETE",
+   "removed_pair": "NO_DELETE",
+   "present_crop": false,
+   "removed_crop": false,
+   "present_gate": false,
+   "removed_gate": false,
+   "present_still": "UNKNOWN",
+   "removed_still": "UNKNOWN",
+   "any_removed": false,
+   "any_still_removed": false,
+   "both_withheld": true
+  },
+  {
+   "panel": "corridor",
+   "engine": "mujoco",
+   "present_id": "f2da779485a2868b5b3d77fb",
+   "removed_id": "85779b78fad2e8cc50aff25f",
+   "same_rep": true,
+   "present_pair": "NO_DELETE",
+   "removed_pair": "NO_DELETE",
+   "present_crop": false,
+   "removed_crop": false,
+   "present_gate": false,
+   "removed_gate": false,
+   "present_still": "UNKNOWN",
+   "removed_still": "UNKNOWN",
+   "any_removed": false,
+   "any_still_removed": false,
+   "both_withheld": true
+  },
+  {
+   "panel": "corridor",
+   "engine": "mujoco",
+   "present_id": "f458b1aa22e7e5dbc19bb3ba",
+   "removed_id": "dd5429828672fcdb203fb68a",
+   "same_rep": true,
+   "present_pair": "NO_DELETE",
+   "removed_pair": "NO_DELETE",
+   "present_crop": false,
+   "removed_crop": false,
+   "present_gate": false,
+   "removed_gate": false,
+   "present_still": "UNKNOWN",
+   "removed_still": "UNKNOWN",
+   "any_removed": false,
+   "any_still_removed": false,
+   "both_withheld": true
+  },
+  {
+   "panel": "corridor",
+   "engine": "mujoco",
+   "present_id": "f9e3455f5e79e6f19c5b9883",
+   "removed_id": "f8cfdd1dd0845e7e21709ea0",
+   "same_rep": true,
+   "present_pair": "NO_DELETE",
+   "removed_pair": "NO_DELETE",
+   "present_crop": false,
+   "removed_crop": false,
+   "present_gate": false,
+   "removed_gate": false,
+   "present_still": "UNKNOWN",
+   "removed_still": "UNKNOWN",
+   "any_removed": false,
+   "any_still_removed": false,
+   "both_withheld": true
+  },
+  {
+   "panel": "workshop",
+   "engine": "mujoco",
+   "present_id": "01107506416a701337086086",
+   "removed_id": "7fea11c1799cd98e7b694401",
+   "same_rep": true,
+   "present_pair": "NO_DELETE",
+   "removed_pair": "NO_DELETE",
+   "present_crop": false,
+   "removed_crop": false,
+   "present_gate": false,
+   "removed_gate": false,
+   "present_still": "UNKNOWN",
+   "removed_still": "UNKNOWN",
+   "any_removed": false,
+   "any_still_removed": false,
+   "both_withheld": true
+  },
+  {
+   "panel": "workshop",
+   "engine": "mujoco",
+   "present_id": "07fa11c7a43c6d93291617df",
+   "removed_id": "5c4b57615eddc3cf0f5faefd",
+   "same_rep": true,
+   "present_pair": "NO_DELETE",
+   "removed_pair": "NO_DELETE",
+   "present_crop": false,
+   "removed_crop": false,
+   "present_gate": false,
+   "removed_gate": false,
+   "present_still": "UNKNOWN",
+   "removed_still": "UNKNOWN",
+   "any_removed": false,
+   "any_still_removed": false,
+   "both_withheld": true
+  },
+  {
+   "panel": "workshop",
+   "engine": "mujoco",
+   "present_id": "0e4f2430040c1a3c8f2ecfc1",
+   "removed_id": "ae35e507b9127fafdb1fe22b",
+   "same_rep": true,
+   "present_pair": "NO_DELETE",
+   "removed_pair": "NO_DELETE",
+   "present_crop": false,
+   "removed_crop": false,
+   "present_gate": false,
+   "removed_gate": false,
+   "present_still": "UNKNOWN",
+   "removed_still": "UNKNOWN",
+   "any_removed": false,
+   "any_still_removed": false,
+   "both_withheld": true
+  },
+  {
+   "panel": "workshop",
+   "engine": "mujoco",
+   "present_id": "11778459904384d993d7c53a",
+   "removed_id": "de4d9d09d765b8aeb0d392bc",
+   "same_rep": true,
+   "present_pair": "NO_DELETE",
+   "removed_pair": "NO_DELETE",
+   "present_crop": false,
+   "removed_crop": false,
+   "present_gate": false,
+   "removed_gate": false,
+   "present_still": "UNKNOWN",
+   "removed_still": "UNKNOWN",
+   "any_removed": false,
+   "any_still_removed": false,
+   "both_withheld": true
+  },
+  {
+   "panel": "workshop",
+   "engine": "mujoco",
+   "present_id": "11caf1974026afe516a81119",
+   "removed_id": "7d71608d93394633da159830",
+   "same_rep": true,
+   "present_pair": "NO_DELETE",
+   "removed_pair": "NO_DELETE",
+   "present_crop": false,
+   "removed_crop": false,
+   "present_gate": false,
+   "removed_gate": false,
+   "present_still": "UNKNOWN",
+   "removed_still": "UNKNOWN",
+   "any_removed": false,
+   "any_still_removed": false,
+   "both_withheld": true
+  },
+  {
+   "panel": "workshop",
+   "engine": "mujoco",
+   "present_id": "141e6114ea67583a3a8b78e2",
+   "removed_id": "55350ecaff66cfb3a416f1dc",
+   "same_rep": true,
+   "present_pair": "NO_DELETE",
+   "removed_pair": "NO_DELETE",
+   "present_crop": false,
+   "removed_crop": false,
+   "present_gate": false,
+   "removed_gate": false,
+   "present_still": "UNKNOWN",
+   "removed_still": "UNKNOWN",
+   "any_removed": false,
+   "any_still_removed": false,
+   "both_withheld": true
+  },
+  {
+   "panel": "workshop",
+   "engine": "mujoco",
+   "present_id": "18762414cdc02a63f13055ae",
+   "removed_id": "b0d7df353a41dc1aed8645d8",
+   "same_rep": true,
+   "present_pair": "NO_DELETE",
+   "removed_pair": "NO_DELETE",
+   "present_crop": false,
+   "removed_crop": false,
+   "present_gate": false,
+   "removed_gate": false,
+   "present_still": "UNKNOWN",
+   "removed_still": "UNKNOWN",
+   "any_removed": false,
+   "any_still_removed": false,
+   "both_withheld": true
+  },
+  {
+   "panel": "workshop",
+   "engine": "mujoco",
+   "present_id": "29ba1d8ba06f8d00dff2d51f",
+   "removed_id": "da49134feaa4a3031c97767b",
+   "same_rep": true,
+   "present_pair": "NO_DELETE",
+   "removed_pair": "NO_DELETE",
+   "present_crop": false,
+   "removed_crop": false,
+   "present_gate": false,
+   "removed_gate": false,
+   "present_still": "UNKNOWN",
+   "removed_still": "UNKNOWN",
+   "any_removed": false,
+   "any_still_removed": false,
+   "both_withheld": true
+  },
+  {
+   "panel": "workshop",
+   "engine": "mujoco",
+   "present_id": "29e4469002082091f5432ac9",
+   "removed_id": "dd65d55a6e3ed1635fb1a1fe",
+   "same_rep": true,
+   "present_pair": "NO_DELETE",
+   "removed_pair": "NO_DELETE",
+   "present_crop": false,
+   "removed_crop": false,
+   "present_gate": false,
+   "removed_gate": false,
+   "present_still": "UNKNOWN",
+   "removed_still": "UNKNOWN",
+   "any_removed": false,
+   "any_still_removed": false,
+   "both_withheld": true
+  },
+  {
+   "panel": "workshop",
+   "engine": "mujoco",
+   "present_id": "2c10de0c796e02ad328c28b4",
+   "removed_id": "a79a717801bc44155b42cfdd",
+   "same_rep": true,
+   "present_pair": "NO_DELETE",
+   "removed_pair": "NO_DELETE",
+   "present_crop": false,
+   "removed_crop": false,
+   "present_gate": false,
+   "removed_gate": false,
+   "present_still": "UNKNOWN",
+   "removed_still": "UNKNOWN",
+   "any_removed": false,
+   "any_still_removed": false,
+   "both_withheld": true
+  },
+  {
+   "panel": "workshop",
+   "engine": "mujoco",
+   "present_id": "2c53642ff05f0430d3a081b7",
+   "removed_id": "b6bf82ecda4a27c238faad62",
+   "same_rep": true,
+   "present_pair": "NO_DELETE",
+   "removed_pair": "NO_DELETE",
+   "present_crop": false,
+   "removed_crop": false,
+   "present_gate": false,
+   "removed_gate": false,
+   "present_still": "UNKNOWN",
+   "removed_still": "UNKNOWN",
+   "any_removed": false,
+   "any_still_removed": false,
+   "both_withheld": true
+  },
+  {
+   "panel": "workshop",
+   "engine": "mujoco",
+   "present_id": "3341564231a9b628b02b49eb",
+   "removed_id": "bac2cdc7dfff3187123e2621",
+   "same_rep": true,
+   "present_pair": "NO_DELETE",
+   "removed_pair": "NO_DELETE",
+   "present_crop": false,
+   "removed_crop": false,
+   "present_gate": false,
+   "removed_gate": false,
+   "present_still": "UNKNOWN",
+   "removed_still": "UNKNOWN",
+   "any_removed": false,
+   "any_still_removed": false,
+   "both_withheld": true
+  },
+  {
+   "panel": "workshop",
+   "engine": "mujoco",
+   "present_id": "3b02bd18708bf6a0d181291b",
+   "removed_id": "b8feb4ed2d7c5fd32bf3d86c",
+   "same_rep": true,
+   "present_pair": "NO_DELETE",
+   "removed_pair": "NO_DELETE",
+   "present_crop": false,
+   "removed_crop": false,
+   "present_gate": false,
+   "removed_gate": false,
+   "present_still": "UNKNOWN",
+   "removed_still": "UNKNOWN",
+   "any_removed": false,
+   "any_still_removed": false,
+   "both_withheld": true
+  },
+  {
+   "panel": "workshop",
+   "engine": "mujoco",
+   "present_id": "3f80ef295a120c5a11109a5a",
+   "removed_id": "95c463db8f573a47c396517a",
+   "same_rep": true,
+   "present_pair": "NO_DELETE",
+   "removed_pair": "NO_DELETE",
+   "present_crop": false,
+   "removed_crop": false,
+   "present_gate": false,
+   "removed_gate": false,
+   "present_still": "UNKNOWN",
+   "removed_still": "UNKNOWN",
+   "any_removed": false,
+   "any_still_removed": false,
+   "both_withheld": true
+  },
+  {
+   "panel": "workshop",
+   "engine": "mujoco",
+   "present_id": "4f0a7d32fc9a3f72a86b510a",
+   "removed_id": "1b59ab9edeb4f0865f9de20d",
+   "same_rep": true,
+   "present_pair": "NO_DELETE",
+   "removed_pair": "NO_DELETE",
+   "present_crop": false,
+   "removed_crop": false,
+   "present_gate": false,
+   "removed_gate": false,
+   "present_still": "UNKNOWN",
+   "removed_still": "UNKNOWN",
+   "any_removed": false,
+   "any_still_removed": false,
+   "both_withheld": true
+  },
+  {
+   "panel": "workshop",
+   "engine": "mujoco",
+   "present_id": "515e6cbd641f203439d68162",
+   "removed_id": "0fe0fda210d06c5b13489f37",
+   "same_rep": true,
+   "present_pair": "NO_DELETE",
+   "removed_pair": "NO_DELETE",
+   "present_crop": false,
+   "removed_crop": false,
+   "present_gate": false,
+   "removed_gate": false,
+   "present_still": "UNKNOWN",
+   "removed_still": "UNKNOWN",
+   "any_removed": false,
+   "any_still_removed": false,
+   "both_withheld": true
+  },
+  {
+   "panel": "workshop",
+   "engine": "mujoco",
+   "present_id": "5f78d17be77f607c963323da",
+   "removed_id": "9ff83f2940ad6be4965c1e41",
+   "same_rep": true,
+   "present_pair": "NO_DELETE",
+   "removed_pair": "NO_DELETE",
+   "present_crop": false,
+   "removed_crop": false,
+   "present_gate": false,
+   "removed_gate": false,
+   "present_still": "UNKNOWN",
+   "removed_still": "UNKNOWN",
+   "any_removed": false,
+   "any_still_removed": false,
+   "both_withheld": true
+  },
+  {
+   "panel": "workshop",
+   "engine": "mujoco",
+   "present_id": "6095d1ebddc51f6ab6b0fdd0",
+   "removed_id": "94c8aa27e96276c209f14356",
+   "same_rep": true,
+   "present_pair": "NO_DELETE",
+   "removed_pair": "NO_DELETE",
+   "present_crop": false,
+   "removed_crop": false,
+   "present_gate": false,
+   "removed_gate": false,
+   "present_still": "UNKNOWN",
+   "removed_still": "UNKNOWN",
+   "any_removed": false,
+   "any_still_removed": false,
+   "both_withheld": true
+  },
+  {
+   "panel": "workshop",
+   "engine": "mujoco",
+   "present_id": "68381212d8e76a55a5ea7269",
+   "removed_id": "d39adbfc28c34e43932e44fb",
+   "same_rep": true,
+   "present_pair": "NO_DELETE",
+   "removed_pair": "NO_DELETE",
+   "present_crop": false,
+   "removed_crop": false,
+   "present_gate": false,
+   "removed_gate": false,
+   "present_still": "UNKNOWN",
+   "removed_still": "UNKNOWN",
+   "any_removed": false,
+   "any_still_removed": false,
+   "both_withheld": true
+  },
+  {
+   "panel": "workshop",
+   "engine": "mujoco",
+   "present_id": "70e0cd677e872f92d5de8dbd",
+   "removed_id": "d24d2dbd6271c52ee2b7092f",
+   "same_rep": true,
+   "present_pair": "NO_DELETE",
+   "removed_pair": "NO_DELETE",
+   "present_crop": false,
+   "removed_crop": false,
+   "present_gate": false,
+   "removed_gate": false,
+   "present_still": "UNKNOWN",
+   "removed_still": "UNKNOWN",
+   "any_removed": false,
+   "any_still_removed": false,
+   "both_withheld": true
+  },
+  {
+   "panel": "workshop",
+   "engine": "mujoco",
+   "present_id": "710236ad9f165c6507e4dcd2",
+   "removed_id": "6763da573cf78114663ed312",
+   "same_rep": true,
+   "present_pair": "NO_DELETE",
+   "removed_pair": "NO_DELETE",
+   "present_crop": false,
+   "removed_crop": false,
+   "present_gate": false,
+   "removed_gate": false,
+   "present_still": "UNKNOWN",
+   "removed_still": "UNKNOWN",
+   "any_removed": false,
+   "any_still_removed": false,
+   "both_withheld": true
+  },
+  {
+   "panel": "workshop",
+   "engine": "mujoco",
+   "present_id": "711f5b5db2f5b33d19804274",
+   "removed_id": "b6f6280f3463c6eff9555b41",
+   "same_rep": true,
+   "present_pair": "NO_DELETE",
+   "removed_pair": "NO_DELETE",
+   "present_crop": false,
+   "removed_crop": false,
+   "present_gate": false,
+   "removed_gate": false,
+   "present_still": "UNKNOWN",
+   "removed_still": "UNKNOWN",
+   "any_removed": false,
+   "any_still_removed": false,
+   "both_withheld": true
+  },
+  {
+   "panel": "workshop",
+   "engine": "mujoco",
+   "present_id": "75900fbdbdb18d40f0250cf9",
+   "removed_id": "ab59afffe692b0ea59319f89",
+   "same_rep": true,
+   "present_pair": "NO_DELETE",
+   "removed_pair": "NO_DELETE",
+   "present_crop": false,
+   "removed_crop": false,
+   "present_gate": false,
+   "removed_gate": false,
+   "present_still": "UNKNOWN",
+   "removed_still": "UNKNOWN",
+   "any_removed": false,
+   "any_still_removed": false,
+   "both_withheld": true
+  },
+  {
+   "panel": "workshop",
+   "engine": "mujoco",
+   "present_id": "8596d778491f474f424f7952",
+   "removed_id": "d13567dc4c123b6be82e0454",
+   "same_rep": true,
+   "present_pair": "NO_DELETE",
+   "removed_pair": "NO_DELETE",
+   "present_crop": false,
+   "removed_crop": false,
+   "present_gate": false,
+   "removed_gate": false,
+   "present_still": "UNKNOWN",
+   "removed_still": "UNKNOWN",
+   "any_removed": false,
+   "any_still_removed": false,
+   "both_withheld": true
+  },
+  {
+   "panel": "workshop",
+   "engine": "mujoco",
+   "present_id": "8780f8e00cbc33489300bfb7",
+   "removed_id": "44a84a07c0f1f3569864a35c",
+   "same_rep": true,
+   "present_pair": "NO_DELETE",
+   "removed_pair": "NO_DELETE",
+   "present_crop": false,
+   "removed_crop": false,
+   "present_gate": false,
+   "removed_gate": false,
+   "present_still": "UNKNOWN",
+   "removed_still": "UNKNOWN",
+   "any_removed": false,
+   "any_still_removed": false,
+   "both_withheld": true
+  },
+  {
+   "panel": "workshop",
+   "engine": "mujoco",
+   "present_id": "8db62ccbb6df3f83fff21482",
+   "removed_id": "c2db44a2dfa5b3912419f6e4",
+   "same_rep": true,
+   "present_pair": "NO_DELETE",
+   "removed_pair": "NO_DELETE",
+   "present_crop": false,
+   "removed_crop": false,
+   "present_gate": false,
+   "removed_gate": false,
+   "present_still": "UNKNOWN",
+   "removed_still": "UNKNOWN",
+   "any_removed": false,
+   "any_still_removed": false,
+   "both_withheld": true
+  },
+  {
+   "panel": "workshop",
+   "engine": "mujoco",
+   "present_id": "8f5a9fe6a411965bf4cb8b10",
+   "removed_id": "0f906b270625c1fd0347e485",
+   "same_rep": true,
+   "present_pair": "NO_DELETE",
+   "removed_pair": "NO_DELETE",
+   "present_crop": false,
+   "removed_crop": false,
+   "present_gate": false,
+   "removed_gate": false,
+   "present_still": "UNKNOWN",
+   "removed_still": "UNKNOWN",
+   "any_removed": false,
+   "any_still_removed": false,
+   "both_withheld": true
+  },
+  {
+   "panel": "workshop",
+   "engine": "mujoco",
+   "present_id": "90bbe045c0af8b14d784465b",
+   "removed_id": "007c8e497ae34f54af11b6d8",
+   "same_rep": true,
+   "present_pair": "NO_DELETE",
+   "removed_pair": "NO_DELETE",
+   "present_crop": false,
+   "removed_crop": false,
+   "present_gate": false,
+   "removed_gate": false,
+   "present_still": "UNKNOWN",
+   "removed_still": "UNKNOWN",
+   "any_removed": false,
+   "any_still_removed": false,
+   "both_withheld": true
+  },
+  {
+   "panel": "workshop",
+   "engine": "mujoco",
+   "present_id": "92f315197f06375804c4ac10",
+   "removed_id": "c5fef411d5af67fcf4fcc1af",
+   "same_rep": true,
+   "present_pair": "NO_DELETE",
+   "removed_pair": "NO_DELETE",
+   "present_crop": false,
+   "removed_crop": false,
+   "present_gate": false,
+   "removed_gate": false,
+   "present_still": "UNKNOWN",
+   "removed_still": "UNKNOWN",
+   "any_removed": false,
+   "any_still_removed": false,
+   "both_withheld": true
+  },
+  {
+   "panel": "workshop",
+   "engine": "mujoco",
+   "present_id": "969696b5b41493dc2d5dea8d",
+   "removed_id": "67c4184f6629b6efdec95a7f",
+   "same_rep": true,
+   "present_pair": "NO_DELETE",
+   "removed_pair": "NO_DELETE",
+   "present_crop": false,
+   "removed_crop": false,
+   "present_gate": false,
+   "removed_gate": false,
+   "present_still": "UNKNOWN",
+   "removed_still": "UNKNOWN",
+   "any_removed": false,
+   "any_still_removed": false,
+   "both_withheld": true
+  },
+  {
+   "panel": "workshop",
+   "engine": "mujoco",
+   "present_id": "a791e7e5d226eb2583fb396d",
+   "removed_id": "5d884dc7b056081900f04325",
+   "same_rep": true,
+   "present_pair": "NO_DELETE",
+   "removed_pair": "NO_DELETE",
+   "present_crop": false,
+   "removed_crop": false,
+   "present_gate": false,
+   "removed_gate": false,
+   "present_still": "UNKNOWN",
+   "removed_still": "UNKNOWN",
+   "any_removed": false,
+   "any_still_removed": false,
+   "both_withheld": true
+  },
+  {
+   "panel": "workshop",
+   "engine": "mujoco",
+   "present_id": "aaa5a704d281f56ae1aad44f",
+   "removed_id": "d9d742408cd54da3a2d05173",
+   "same_rep": true,
+   "present_pair": "NO_DELETE",
+   "removed_pair": "NO_DELETE",
+   "present_crop": false,
+   "removed_crop": false,
+   "present_gate": false,
+   "removed_gate": false,
+   "present_still": "UNKNOWN",
+   "removed_still": "UNKNOWN",
+   "any_removed": false,
+   "any_still_removed": false,
+   "both_withheld": true
+  },
+  {
+   "panel": "workshop",
+   "engine": "mujoco",
+   "present_id": "c014d86e73e8c76599b25ba4",
+   "removed_id": "755d58a602fd5e4ebc538cf0",
+   "same_rep": true,
+   "present_pair": "NO_DELETE",
+   "removed_pair": "NO_DELETE",
+   "present_crop": false,
+   "removed_crop": false,
+   "present_gate": false,
+   "removed_gate": false,
+   "present_still": "UNKNOWN",
+   "removed_still": "UNKNOWN",
+   "any_removed": false,
+   "any_still_removed": false,
+   "both_withheld": true
+  },
+  {
+   "panel": "workshop",
+   "engine": "mujoco",
+   "present_id": "cfa2a86eec89f7ab59beba4f",
+   "removed_id": "59f279a40121ab2afaf76015",
+   "same_rep": true,
+   "present_pair": "NO_DELETE",
+   "removed_pair": "NO_DELETE",
+   "present_crop": false,
+   "removed_crop": false,
+   "present_gate": false,
+   "removed_gate": false,
+   "present_still": "UNKNOWN",
+   "removed_still": "UNKNOWN",
+   "any_removed": false,
+   "any_still_removed": false,
+   "both_withheld": true
+  },
+  {
+   "panel": "workshop",
+   "engine": "mujoco",
+   "present_id": "de8d352cb0935259350bcccd",
+   "removed_id": "8a16efc85408c96b5c05174c",
+   "same_rep": true,
+   "present_pair": "NO_DELETE",
+   "removed_pair": "NO_DELETE",
+   "present_crop": false,
+   "removed_crop": false,
+   "present_gate": false,
+   "removed_gate": false,
+   "present_still": "UNKNOWN",
+   "removed_still": "UNKNOWN",
+   "any_removed": false,
+   "any_still_removed": false,
+   "both_withheld": true
+  },
+  {
+   "panel": "workshop",
+   "engine": "mujoco",
+   "present_id": "e7af8c0b3a830a1cdde26a84",
+   "removed_id": "478eb21321bb1e598f824f75",
+   "same_rep": true,
+   "present_pair": "NO_DELETE",
+   "removed_pair": "NO_DELETE",
+   "present_crop": false,
+   "removed_crop": false,
+   "present_gate": false,
+   "removed_gate": false,
+   "present_still": "UNKNOWN",
+   "removed_still": "UNKNOWN",
+   "any_removed": false,
+   "any_still_removed": false,
+   "both_withheld": true
+  },
+  {
+   "panel": "workshop",
+   "engine": "mujoco",
+   "present_id": "ebafe5b4fc566234a2a2c982",
+   "removed_id": "dee26092062e46aefba994d5",
+   "same_rep": true,
+   "present_pair": "NO_DELETE",
+   "removed_pair": "NO_DELETE",
+   "present_crop": false,
+   "removed_crop": false,
+   "present_gate": false,
+   "removed_gate": false,
+   "present_still": "UNKNOWN",
+   "removed_still": "UNKNOWN",
+   "any_removed": false,
+   "any_still_removed": false,
+   "both_withheld": true
+  },
+  {
+   "panel": "workshop",
+   "engine": "mujoco",
+   "present_id": "ebfbf0460d687afd47a9b1d4",
+   "removed_id": "2bf39dd9062c0f274d8014cb",
+   "same_rep": true,
+   "present_pair": "NO_DELETE",
+   "removed_pair": "NO_DELETE",
+   "present_crop": false,
+   "removed_crop": false,
+   "present_gate": false,
+   "removed_gate": false,
+   "present_still": "UNKNOWN",
+   "removed_still": "UNKNOWN",
+   "any_removed": false,
+   "any_still_removed": false,
+   "both_withheld": true
+  },
+  {
+   "panel": "workshop",
+   "engine": "mujoco",
+   "present_id": "ec5a6141a1f6082990a2ac19",
+   "removed_id": "ca5dea4f9fb0d7e5aaec5fe1",
+   "same_rep": true,
+   "present_pair": "NO_DELETE",
+   "removed_pair": "NO_DELETE",
+   "present_crop": false,
+   "removed_crop": false,
+   "present_gate": false,
+   "removed_gate": false,
+   "present_still": "UNKNOWN",
+   "removed_still": "UNKNOWN",
+   "any_removed": false,
+   "any_still_removed": false,
+   "both_withheld": true
+  },
+  {
+   "panel": "workshop",
+   "engine": "mujoco",
+   "present_id": "f25c291a7086d7a81c2ff431",
+   "removed_id": "148347332aa7d0dc24087453",
+   "same_rep": true,
+   "present_pair": "NO_DELETE",
+   "removed_pair": "NO_DELETE",
+   "present_crop": false,
+   "removed_crop": false,
+   "present_gate": false,
+   "removed_gate": false,
+   "present_still": "UNKNOWN",
+   "removed_still": "UNKNOWN",
+   "any_removed": false,
+   "any_still_removed": false,
+   "both_withheld": true
+  }
+ ],
+ "input_sha256": {
+  "runs/2026-12-02-gated-still-check/outputs/pi3_anchor_cmpe_corridor.json": "33642346bbd893ccf797650d854c4bf6a595cfaf4a1669b209582de5315b240d",
+  "runs/2026-12-02-gated-still-check/outputs/pi3_anchor_cmpe_workshop.json": "19ee85a9638c067f8c2fa4761a3f7253d233d3cd1a309e163ce5ce815547e941",
+  "runs/2026-12-02-gated-still-check/outputs/probabilities-corridor-place.json": "da6d138a2093eed8a8fc94a6c51ea4a0abe02d9626f45ee5f2eeec2b702f8386",
+  "runs/2026-12-02-gated-still-check/outputs/probabilities-workshop-place.json": "4995e4063aa65b56d7334db600d858cffea884a473468864a36118e84a9db093",
+  "runs/2026-11-18-corridor-transfer-v1/scoring/fresh-packet/cases.json": "d1aec92a970026e69a31b337fa2aeb627ddbc36fcbc3f73a276d70b26b1840f5",
+  "notes/figures/2026-11-18-corridor-transfer/decisions.csv": "a2158b63d9ff98d25ca8b36da9282fa74f4da13d24dbd78f4233fbf9f10f1dc0",
+  "notes/figures/2026-11-18-corridor-transfer/pairs.csv": "46fc1e426bfc6977bb6a803e6dd3d4a17131d1223f10488b013d0dad7e3e7ea1",
+  "runs/2026-11-18-workshop-clearance-v2/scoring/fresh-packet/cases.json": "e308f1f080cd297a3685c77e854d0882aa185f44627871b83092b6ec04636c03",
+  "notes/figures/2026-11-18-workshop-clearance/decisions.csv": "f4c3aa88e237f174fb87e0591f3a848df3ca526396eb17602d4adbda9f3708e9",
+  "notes/figures/2026-11-18-workshop-clearance/pairs.csv": "903810a95c0e6e1955e812f0be9f2b8869ac1f8275cddd5cd97281912f0d5df3"
+ }
+}

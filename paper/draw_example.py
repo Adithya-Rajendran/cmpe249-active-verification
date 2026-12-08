@@ -4,17 +4,15 @@ import hashlib
 import json
 from pathlib import Path
 
-import matplotlib
-
-matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 from matplotlib.patches import Rectangle
 from PIL import Image
 
+from figure_style import TEXT_WIDTH, save
+
 HERE = Path(__file__).resolve().parent
 DATA = HERE / "evidence/illustration"
-DEST = HERE / "figures/counterfactual-example.png"
 
 
 def image_at(path):
@@ -24,17 +22,17 @@ def image_at(path):
 
 def main():
     cases = json.loads((DATA / "cases.json").read_text())["rows"]
-    fig, axs = plt.subplots(2, 3, figsize=(7.3, 2.82))
+    fig, axs = plt.subplots(2, 3, figsize=(TEXT_WIDTH, 1.68))
     fig.subplots_adjust(
-        left=0.084, right=0.995, top=0.888, bottom=0.048, hspace=0.10, wspace=0.035
+        left=0.10, right=0.995, top=0.88, bottom=0.015, hspace=0.07, wspace=0.035
     )
     headings = [
-        "Earlier reference",
-        "Revisit · target retained",
-        "Revisit · target removed",
+        "Earlier image with the box",
+        "Revisit, object kept",
+        "Revisit, object removed",
     ]
     for col, title in enumerate(headings):
-        axs[0, col].set_title(title, fontsize=9.3, pad=4, color="#172936")
+        axs[0, col].set_title(title, fontsize=8, pad=3, color="#172936")
     for row, case in enumerate(cases):
         prefix = case["setting"]
         for entry in case["files"]:
@@ -55,7 +53,7 @@ def main():
         ims = [image_at(DATA / f"{prefix}-reference.png"), pa, pb]
         for col, (axis, im) in enumerate(zip(axs[row], ims)):
             axis.imshow(
-                im[top:bottom, left:right], interpolation="nearest", aspect="equal"
+                im[top:bottom, left:right], interpolation="none", aspect="equal"
             )
             axis.set_xticks([])
             axis.set_yticks([])
@@ -93,10 +91,9 @@ def main():
             textcoords="offset points",
             ha="right",
             va="center",
-            fontsize=8.4,
+            fontsize=8,
         )
-    fig.savefig(DEST, dpi=240, facecolor="white")
-    plt.close(fig)
+    save(fig, "counterfactual-example.pdf")
 
 
 if __name__ == "__main__":

@@ -1,0 +1,50 @@
+{
+  "settings_sha256": "64b62481c620e59aeb53d2aca41af6feee24c8bdd1f88f530906c233d30010d5",
+  "calibration_csv_sha256": "149f1d473c50a6e66803158d0317fd8f5d60136fa06d6714ed00ab35f07fb3c0",
+  "development_layouts": [
+    "CSPS01",
+    "CSPS02",
+    "CSPS03",
+    "CSPS04",
+    "CSPS05",
+    "CSPT01",
+    "CSPT02",
+    "CSPT03",
+    "CSPT04",
+    "CSPT05"
+  ],
+  "calibration_inputs": 800,
+  "place": {
+    "threshold": 0.00071,
+    "f1": 0.8733153638814016,
+    "detected_removals": 324,
+    "missed_removals": 76,
+    "false_deletions": 18,
+    "actually_removed": 400,
+    "actually_retained": 400
+  },
+  "fused": {
+    "threshold": 0.0003872983346207417,
+    "f1": 0.8969422423556059,
+    "detected_removals": 396,
+    "missed_removals": 4,
+    "false_deletions": 87,
+    "actually_removed": 400,
+    "actually_retained": 400
+  },
+  "place_conservative": {
+    "threshold": 0.11916,
+    "f1": 0.6086956521739131,
+    "detected_removals": 175,
+    "missed_removals": 225,
+    "false_deletions": 0,
+    "actually_removed": 400,
+    "actually_retained": 400
+  },
+  "place_available": 650,
+  "probability_files": {
+    "place": "c2584d8505750b0533551f09c0edf081ab8414f697c021c1ec0c48933d6880fb",
+    "scene": "73a4ada86f453214d40e116573dd06b5d4fb5be907ea305236d09776df75647f"
+  },
+  "locked_utc": "2026-11-20T23:00:59.752178+00:00"
+}

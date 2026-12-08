@@ -1,0 +1,22 @@
+{
+  "scope": "Secondary comparison on previously inspected RGB images. No new captures or fine-tuning.",
+  "model": "oran9er/STILL-Qwen3.5-9B",
+  "model_revision": "81d9373e1dd9c07c537d5fb2436b36a26a2206b4",
+  "model_weights_sha256": "c56839fd877e700029d269c7be8b69c9bb44efab5f6b98df17137127d5cc8564",
+  "model_provenance": "Authors' public seed-2 retraining with the released code.",
+  "still_code": "ef115fdfbcc69ca53f4874720c9e5eab429ec221",
+  "scenediff_code": "62dcbd285fcfe984bb3db55dc01bdcd1a0055714",
+  "pi3_code": "0a505af9c261a7c8e44946fba5b1942cdc25914b",
+  "pi3_model_revision": "ae722e7039287d0c8fde9f11f197f804f44b510c",
+  "input": "Exactly one reference RGB, its supplied box, and one revisit RGB from the public archives. No simulator masks, poses, interventions or baseline predictions enter either model. Cache repeated identical inputs.",
+  "calibration": "Use all 800 exploratory queries from CSPS01-05 and CSPT01-05, both simulators, D0/D6, all five stops and all four states. Train no weights.",
+  "evaluation": "All 1280 main queries from PAM01-16, both simulators, D0/D6, all stops and states. Exclude main-panel data from numeric threshold selection.",
+  "exploratory_archive_sha256": "175e5076c0701ed287c19bf3e17a9fd7680427f665601df6a453964f07f9a056",
+  "main_archive_sha256": "3d42aaa0fe27aab35e536b5d94307e84ca2090055bb2e9f1e7f03ffc2846fa64",
+  "registration": "Use upstream pi3_anchor.py, build_crops.py geometry, valid nondegenerate projected box, upstream rounded visibility share >= 0.3, JPEG quality 90.",
+  "scores": "Official prompts, pixel budgets and token normalization over same/changed/unseen, lower- and initial-upper-case tokens. Disable thinking. Save raw probabilities and use the upstream five-decimal rounded values for decisions.",
+  "primary": "Supplied-box place-only score P_place(changed), as recommended by the first author. No registration means UNKNOWN/no deletion. A valid crop asks only same or changed. A below-threshold score keeps the memory without asserting that the object is visible.",
+  "secondary": "Authors' fusion with proposal weight one (a=0): geometric mean of P_scene(changed) and P_place(changed), with scene-only fallback when no valid place exists. Scene unseen supplies no positive change vote.",
+  "thresholds": "For each score independently maximize removal F1 on the pooled development set, over all distinct finite scores plus reject-all. Delete for score >= threshold. Break F1 ties by fewer false deletions, then higher threshold. Also report one conservative place-only sensitivity rule, the most development removals at zero development false deletions, with the same tie break. Freeze all numeric thresholds before evaluating the main panel. Never use the SD-V threshold.",
+  "report": "Count missed removals out of 640 removals and false deletions out of 640 retained objects. Report both simulators, the complete panel, the 834 cases reached by the old reader, and deletion commitments on the 88 exact MuJoCo pairs. Keep failed/abstained cases in denominators. Fail and retry technical execution instead of silently treating failures as votes."
+}

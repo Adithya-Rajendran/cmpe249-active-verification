@@ -1,136 +1,189 @@
 \section{Scene construction and exploratory qualification}
 \label{app:design}
 
-The shelf and tabletop use the same target meshes, object transforms and cameras in both simulators. Each layout has a block of 32 reserved development seeds. The generator takes the first seed that meets its geometric, framing and duplicate checks. Feasibility trials used separate seeds. A pudding box failed to fit the shelf before collection. The final gelatin box and marker were new target identities relative to the exploratory comparison.
+The shelf and tabletop use the same target meshes, object transforms and cameras in both simulators. The generator crossed two surfaces, two targets and two blockers and selected two layouts for each combination. Each layout has a block of 32 reserved development seeds. The generator takes the first seed that meets its geometric, framing and duplicate checks. Feasibility trials used separate seeds. A pudding box failed to fit the shelf before collection. The final gelatin box and marker were new target identities relative to the exploratory comparison. The simulation images use textured YCB-Video object models~\citep{ycb,posecnn}.
 
-Each of five nominal stops supplies a clear retained reference. The direction of the horizontal translation and the sign of yaw cycle across layouts and stops. In Isaac Sim 6.2.0.0, USD visibility controls whether RTX renders the target. In MuJoCo 3.17.0, the target geoms move to an excluded rendering group. Mesa llvmpipe renders the scene. Both interventions retain the object definition and nominal transform. An enabled flag records the intervention, and native instance masks record visible target pixels. A fully hidden retained object can have an empty visible mask.
+Each of five stops supplies an earlier image with the target kept and the blocker parked. The direction of the 6\,cm horizontal shift and the sign of the $3^\circ$ turn cycle across layouts and stops. In Isaac Sim 6.2.0.0, USD visibility controls whether RTX renders the target. In MuJoCo 3.17.0, the target geoms move to an excluded rendering group, and Mesa llvmpipe renders the scene. Both interventions keep the object definition and pose. An enabled flag records the intervention, and native instance masks record visible target pixels. A fully hidden kept object can have an empty visible mask.
 
-Each renderer produces $2304\times1296$ RGB. Lanczos resampling delivers $1200\times675$ inputs. The numeric reference box encloses the scaled, half-open native bounds. The inference call excludes filenames, pairing information, interventions, masks, camera parameters and registration ground truth. Each original verifier independently scored each member of a pair. The evaluator compared both complete decoded images and the box across states and repeated the image check at native resolution.
+Each renderer produces $2304\times1296$ RGB. Lanczos resampling delivers $1200\times675$ inputs. The numeric reference box encloses the scaled, half-open native bounds. The inference call excludes filenames, pairing information, interventions, masks, camera parameters and registration ground truth. Each verifier scored each member of a pair independently. The evaluator compared both complete decoded images and the box across states and repeated the image check at native resolution.
 
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=\linewidth]{figures/counterfactual-example.png}
-  \caption{Exploratory MuJoCo examples. The outline marks the remembered tuna can. Changing its state alters 12,159 of 810,000 pixels in the tabletop revisit. On the shelf all 810,000 revisit pixels match. The verifier sees one revisit per query. These crops illustrate the intervention.}
+  \includegraphics[width=\linewidth]{figures/counterfactual-example.pdf}
+  \caption{Exploratory MuJoCo examples. The outline marks the remembered tuna can. Changing its state alters 12,159 of 810,000 pixels in the tabletop revisit. On the shelf all 810,000 revisit pixels match. A verifier sees one revisit per query.}
   \label{fig:exploratory}
 \end{figure}
 
-The exploratory set comprised ten layouts, five per environment, with three camera-motion magnitudes and five stops. At the largest motion, dense geometry found 25/25 clear tabletop removals in each simulator. Homography found 17/25 in Isaac Sim and 16/25 in MuJoCo. Across 1,200 queries, dense geometry gained 113 correct answers and lost 70 relative to homography. It introduced two false deletions of the same retained foam brick at one MuJoCo shelf stop, with the blocker parked and placed. On another fully blocked shelf pair, homography reported removal in both worlds (Figure~\ref{fig:exploratory}). These observations informed the choice of main endpoint and controls.
+Ten separate exploratory layouts, five per surface, informed the choice of comparators and endpoints, with three camera-motion magnitudes and five stops. At the largest motion, dense geometry found 25/25 clear tabletop removals in each simulator. The homography baseline found 17/25 in Isaac Sim and 16/25 in MuJoCo. Across 1,200 queries, dense geometry gained 113 correct answers and lost 70 relative to the homography baseline. It introduced two false deletions of the same kept foam brick at one MuJoCo shelf stop, with the blocker parked and in place. On another fully blocked shelf pair, the homography baseline answered \emph{removed} for both twins (Figure~\ref{fig:exploratory}).
 
-\section{Verifier settings and capability screens}
+\section{Verifier settings and the adoption rule}
 \label{app:operating}
 
-\paragraph{Geometry.}
-The homography uses a coarse-to-fine enhanced correlation coefficient fit to image edges outside the target neighborhood~\citep{ecc}. Dense geometry estimates camera pose and depth and discards out-of-frame, invalid and depth-inconsistent projections~\citep{vggt,geoscd}. After registration, both methods compare DINOv2 patch features and estimate obstruction from detections and local foreground and background changes~\citep{dinov2,yoloworld}. Registration must pass and local quality must reach 0.30. A similarity of at least 0.70 gives \emph{present}. A similarity of at most 0.60 with obstruction at most 0.40 gives \emph{removed}. All other cases give \emph{unknown}.
+\paragraph{Geometric verifiers.} The homography baseline uses a coarse-to-fine enhanced correlation coefficient fit to image edges outside the target neighborhood~\citep{ecc} and rejects shifts above 200 input pixels. Dense geometry estimates camera pose and depth with VGGT and projects the box with a visibility filter adapted from GeoSCD, which discards out-of-frame, invalid and depth-inconsistent projections~\citep{vggt,geoscd}. This VGGT gate abstains when less than 60\% of the reference box has a usable map. After registration, both methods compare DINOv2 patch features and estimate obstruction from YOLO-World detections and local foreground and background changes~\citep{dinov2,yoloworld}. Registration must pass and local quality must reach 0.30. A similarity of at least 0.70 gives \emph{present}. A similarity of at most 0.60 with obstruction at most 0.40 gives \emph{removed}. All other cases give \emph{unknown}.
 
-\paragraph{Zero-shot Qwen.}
-The reader receives two $768\times432$ scene images with the reference box marked, a reference crop, and a warped revisit crop. Each crop fits within $512\times512$ pixels. Although the prompt describes the reference crop as enlarged, preprocessing only downsizes oversized crops. Black pixels in the warped crop denote locations without a mapping. The reader uses greedy decoding and a parser for three literal answers.
-The development screen required at least 34/36 correct identical-view answers and 36/40 correct per clear class. Qwen scored 36/36 on unchanged references, 40/40 on clear retained targets, and 40/40 on clear removals. Each simulator supplied 20 of each clear class across nominal and moved cameras. All outputs parsed. The median reference box area was 9,496.5 pixels in the screen and 6,666 on main inputs admitted by registration. The screen contained no hidden targets.
+\paragraph{Zero-shot Qwen.} The reader runs only after the VGGT gate passes. It receives two $768\times432$ scene images with the reference box marked, a reference crop, and a warped revisit crop. Each crop fits within $512\times512$ pixels. Although the prompt describes the reference crop as enlarged, preprocessing only downsizes oversized crops. Black pixels in the warped crop mark locations without a mapping. The reader uses greedy decoding and a parser for three literal answers. A development screen required at least 34/36 correct answers on unchanged views and 36/40 correct per clear class. Qwen scored 36/36 on unchanged references, 40/40 on clear kept targets and 40/40 on clear removals. Each simulator supplied 20 of each clear class across exact and moved cameras. The screen contained no hidden targets.
 
-\paragraph{Trained STILL.}
-The authors' seed-2 verifier scores the first-token probability of change in red-box crops~\citep{still,still-weights}. Pi3 estimates a projected box from the two RGB images~\citep{pi3}. A crop must have nondegenerate bounds and pass the authors' 0.30 visibility cutoff. We use a constant proposal weight because the target and reference box are supplied. The original SD-V detector also uses proposal confidence. We scored each distinct input tuple once within a split and restored every case to its original position for evaluation.
+\paragraph{Fine-tuned Qwen (STILL).} The authors' seed-2 checkpoint scores the first-token probability of \emph{changed} in red-box crops~\citep{still,still-weights}. Pi3 estimates a projected box from the two RGB images~\citep{pi3}. A crop must have nondegenerate bounds and pass the authors' 0.30 visibility cutoff. The score is rounded to five decimals before the threshold. We use a constant proposal weight because the target and box are supplied. We scored each distinct input once and restored every case to its original position for evaluation. Development supplied 400 kept and 400 removed queries from ten layouts. Selecting the place threshold for maximum removal F1 gave 0.00071. Selecting it for zero development false deletions gave the conservative value of 0.11916. A third rule uses the geometric mean of the scene and place scores when a crop exists, and the scene score alone otherwise, with a development threshold of about 0.0003872983. The authors' own threshold was calibrated on their detection scenes. No complete image-pair and box combination crossed the split.
 
-Development supplied 400 retained and 400 removed queries. Selecting the place threshold for maximum removal F1 gave 0.00071. Selecting it for zero development false deletions gave the conservative value of 0.11916. A third rule uses the geometric mean of the scene and place change scores when a crop exists, and the scene score alone otherwise. Its development-selected threshold was approximately 0.0003872983. The original authors used a threshold calibrated on their own detection scenes. Our binary endpoint counts a withheld deletion on a removed target as a miss. It counts a deletion of a retained target as a false deletion.
+\paragraph{The two Qwen systems differ in more than fine-tuning.} Zero-shot Qwen uses the VGGT gate, two full views, two crops and a three-answer prompt. STILL uses Pi3 boxes, two red-box crops, a change score and a threshold. The names describe the checkpoints only.
 
-\section{Geometric and zero-shot outcomes by simulator}
+\paragraph{The adoption rule.} Before scoring the main panel we required dense geometry to show a gain on clear removals after camera motion in each simulator, net gains on at least two tabletop layouts per simulator, zero new wrong definite answers relative to the homography baseline anywhere on the panel, and abstention on every identical pair. An engine with no identical pair leaves the last condition unassessed. The dense adapter had failed its development stop rule and was kept at the same settings for this measurement. Local design records predate the new layouts, and the protocol and results first appeared together in public Git history. The bootstrap resamples whole layouts within the shelf and tabletop strata, and each draw keeps the stops, target states, verifiers and both simulators of a layout.
+
+\section{Main-panel outcomes by simulator}
 \label{app:geometry}
 
 \begin{table}[htbp]
   \centering
-  \caption{Original three-output verifiers on every main intervention. Each simulator supplied 640 queries, including 320 retained and 320 removed objects. Correct and definite counts include both states. A false presence asserts that a removed object remains.}
+  \caption{The three original verifiers on every main intervention. Each simulator supplied 640 queries, 320 kept and 320 removed. Correct and definite counts include both states. A false presence asserts that a removed object remains.}
   \label{tab:coverage}
   \begin{tabular}{llrrrr}
     \toprule
-    Simulator & Verifier & Correct & Definite & \shortstack[r]{False\\ removal} & \shortstack[r]{False\\ presence}\\
+    Simulator & Verifier & Correct & Definite & \shortstack[r]{False\\ deletion} & \shortstack[r]{False\\ presence}\\
     \midrule
     \CoverageRows
     \bottomrule
   \end{tabular}
 \end{table}
 
-On clear moved-camera shelf removals, both geometric methods scored 37/40 in Isaac Sim. The score rose from 33/40 to 38/40 in MuJoCo (Figure~\ref{fig:targets}). Across all interventions, dense geometry gained 26 correct answers and lost 16 in Isaac Sim. It gained 38 and lost 27 in MuJoCo. The three original verifiers completed all 3,840 evaluations. An always-abstaining rule gives zero correct answers and zero errors. Always reporting removal gives 80/80 on the clear moved-camera removal endpoint and falsely deletes all 320 retained objects per simulator.
+Table~\ref{tab:coverage} gives every answer of the three original verifiers by simulator. On clear shelf removals after camera motion, both geometric verifiers scored 37/40 in Isaac Sim, and the score rose from 33/40 to 38/40 in MuJoCo (Figure~\ref{fig:targets}). On the tabletop, scores rose from 30/40 to 39/40 in Isaac Sim and from 30/40 to 40/40 in MuJoCo. Six of eight Isaac Sim and seven of eight MuJoCo tabletop layouts improved on balance. Across all interventions, dense geometry gained 26 correct answers and lost 16 in Isaac Sim, and gained 38 and lost 27 in MuJoCo. Of its two new false deletions, one marker was behind the wide panel and the other had 1,518 native target pixels visible with the blocker parked. Dense geometry avoided a homography error in a third layout. An always-abstaining rule gives zero correct answers and zero errors. Always answering \emph{removed} gives 80/80 on the clear moved-camera endpoint and erases all 320 kept objects per simulator.
 
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=.94\linewidth]{figures/primary-by-target.png}
-  \caption{Correct clear removal decisions after camera motion. Each group contains four layouts and five stops per layout. Offset markers show equal counts.}
+  \includegraphics[width=\linewidth]{figures/primary-by-target.pdf}
+  \caption{Clear removals found after camera motion, by surface and target. Each group contains four layouts and five stops per layout.}
   \label{fig:targets}
 \end{figure}
 
 \begin{table}[htbp]
   \centering
-  \caption{Identical retained/removed input pairs by simulator. The last three columns count definite decisions on both twins by the original systems. A dash denotes an empty comparison set.}
+  \caption{Identical kept/removed input pairs by simulator. The last three columns count pairs on which the original verifiers gave a definite answer for both twins. A dash marks an empty set.}
   \label{tab:exact}
   \begin{tabular}{lrrrrr}
     \toprule
-    Simulator & \shortstack[r]{Identical\\ / all pairs} & \shortstack[r]{Layouts\\ with a pair} & Homography & \shortstack[r]{Dense\\ geometry} & \shortstack[r]{Zero-shot\\ Qwen}\\
+    Simulator & \shortstack[r]{Identical\\ / all pairs} & \shortstack[r]{Layouts\\ with a pair} & \shortstack[r]{Homography\\ baseline} & \shortstack[r]{Dense\\ geometry} & \shortstack[r]{Zero-shot\\ Qwen}\\
     \midrule
     \ExactRows
     \bottomrule
   \end{tabular}
 \end{table}
 
-The wide panel completely hid the target at 76/80 placed positions per simulator, and the white box did so at 12/80. None of the 160 parked-blocker pairs per simulator produced identical inputs (Table~\ref{tab:exact}). At MuJoCo shelf PAM05, stop P5, local image quality was 0.737 on the identical pair that dense geometry deleted. Qwen's gate admitted four exact pairs across PAM01, PAM02 and PAM05. All four used the wide blocker, the moved camera, and stop P4 or P5. The gate stopped both members of every other exact pair.
+The target contributed zero native mask pixels at the same 88 of 160 blocker-in-place positions in both simulators, spanning all 16 layouts. The wide panel hid the target completely at 76/80 such positions per simulator, and the white box at 12/80. None of the 160 parked-blocker pairs per simulator produced identical inputs (Table~\ref{tab:exact}). At the one identical MuJoCo shelf pair that it deleted, dense geometry aligned the blocker to the remembered location, obtained a target similarity of 0.391 and obstruction of 0.167, and answered \emph{removed} for both twins. The VGGT gate admitted four identical pairs, all with the wide blocker, the moved camera and one of the two rightmost stops. Across all 640 pairs, 176 kept targets were completely hidden, 402 fully exposed, four had at least 99.95\% but less than full exposure, and 58 fell between.
 
-Across all 640 pairs, 176 were completely hidden. Another 402 had full exposure, and four had at least 99.95\% but less than full exposure. The remaining 58 pairs fell between those groups. Of the 51 Qwen false deletions, 29 came from the nominal camera pose. Among the 406 retained targets with at least 99.95\% exposure, Qwen's false deletions by increasing thirds of native silhouette area were 33/135, 10/135 and 4/136. Target identity, layout and size varied together.
+\begin{table}[htbp]
+  \centering
+  \caption{All six main-panel operating points. Both rates use all 640 targets of each state, including abstentions. The last column counts identical MuJoCo pairs deleted in both states.}
+  \label{tab:deletion}
+  \begin{tabular}{lrrr}
+    \toprule
+    System & \shortstack[r]{Removals found\\ / 640 removed} &
+      \shortstack[r]{False deletions\\ / 640 kept} &
+      \shortstack[r]{Both deleted\\ / 88 pairs} \\
+    \midrule
+    \DeletionRows
+    \bottomrule
+  \end{tabular}
+\end{table}
 
-Zero-shot Qwen found 80/80 clear moved-camera removals in Isaac Sim and 79/80 in MuJoCo. It also falsely deleted 11 parked-blocker retained targets per simulator. In every parked-blocker retained query, at least 99.96\% of the native silhouette was exposed. Among the 834 queries admitted by the shared gate, Qwen itself abstained twice. Dense geometry found 399/419 removals and erased 2/415 retained objects. It correctly reported \emph{present} on 42 of Qwen's 49 additional false deletions.
+\paragraph{STILL against zero-shot Qwen.} Table~\ref{tab:deletion} lists all six main-panel operating points. The difference in missed-removal rates, STILL minus Qwen, was $-6.7$ percentage points (paired 95\% layout interval $-11.6$ to $-2.2$). The false-deletion difference was $-2.3$ points ($-8.6$ to $+4.2$). These intervals hold the development threshold fixed. The VGGT gate admitted 419 removed and 415 kept queries (a filter applied after scoring). Qwen found all 419 removals and erased 51 kept targets there. On the same 834 queries STILL found 405 and erased one. Among the 446 queries the gate rejected, STILL found another 57 removals and erased 35 kept targets. Missing crops accounted for 153 of STILL's 178 missed removals. On the 88 identical pairs, Pi3 supplied usable crops for 16. STILL deleted both twins of 11 pairs, scored below threshold on five, and withheld deletion for lack of a crop on 72. The conservative threshold deleted both twins of one pair (Figure~\ref{fig:still-crops}). Adding the whole-scene score raised that count to 79.
+
+\paragraph{A clear-view control for Qwen.} On 80 kept MuJoCo queries the earlier image and the revisit were identical within the query. Both geometric verifiers answered \emph{present} on all 80, and Qwen deleted the object on seven. Of its 51 false deletions, 29 came from the exact camera pose. Among the 406 kept targets with at least 99.95\% exposure, Qwen's false deletions by increasing thirds of silhouette area were 33/135, 10/135 and 4/136. Target identity, layout and size varied together. In a post hoc check on the 834 queries that passed the VGGT gate, a dense match score below 0.60 found the same 419 removals as Qwen and erased six kept objects.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{figures/still-registered-pair.pdf}
+  \caption{The crops given to STILL for one identical MuJoCo tabletop pair at the middle stop. The revisit crop shows the panel whether the gelatin box is still there or not. This was the only identical pair above the conservative threshold. Both geometric verifiers abstained.}
+  \label{fig:still-crops}
+\end{figure}
+
+\section{The two declared re-tests}
+\label{app:retests}
+
+\paragraph{Rule.} Both re-tests use one rule, written before scoring. The VGGT gate passes when the saved zero-shot Qwen record of the query has no registration failure; the gate was not run again. Pi3 and STILL then score the query with the settings and the threshold locked on 20 November. The pair answers \emph{removed} only when the gate passes and STILL answers \emph{removed}. The protocol of re-test 1 has the SHA-256 prefix \texttt{14f574b5}, and that of re-test 2 the prefix \texttt{5b371be7}. Each protocol fixed three readings before scoring. ``Repeats'' required at most one false deletion, no deletion on an identical twin, and at least as many removals found as the homography baseline. ``Does not repeat'' required at least as many false deletions as zero-shot Qwen behind the same gate. Every other result is ``partly repeats''. Both re-tests read ``partly repeats''. The layout bootstrap of the difference in false deletions, pair minus zero-shot Qwen, gave $-16$ (95\% interval $-25$ to $-8$) in re-test 1 and $-8$ ($-14$ to $-3$) in re-test 2. The protocols of 2 December state that the checks are reported apart from the audit published on 23 November. This edition reports them in their own columns, does not pool them with the main panel, and leaves every main-panel number as published.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Re-test 1, removals found / false deletions. Corridor: 96 removed and 96 kept. Workshop: 160 and 160. The 64 identical MuJoCo pairs (24 corridor, 40 workshop) gave no deletion by the pair or by STILL alone.}
+  \label{tab:retest-one}
+  \begin{tabular}{lrrrrrr}
+    \toprule
+    & \multicolumn{2}{c}{Corridor} & \multicolumn{2}{c}{Workshop} & \multicolumn{2}{c}{Both} \\
+    \cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+    System & found & false & found & false & found & false \\
+    \midrule
+    \RetestOneRows
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\paragraph{Re-test 1: corridor and workshop.} Table~\ref{tab:retest-one} gives the counts by panel. The panels share eight layouts, so they are not independent. The VGGT gate passed 235 queries. Pi3 withheld the crop on 261 queries, including all 256 with the door closed, so this re-test never showed STILL a hidden view. Of zero-shot Qwen's 16 false deletions, 10 were on door-closed corridor views that the gate passed and 6 on open-door workshop views. A plumbing check re-scored ten main-panel inputs, and every rounded score equaled its 20 November value. One deviation is logged: a Git index file in the 20 November folder on the workstation changed time during the session. The tracked scripts did not change. The independent recount matched every count. Its bootstrap interval, $-26$ to $-7$, differs from the evaluator's $-25.0$ to $-7.975$ only in the percentile method.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Re-test 2, removals found / false deletions. Primary set: 96 removed and 96 kept, leveled and straight-on cameras. Replication set: 64 and 64, replayed oblique stops of the main panel.}
+  \label{tab:retest-two}
+  \begin{tabular}{lrrrr}
+    \toprule
+    & \multicolumn{2}{c}{Primary set} & \multicolumn{2}{c}{Replication set} \\
+    \cmidrule(lr){2-3}\cmidrule(lr){4-5}
+    System & found & false & found & false \\
+    \midrule
+    \RetestTwoRows
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\paragraph{Re-test 2: level shelf.} Table~\ref{tab:retest-two} gives the counts of both sets. The primary set has 48 kept targets with the blocker in place. By the simulator masks, 30 are fully hidden, 10 partly visible and 8 fully visible. Pi3 gave a crop on 26 of the 48. The VGGT gate passed 5 of the 48: 4 fully visible and one with 65\% visible. It passed no fully hidden target. STILL alone erased 12 of the 48, and the gate rejected all 12 views. A plumbing check compared the 64 replayed MuJoCo queries with their 20 November scores, and all 64 were equal. On the 7 identical pairs of the replication set, the pair deleted both twins of one pair, and zero-shot Qwen deleted both twins of four. The two false deletions of the pair in the replication set have raw scores of 0.0007096 and 0.0007097. The locked rule rounds to five decimals first, so both count as deletions. One is the same input as the single false deletion of gated STILL on the main panel. The other is an Isaac Sim re-render of a main-panel view with a fully visible target, which had scored 0.00055 on 20 November. An independent recount compared 11,258 cells and found no difference.
+
+\section{The earlier view-selection test}
+\label{app:selection}
+
+The proposed project was active view selection on a five-stop camera arc in Isaac Sim. A frozen test ran on 6 November on 200 test arrangements (100 shelf and 100 tabletop) in two lighting conditions. Each environment and lighting had 100 episodes with a visible kept target, 100 with an occluded kept target and 100 with the target removed. This gives 1,200 episodes, 800 kept and 400 removed. Every selector shared one stopping rule: \emph{removed} only after two clear misses, within a budget of three further views. At that setting a geometric order found 326 of 400 removals, a fixed order chosen afterwards on development data found 329, the learned ranker found 336, and an untrained rule that goes to the side named by a left-or-right cue also found 336. The hindsight-best order, which uses all five views, found 343 (86 + 86 + 89 + 82). The learned ranker made the same decision as the untrained rule in every episode. No two-miss selector made a false deletion in the 800 kept episodes. The test cannot compare selectors on false deletions: across all five views, only 1 of the 800 kept episodes had one clear miss and none had two, so no order of stops could have made a false deletion. The primary contrast, learned ranker minus geometric order, was inconclusive in three of four environment and lighting cells. The fixed order was chosen by a reviewer who knew the test outcomes. View selection thus had little room to improve, and the safety risk sat in the single-view decision.
 
 \section{What the fixed-camera calibration measures}
 \label{app:calibration}
 
-Four separate layouts used a tuna can or foam brick and a side-offset blocker. A base render, two fresh repeats and a distractor-only change accompanied each intervention. The evaluator selected a $7\times7$ patch inside the intersection of the reference mask and the exposed retained-target mask. At least 25 pixels had to qualify. Their mean absolute RGB change had to reach 8 on the 0--255 scale and exceed the larger first-repeat difference by at least 4. Second repeats and distractor changes in each physical state served as negative controls. The screen required zero false triggers, at least eight of ten clear pairs per environment and engine, and a partly visible positive pair in every layout.
+Four separate layouts used a tuna can or foam brick and a side-offset blocker. A base render, two fresh repeats and a distractor-only change accompanied each intervention. The evaluator selected a $7\times7$ patch inside the intersection of the reference mask and the exposed kept-target mask. At least 25 pixels had to qualify. Their mean absolute RGB change had to reach 8 on the 0--255 scale and exceed the larger first-repeat difference by at least 4. Second repeats and distractor changes in each physical state served as negative controls. The screen required zero false triggers, at least eight of ten clear pairs per environment and simulator, and a partly visible positive pair in every layout.
 
-The check detected all 20 parked-blocker target interventions per simulator. Each also supplied 13 eligible placed pairs and 132 eligible negative controls. None of these controls triggered. For the remaining 28 of 160 planned negative comparisons per simulator, the evaluator found no eligible patch. Whole-image change exceeded both repeats on 74/80 Isaac Sim and 72/80 MuJoCo distractor manipulations.
+The check detected all 20 parked-blocker target interventions per simulator. Each also supplied 13 eligible blocked pairs and 132 eligible negative controls. None of these controls triggered. For the remaining 28 of 160 planned negative comparisons per simulator, the evaluator found no eligible patch. Whole-image change exceeded both repeats on 74/80 Isaac Sim and 72/80 MuJoCo distractor manipulations.
 
-Both simulators missed the required yield on partly visible targets. The shelf can in PAC01 produced three fully exposed views, one fully hidden view and one sliver. In MuJoCo, the sliver occupied three native columns and 74 of 6,155 isolated target pixels. No $7\times7$ patch could contain 25 target pixels (Figure~\ref{fig:sliver}). Successful partly visible sites in the other three layouts exposed approximately 48.4\%, 1.9\% and 97.8\% of the silhouette. Only the first falls between 10\% and 90\%.
+Both simulators missed the required yield on partly visible targets. The shelf can in one calibration layout produced three fully exposed views, one fully hidden view and one sliver. In MuJoCo, the sliver occupied three native columns and 74 of 6,155 isolated target pixels. No $7\times7$ patch could contain 25 target pixels (Figure~\ref{fig:sliver}). Successful partly visible sites in the other three layouts exposed approximately 48.4\%, 1.9\% and 97.8\% of the silhouette. Only the first falls between 10\% and 90\%.
 
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=\linewidth]{figures/calibration-sliver.png}
-  \caption{Fixed-camera MuJoCo calibration. Only a sliver of the retained can is visible beyond the panel. The right-hand view shows native instance-mask pixels available to the evaluator.}
+  \includegraphics[width=\linewidth]{figures/calibration-sliver.pdf}
+  \caption{Fixed-camera MuJoCo calibration. Only a sliver of the kept can is visible beyond the panel. The right panel shows the native instance-mask pixels available to the evaluator.}
   \label{fig:sliver}
 \end{figure}
 
-Changing the midpoint convention for a half-open box changed seven local contrast values across the two engines. All positive-pair and qualification verdicts stayed the same. Five calibration pairs per simulator had zero visible target pixels. In Isaac Sim the median whole-image mean absolute difference at scoring resolution was 0.321 intensity levels across physical states and 0.326 within same-state repeats. Both medians were zero in MuJoCo.
+Changing the midpoint convention for a half-open box changed seven local contrast values across the two simulators. All positive-pair and qualification verdicts stayed the same. Five calibration pairs per simulator had zero visible target pixels. In Isaac Sim the median whole-image mean absolute difference at scoring resolution was 0.321 intensity levels across physical states and 0.326 within same-state repeats. Both medians were zero in MuJoCo.
 
 \paragraph{Why the hidden Isaac Sim images differ.}
-We reexamined the 88 fully hidden pairs from the main panel at native resolution. Across the recorded object, shelf and camera fields, only target visibility differed between twins. The blocker mask covered the entire isolated target silhouette at every position. A pixel counted as changed if any RGB channel differed. The median share of changed pixels was 59.2\%, yet the median whole-image mean absolute difference was only 0.293 intensity levels. On 80 unchanged nominal views with the blocker parked, the corresponding median was 0.309. A median of 99.66\% of changed pixels fell outside the target's isolated silhouette, which itself occupies only a small part of the frame.
+We reexamined the 88 fully hidden pairs of the main panel at native resolution. Across the recorded object, shelf and camera fields, only target visibility differed between twins. The blocker mask covered the entire isolated target silhouette at every position. A pixel counted as changed if any RGB channel differed. The median share of changed pixels was 59.2\%, yet the median whole-image mean absolute difference was only 0.293 intensity levels. On 80 unchanged views at the exact pose with the blocker parked, the corresponding median was 0.309. A median of 99.66\% of changed pixels fell outside the target's isolated silhouette.
 
-To check for reproducible local changes, we revisited the five fully hidden calibration views in a post hoc analysis. We divided each original image pair into disjoint $16\times16$ native-pixel tiles and selected the tile with the greatest absolute difference in mean intensity across states. We then evaluated the same tile in two additional archived render pairs at that camera. In four views the tile was brighter after removal on both repeats and lay entirely outside the target and blocker footprints. Its smallest contrast across states exceeded its largest range within either state. The fifth tile reversed sign on one repeat. Figure~\ref{fig:indirect} shows the largest base contrast. A change in indirect lighting is plausible. Capture always rendered the placed, retained state before the placed, removed state, and there was no lighting ablation. These captures cannot identify a specific rendering mechanism or assign a cause to each of the 88 main pairs.
+To check for reproducible local changes, we revisited the five fully hidden calibration views in a post hoc analysis. We divided each original image pair into disjoint $16\times16$ native-pixel tiles and selected the tile with the greatest absolute difference in mean intensity across states. We then evaluated the same tile in two additional archived render pairs at that camera. In four views the tile was brighter after removal on both repeats and lay entirely outside the target and blocker footprints. Its smallest contrast across states exceeded its largest range within either state. The fifth tile reversed sign on one repeat. Figure~\ref{fig:indirect} shows the largest base contrast. A change in indirect lighting is plausible. Capture always rendered the blocked, kept state before the blocked, removed state, and there was no lighting ablation. These captures cannot identify a rendering mechanism or assign a cause to each of the 88 main pairs.
 
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=\linewidth]{figures/isaac-hidden-patch.png}
-  \caption{Isaac Sim calibration, tabletop PAC04, stop P3. The left outline locates the enlarged crops. The crop outlines mark the same $16\times16$ tile on the exposed tabletop. The tile was 33.9 levels brighter in the removed frame of the base pair and 34.3 and 33.4 levels brighter in the two repeats. The retained foam brick was entirely hidden.}
+  \includegraphics[width=\linewidth]{figures/isaac-hidden-patch.pdf}
+  \caption{Isaac Sim calibration, one tabletop layout at the middle stop. The left outline locates the enlarged crops. The crop outlines mark the same $16\times16$ tile on the exposed tabletop. The tile was 33.9 levels brighter in the removed frame of the base pair and 34.3 and 33.4 levels brighter in the two repeats. The kept foam brick was entirely hidden.}
   \label{fig:indirect}
 \end{figure}
 
 \section{Camera and room sensitivity}
 \label{app:rooms}
 
-Four previously identified MuJoCo shelf pairs again elicited removal on both states from the zero-shot system at their original camera angles. Rotating each camera in place to level the shelf edge caused registration to reject all four pairs. The language model then received none of them.
+Four previously identified MuJoCo shelf pairs again drew \emph{removed} on both twins from zero-shot Qwen at their original camera angles. Rotating each camera in place to level the shelf edge caused the VGGT gate to reject all four pairs, so Qwen received none of them.
 
-Eight fresh service-corridor layouts placed a bottle or drill behind a sliding door. The declared oblique test produced zero double-removal calls on eight identical MuJoCo pairs. A secondary frontal view gave seven on eight pairs. Both camera position and heading changed.
-
-The furnished workshop revisited the same eight layouts after changing the room and door bay. Its declared frontal test gave zero double-removal calls on eight identical MuJoCo pairs. All eight failed registration. Homography classified all 80 open-door controls correctly in each simulator and abstained on every closed-door query. The zero-shot system found all 40 open-door removals per simulator. It falsely deleted an exposed drill on 4/40 retained queries in Isaac Sim and 2/40 in MuJoCo. All six errors occurred on the two added robot camera mounts. The corridor and workshop share layouts, and the furnishing, light and door geometry changed together.
+Eight fresh service-corridor layouts placed a bottle or a drill behind a sliding door. At the declared oblique view, zero-shot Qwen deleted both twins of none of the eight identical MuJoCo pairs (the homography baseline deleted both twins of one). At a secondary frontal view, zero-shot Qwen deleted both twins of seven of eight pairs. Both camera position and heading changed. The furnished workshop revisited the same eight layouts after changing the room and door bay. Its declared frontal test gave zero double-removal calls on eight identical MuJoCo pairs, and all eight failed registration. The homography baseline classified all 80 open-door controls correctly in each simulator and abstained on every closed-door query. Zero-shot Qwen found all 40 open-door removals per simulator. It erased an exposed drill on 4/40 kept queries in Isaac Sim and 2/40 in MuJoCo, all on the two added robot camera mounts. The furnishing, light and door geometry changed together.
 
 \section{Retrospective replay with a reference at each stop}
 \label{app:replay}
 
-The archived panel contains five stops for each combination of simulator, layout, camera-motion level, blocker position and target state. The replay kept any definite homography answer across 640 blocker-placed starts. After an abstention, it took the saved answer from one of the other four stops while holding the other conditions fixed. That answer used the alternate stop's own earlier reference image, target box, and revisit. Across the 1,772 alternate-stop choices for the 443 homography abstentions, both the reference image and its box differed from those at the starting stop.
+The archived panel contains five stops for each combination of simulator, layout, camera motion, blocker position and target state. The replay kept any definite homography answer across the 640 blocker-in-place starts. After an abstention, it took the saved answer from one of the other four stops while holding the other conditions fixed. That answer used the alternate stop's own earlier image, box and revisit. Across the 1,772 alternate-stop choices for the 443 homography abstentions, both the earlier image and its box differed from those at the starting stop.
 
-The starting stop alone gave 196/640 correct decisions (30.6\%). A uniform choice among the alternatives averaged 268.5 (42.0\%). Choosing the alternative with the greatest exposure in the retained twin's evaluator mask gave 292 (45.6\%). The starting and mask-assisted rules each made one false deletion. A ceiling that used both the true state and every alternative's answer reached 319 (49.8\%). These numbers describe a system that stores a reference at each stop and switches to a second reference/revisit pair after abstaining. Evaluating an extra revisit with a single stored reference would require scoring the new revisit against the starting reference and box. The replay used the inspected layouts and omitted travel costs. The proposed study on fresh layouts ended before collection.
-
-\section{Relation to other evaluation designs}
-\label{app:related}
-
-PBD-AG tests false absence in robot memory by requiring repeated observable misses based on measured depth~\citep{pbdag}. A robot using SafeVantage can seek evidence from reachable viewpoints under a travel budget~\citep{safevantage}. VA-TAMP obtains observations for actions that depend on uncertain object models~\citep{vatamp}. Our interface fixes a previously identified object, its earlier RGB box and one revisit. With these inputs, certainty about a particular deletion can be tested without choosing a new action.
-
-TRAPSBench pairs answerable and unanswerable physics questions. The Counterfactual Memory Audit varies the available history while fixing the current observation~\citep{trapsbench,cma}. Our intervention holds the supplied history fixed too. SpatialUncertain uses geometry and human screening to evaluate reasoning on occluded views and includes a separate task on perspective and apparent size~\citep{spatialuncertain}. VAD-R studies when models refrain from answering without being prompted to abstain~\citep{vad-r}. Our zero-shot system receives an explicit unknown option. These tasks motivate separating an accurate guess, a supported update and an abstention.
+The starting stop alone gave 196/640 correct decisions (30.6\%). A uniform choice among the alternatives averaged 268.5 (42.0\%). Choosing the alternative with the greatest exposure in the kept twin's evaluator mask gave 292 (45.6\%). The starting and mask-assisted rules each made one false deletion. A ceiling that used both the true state and every alternative's answer reached 319 (49.8\%). These numbers describe a system that stores a reference at each stop and switches to a second reference and revisit after abstaining. An extra revisit scored against a single stored reference would keep the starting image and box fixed. The replay used the inspected layouts and ignored travel costs.
 
 \section{Data and reproducibility}
 \label{app:data}
 
-The \href{https://github.com/Adithya-Rajendran/cmpe249-active-verification/releases/tag/scene-memory-audit-v1}{versioned data release} contains the delivered RGB images and their hashes, native renders with evaluator masks, target assignments, case and pair tables, primary protocol, calibration measurements and original scorer outputs. It includes a second analysis implementation from the same project. The visibility analysis and alternate-stop replay reuse these archived cases.
-
-The \href{https://github.com/Adithya-Rajendran/cmpe249-active-verification/blob/a88d89fc5c92f4f18f7a7a1d5947bc59f3b37161/paper/README.md\#reproduce-the-trained-still-comparison}{trained-comparison guide} provides the development and main probabilities, registered boxes, operating points, restored per-query decisions, inference commands and CPU recount. It identifies the exact \href{https://huggingface.co/oran9er/STILL-Qwen3.5-9B/tree/81d9373e1dd9c07c537d5fb2436b36a26a2206b4}{trained STILL} and \href{https://huggingface.co/Qwen/Qwen3.5-9B/tree/c202236235762e1c871ad0ccb60c8ee5ba337b9a}{zero-shot Qwen} model revisions~\citep{still-weights,qwen-weights}. The labels record the simulator intervention. No human annotated support on unequal inputs.
+The \href{https://github.com/Adithya-Rajendran/cmpe249-active-verification/releases/tag/scene-memory-audit-v1}{versioned data release} contains the delivered RGB images and their hashes, native renders with evaluator masks, target assignments, case and pair tables, the primary protocol, calibration measurements, the original scorer outputs and the images of the corridor, workshop and level-shelf panels. It includes a second analysis implementation from the same project. The repository's \texttt{paper/evidence} folder holds every table input of this paper. The \texttt{retests} subfolder holds both re-test protocols, the exported Pi3 boxes and STILL scores, the evaluators and the independent recounts. The command \texttt{python3 paper/rebuild\_retest.py corridor-workshop} (or \texttt{level-shelf}) reruns an evaluator on the exported scores and compares its four output files byte for byte with the saved ones. The script \texttt{paper/latency.py} recomputes the median seconds per query. The \href{https://github.com/Adithya-Rajendran/cmpe249-active-verification/blob/main/paper/README.md}{paper guide} gives every command. It identifies the exact \href{https://huggingface.co/oran9er/STILL-Qwen3.5-9B/tree/81d9373e1dd9c07c537d5fb2436b36a26a2206b4}{STILL} and \href{https://huggingface.co/Qwen/Qwen3.5-9B/tree/c202236235762e1c871ad0ccb60c8ee5ba337b9a}{zero-shot Qwen} model revisions~\citep{still-weights,qwen-weights}. The labels record the simulator intervention. No human annotated visual support on unequal inputs.

@@ -1,21 +1,32 @@
-"""Count decisions by the retained twin's visibility and draw the descriptive figure."""
+"""Count decisions by the retained twin's visibility and draw the false deletions by visibility.
+
+Run from the paper folder: python3 draw_visibility.py
+It rewrites evidence/answers-by-visibility.csv (the three original verifiers, unchanged since 23 November),
+writes evidence/false-deletions-by-visibility.csv (the four verifiers, kept objects only) and draws
+figures/answers-by-visibility.pdf. The STILL decisions come from main-decisions.csv inside the tracked
+comparison package notes/figures/2026-11-20-still-verifier/trained-still-comparison.zip.
+"""
 
 import csv
+import io
+import zipfile
 from collections import Counter, defaultdict
 from pathlib import Path
 
-import matplotlib
-
-matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-from matplotlib.patches import Patch
+
+from figure_style import INK, MUTED, NAMES, TEXT_WIDTH, save
 
 ROOT = Path(__file__).resolve().parent
 EVIDENCE = ROOT / "evidence"
+STILL_PACKAGE = ROOT.parent / "notes/figures/2026-11-20-still-verifier/trained-still-comparison.zip"
+CLASSES = (("full", "Fully visible"), ("partial", "Partly visible"), ("hidden", "Fully hidden"))
+CLASS_COLORS = {"full": "#d08c2f", "partial": "#8fb3b8", "hidden": "#2f4b57"}
+FOUR = (("homography", "homography", NAMES["homography"]), ("dense", "dense", NAMES["dense"]),
+        ("registered", "registered_qwen", NAMES["qwen"]), (None, "still_place", NAMES["still"]))
 BANDS = ("0%", "(0%, 10%)", "[10%, 50%)", "[50%, 90%)", "[90%, 99.95%)", "≥99.95%")
 METHODS = {"homography": "Homography", "dense": "Dense geometry", "registered": "Qwen (diagnostic)"}
 STATES = ("PRESENT", "REMOVED")
-COLORS = ("#087969", "#a94125", "#dee4e6")
 
 
 def band_for(retained):
@@ -70,46 +81,86 @@ def count_answers():
     return result
 
 
+def visibility_class(band):
+    """Fully hidden is 0%. Fully visible is the top band (at least 99.95% of the silhouette)."""
+    return "hidden" if band == BANDS[0] else "full" if band == BANDS[-1] else "partial"
+
+
+def false_deletions_by_visibility():
+    """False deletions of kept objects by visibility class and blocker state, for the four verifiers."""
+    with (EVIDENCE / "queries.csv").open(newline="") as src:
+        queries = [r for r in csv.DictReader(src) if r["truth"] == "PRESENT"]
+    with zipfile.ZipFile(STILL_PACKAGE) as package:
+        with package.open("main-decisions.csv") as raw:
+            still = {r["id"]: r for r in csv.DictReader(io.TextIOWrapper(raw, encoding="utf-8"))}
+    counts = Counter()
+    kept = Counter()
+    for row in queries:
+        decisions = still[row["id"]]
+        if decisions["truth"] != "PRESENT":
+            raise ValueError(f"Truth differs for {row['id']}")
+        for column, method, _ in FOUR:
+            if column is not None and decisions[method] != row[column]:
+                raise ValueError(f"Saved decision differs for {row['id']} {method}")
+        cls = visibility_class(band_for(row))
+        blocker = "parked" if row["state"] == "clear_present" else "in_place"
+        kept[cls, blocker] += 1
+        for _, method, _ in FOUR:
+            counts[method, cls, blocker] += decisions[method] == "REMOVED"
+    result = []
+    for _, method, _ in FOUR:
+        for cls, _ in CLASSES:
+            for blocker in ("parked", "in_place"):
+                result.append(dict(verifier=method, visibility=cls, blocker=blocker,
+                                   kept_objects=kept[cls, blocker],
+                                   false_deletions=counts[method, cls, blocker]))
+    return result
+
+
 def draw(rows):
-    pooled = {(r["visible_percent_band"], r["truth"], r["verifier"]): r
-              for r in rows if r["engine"] == "pooled"}
-    fig, axes = plt.subplots(2, 3, figsize=(7.2, 3.8), sharex=True, sharey=True)
-    fig.subplots_adjust(left=0.235, right=0.967, top=0.86, bottom=0.20, wspace=0.20, hspace=0.43)
-    for i, truth in enumerate(STATES):
-        other = "removed" if truth == "PRESENT" else "present"
-        for j, (method, title) in enumerate(METHODS.items()):
-            ax = axes[i, j]
-            for y, band in enumerate(BANDS):
-                row = pooled[band, truth, method]
-                left = 0
-                for field, color in zip((truth.lower(), other, "unknown"), COLORS):
-                    width = 100 * row[field] / row["queries"] if row["queries"] else 0
-                    ax.barh(y, width, left=left, height=0.73, color=color, linewidth=0)
-                    left += width
-            if i == 0:
-                ax.set_title(title, fontweight="bold", color="#172b35", fontsize=9)
-            ax.set_xlim(0, 100)
-            ax.set_ylim(len(BANDS) - 0.5, -0.5)
-            ax.set_xticks([0, 50, 100])
-            ax.tick_params(length=0, labelsize=7.5)
-            for spine in ax.spines.values():
-                spine.set_visible(False)
-        labels = [f"{band}    {pooled[band, truth, 'dense']['queries']:3d}" for band in BANDS]
-        axes[i, 0].set_yticks(range(len(BANDS)), labels)
-        y = axes[i, 0].get_position().y1
-        fig.text(0.008, y + 0.012, ("Target retained", "Target removed")[i],
-                 fontsize=8.7, color="#172b35", weight="bold")
-    fig.text(0.6, 0.103, "Share of queries (%)", ha="center", fontsize=8, color="#172b35")
-    fig.legend(handles=[Patch(facecolor=c, label=s) for c, s in zip(COLORS, ("Correct", "Wrong", "Unknown"))],
-               loc="lower center", ncol=3, frameon=False, fontsize=8.5)
-    fig.savefig(ROOT / "figures/answers-by-visibility.png", dpi=250, facecolor="white")
-    plt.close(fig)
+    total = Counter()
+    kept = Counter()
+    for r in rows:
+        total[r["verifier"], r["visibility"]] += r["false_deletions"]
+        if r["verifier"] == "homography":
+            kept[r["visibility"]] += r["kept_objects"]
+    fig, ax = plt.subplots(figsize=(TEXT_WIDTH, 1.75))
+    fig.subplots_adjust(left=0.235, right=0.985, top=0.80, bottom=0.21)
+    for y, (_, method, label) in enumerate(FOUR):
+        left = 0
+        for cls, _ in CLASSES:
+            value = total[method, cls]
+            if value:
+                ax.barh(y, value, left=left, height=0.62, color=CLASS_COLORS[cls], linewidth=0)
+                text_color = "white" if cls == "hidden" else INK
+                if value >= 3:
+                    ax.text(left + value / 2, y, str(value), ha="center", va="center", fontsize=7.5,
+                            color=text_color, fontweight="bold")
+            left += value
+        ax.text(left + 0.8, y, f"total {left}", ha="left", va="center", fontsize=7.5, color=MUTED)
+    ax.set_yticks(range(len(FOUR)), [label for _, _, label in FOUR])
+    ax.set_ylim(len(FOUR) - 0.5, -0.5)
+    ax.set_xlim(0, 62)
+    ax.set_xlabel("False deletions of kept objects, of 640")
+    ax.tick_params(axis="y", length=0)
+    for side in ("top", "right", "left"):
+        ax.spines[side].set_visible(False)
+    handles = [plt.Rectangle((0, 0), 1, 1, color=CLASS_COLORS[c]) for c, _ in CLASSES]
+    labels = [f"{name} ({kept[c]} kept)" for c, name in CLASSES]
+    fig.legend(handles, labels, loc="upper center", ncol=3, frameon=False, fontsize=7.5,
+               handlelength=1.2, columnspacing=1.2, bbox_to_anchor=(0.61, 1.0))
+    save(fig, "answers-by-visibility.pdf")
 
 
-if __name__ == "__main__":
-    rows = count_answers()
-    with (EVIDENCE / "answers-by-visibility.csv").open("w", newline="") as out:
+def write_csv(path, rows):
+    with path.open("w", newline="") as out:
         writer = csv.DictWriter(out, fieldnames=rows[0].keys(), lineterminator="\n")
         writer.writeheader()
         writer.writerows(rows)
-    draw(rows)
+
+
+if __name__ == "__main__":
+    write_csv(EVIDENCE / "answers-by-visibility.csv", count_answers())
+    fd_rows = false_deletions_by_visibility()
+    write_csv(EVIDENCE / "false-deletions-by-visibility.csv", fd_rows)
+    draw(fd_rows)
