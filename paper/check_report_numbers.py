@@ -59,7 +59,7 @@ def main_panel():
     check("removed / kept", Counter(r["truth"] for r in q), Counter(REMOVED=640, PRESENT=640))
     layouts = {(r["environment"], r["arrangement"]) for r in q}
     check("layouts", len({a for _, a in layouts}), 16)
-    check("shelf / tabletop layouts", Counter(e for e, _ in layouts), Counter(shelf=8, tabletop=8))
+    check("shelf / tabletop layouts", Counter(e for e, _ in sorted(layouts)), Counter(shelf=8, tabletop=8))
     check("simulators, stops, poses, states", [len({r[k] for r in q}) for k in ("engine", "stop", "level", "state")],
           [2, 5, 2, 4])
     full = {r["method"]: r for r in rows(EV / "still-comparison-counts.csv", subset="full", engine="both")}
@@ -142,6 +142,30 @@ def main_panel():
     check("Isaac hidden-pair median MAD 0.293", "Native mean absolute RGB channel difference: 0.096575 0.292572" in pixels,
           True)
     check("Isaac unchanged-view median MAD 0.309", "(80 pairs): 0.104982 0.309210" in pixels, True)
+    hidden = rows(EV / "hidden-matched-repeats.csv")
+    by_engine = {e: [r for r in hidden if r["engine"] == e] for e in ("isaac", "mujoco")}
+    check("calibration pairs with zero visible target pixels, Isaac Sim / MuJoCo",
+          [len(by_engine[e]) for e in ("isaac", "mujoco")], [5, 5])
+    check("Isaac Sim median whole-image difference, across states / same-state repeats",
+          [round(statistics.median(float(r[c]) for r in by_engine["isaac"]), 3) for c in ("state_change", "mean_repeat")],
+          [0.321, 0.326])
+    check("MuJoCo median whole-image difference, across states / same-state repeats",
+          [statistics.median(float(r[c]) for r in by_engine["mujoco"]) for c in ("state_change", "mean_repeat")],
+          [0.0, 0.0])
+    placed = {(r["engine"], r["arrangement"], r["stop"]): r
+              for r in json.loads((EV / "calibration.json").read_text())["rows"] if r["placement"] == "placed"}
+    check("calibration.json gives zero visible target pixels for the same ten pairs",
+          sorted(k for k, r in placed.items() if r["visibility"]["visible_pixels"] == 0),
+          sorted((r["engine"], r["arrangement"], r["stop"]) for r in hidden))
+
+    def second_repeat(r, state):
+        negatives = placed[r["engine"], r["arrangement"], r["stop"]]["negatives"]
+        return next(n["whole_image_mean_abs_rgb"] for n in negatives
+                    if n["meaning"] == "independent same-state repeat" and n["state"] == state)
+
+    check("same-state repeat differences equal the values in calibration.json",
+          all(float(r["retained_second_repeat"]) == second_repeat(r, "placed_present")
+              and float(r["removed_second_repeat"]) == second_repeat(r, "placed_removed") for r in hidden), True)
     qwen_fd = [r for r in q if r["truth"] == "PRESENT" and r["registered"] == "REMOVED"]
     check("Qwen false deletions at the exact pose", sum(r["level"] == "D0" for r in qwen_fd), 29)
     dense_new = [r for r in q if r["truth"] == "PRESENT" and r["dense"] == "REMOVED" and r["homography"] != "REMOVED"]

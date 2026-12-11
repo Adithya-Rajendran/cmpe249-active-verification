@@ -169,6 +169,7 @@ We selected this threshold check after scoring.
 - Read `evidence/pre-score-input-audit.json` for the image comparison before scoring.
 - Read `evidence/design/PROTOCOL.md` for the prospective development design.
 - Use `evidence/calibration.json` to inspect the patch and the controls for each calibration pair.
+- Open `evidence/hidden-matched-repeats.csv` for the whole-image differences of the ten fully hidden calibration pairs.
 - Use `evidence/archived-capability.csv` to check the language model screen on clear controls.
 - Open `evidence/exploratory-decisions.csv` for the earlier comparison on ten layouts.
 
@@ -324,6 +325,15 @@ python3 recount_calibration.py mujoco /path/to/native/mujoco/calibration
 python3 recount_calibration.py mujoco /path/to/native/mujoco/calibration --convention pixel-centers
 python3 render_differences.py mujoco /path/to/native/mujoco/calibration
 ```
+
+The third command measures the calibration pairs that have zero visible target pixels.
+It prints the whole-image difference across the two physical states and across repeated captures of one state.
+[The saved output](evidence/hidden-matched-repeats.csv) holds five pairs per simulator.
+The medians in Appendix F come from this file: 0.321 across states and 0.326 across repeats in Isaac Sim.
+Both medians are zero in MuJoCo.
+
+On 11 December 2026, a new run on both simulators gave the saved values with no difference.
+That run used Pillow 9.0.1 and NumPy 1.21.5 on the Jetson.
 
 ### Check the fully hidden Isaac Sim pairs
 

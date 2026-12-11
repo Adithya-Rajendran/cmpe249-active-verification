@@ -208,7 +208,7 @@ Command G recomputes the median seconds per query.
 python3 paper/latency.py | diff - paper/evidence/latency.txt
 ```
 
-Command H checks 93 values of the main text and the appendices against their evidence files.
+Command H makes 98 checks of the main text and the appendices against their evidence files.
 For the 6 November test, it checks the values against the two tracked notes. The episode records of that test are not in Git.
 
 ```sh
@@ -219,7 +219,7 @@ On 7 December 2026 on the Jetson Orin Nano, A, B, C, D and E each passed in unde
 A `diff` that prints nothing means a match. B ends with "All decision, input, pair and primary interval comparisons agreed."
 Command C prints `OK` for every file in `SHA256SUMS.txt` and then prints nothing. Command E printed `false_deletions` 51, `fully_exposed_errors` 47 and `fully_hidden_errors` 4.
 
-Command F printed `identical` for each of the four files of both re-tests. Command G printed nothing. Command H ended with `All 93 checks passed.`
+Command F printed `identical` for each of the four files of both re-tests. Command G printed nothing. On 11 December 2026, command H ended with `All 98 checks passed.`
 None of the commands changed a file that Git tracks.
 
 To rebuild the visibility figure and `paper/evidence/answers-by-visibility.csv`, run `python3 paper/draw_visibility.py`.
