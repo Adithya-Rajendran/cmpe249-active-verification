@@ -151,6 +151,7 @@ Run every command from the repository root. Each table row names the evidence fi
 | Re-test 2, replication set of 64 removed and 64 kept | VGGT gate + STILL 35/2. Homography 37/1. | `paper/evidence/retests/level-shelf/counts.csv` | F |
 | Median seconds per query on the GB10 workstation | Homography 0.098, dense geometry 0.511, zero-shot Qwen 1.322 (all 1,280 queries) and 1.398 (the 834 queries where Qwen ran) | `paper/evidence/latency.txt` | G |
 | STILL reader time | 958 crops in 210.3 s. Pi3 was not timed. | `paper/evidence/still-inference-timing.txt` | H |
+| Peak GPU memory in the re-run of 11 December 2026, one sample each second | Homography 1,165 MiB, dense geometry 7,723 MiB, zero-shot Qwen 25,317 MiB, STILL 19,607 MiB (18,419 MiB before the whole-scene pass) | `paper/evidence/gpu-memory/runs-and-memory.csv` and the four sample files in that folder | H |
 | Earlier view-selection test of 6 November, removals found of 400 | Geometric order 326, fixed order 329, learned ranker 336, untrained left-or-right rule 336. No false deletion in 800 kept episodes. | `notes/2026-11-12-posthoc-review.md`, `notes/2026-11-06-test-results.md` | H |
 
 Command A rebuilds the paired estimates and the removal counts from the saved decisions.
@@ -208,7 +209,7 @@ Command G recomputes the median seconds per query.
 python3 paper/latency.py | diff - paper/evidence/latency.txt
 ```
 
-Command H makes 98 checks of the main text and the appendices against their evidence files.
+Command H makes 108 checks of the main text and the appendices against their evidence files.
 For the 6 November test, it checks the values against the two tracked notes. The episode records of that test are not in Git.
 
 ```sh
@@ -219,7 +220,7 @@ On 7 December 2026 on the Jetson Orin Nano, A, B, C, D and E each passed in unde
 A `diff` that prints nothing means a match. B ends with "All decision, input, pair and primary interval comparisons agreed."
 Command C prints `OK` for every file in `SHA256SUMS.txt` and then prints nothing. Command E printed `false_deletions` 51, `fully_exposed_errors` 47 and `fully_hidden_errors` 4.
 
-Command F printed `identical` for each of the four files of both re-tests. Command G printed nothing. On 11 December 2026, command H ended with `All 98 checks passed.`
+Command F printed `identical` for each of the four files of both re-tests. Command G printed nothing. On 12 December 2026, command H ended with `All 108 checks passed.`
 None of the commands changed a file that Git tracks.
 
 To rebuild the visibility figure and `paper/evidence/answers-by-visibility.csv`, run `python3 paper/draw_visibility.py`.

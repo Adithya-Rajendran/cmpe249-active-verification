@@ -220,13 +220,13 @@ python3 build.py
 This command regenerates the table rows from the evidence, runs LaTeX and BibTeX, and writes the PDF and editable ZIP.
 Two runs of the command gave the same PDF and the same ZIP, byte for byte, on 7 December 2026.
 
-Check 93 values of the report against the evidence files. The script needs only the Python standard library.
+Check 108 values of the report against the evidence files. The script needs only the Python standard library.
 
 ```sh
 python3 check_report_numbers.py
 ```
 
-It ends with `All 93 checks passed.`
+It ends with `All 108 checks passed.`
 
 ### Figures
 
@@ -267,6 +267,9 @@ python3 latency.py | diff - evidence/latency.txt
 ```
 
 `evidence/still-inference-timing.txt` quotes the log lines of the STILL reader time.
+The folder `evidence/gpu-memory/` holds the peak GPU memory of a re-run of the four verifiers on 11 December 2026. [GPU memory guide](evidence/gpu-memory/README.md)
+It holds the GPU memory samples of each run and the comparison of the new answers with the scored answers.
+`check_report_numbers.py` recomputes each peak from its samples.
 
 ### Check the data and figures
 

@@ -303,6 +303,42 @@ def room_tests():
            sum(r["double_removed"] == "True" for r in workshop)), (8, 0))
 
 
+def gpu_memory():
+    gm = EV / "gpu-memory"
+    peaks = {r["run"]: int(r["peak_gpu_app_used_memory_mib"]) for r in rows(gm / "runs-and-memory.csv")}
+    want = {"homography": ("homography", "homography baseline", 1165), "dense": ("dense", "dense geometry", 7723),
+            "registered": ("registered", "zero-shot Qwen", 25317),
+            "still": ("still (Pi3 + infer.py main)", "STILL", 19607)}
+    samples = {}
+    for name, (run, _, mib) in want.items():
+        lines = [line.split(", ") for line in (gm / f"samples-{name}.csv").read_text().splitlines() if line.strip()]
+        samples[name] = [(t, pid, int(value.removesuffix(" MiB"))) for t, pid, value in lines]
+        check(f"peak GPU memory (MiB), {name}: largest sample / runs-and-memory.csv",
+              [max(v for _, _, v in samples[name]), peaks[run]], [mib, mib])
+    still = samples["still"]
+    pids = list(dict.fromkeys(pid for _, pid, _ in still))
+    last_first = max(t for t, pid, _ in still if pid == pids[0]) < min(t for t, pid, _ in still if pid == pids[1])
+    check("STILL samples: Pi3 process, then reader process, no overlap", (len(pids), last_first), (2, True))
+    boundary = (gm / "still-pass-boundary.txt").read_text()
+    start = boundary.split("scene_pass_start_utc=")[1].strip()
+    crop_pass = max(v for t, pid, v in still if pid == pids[1] and t < start)
+    check("STILL reader: largest sample before the whole-scene pass (MiB)", (start, crop_pass),
+          ("2026-12-12T00:35:38Z", 18419))
+    tables = (PAPER / "result-tables.tex").read_text()
+    check("crop-pass value printed in Appendix I equals the samples",
+          (re.search(r"\\newcommand\{\\PeakMemoryCropPass\}\{([\d,]+)\\,MiB\}", tables).group(1).replace(",", ""),
+           "\\PeakMemoryCropPass" in (PAPER / "appendix.tex").read_text()), (str(crop_pass), True))
+    printed = re.search(r"\\newcommand\{\\PeakMemory\}\{(.*)\}", tables).group(1)
+    report = {label: int(value.replace(",", "")) for label, value in re.findall(r"(?:, | and |^)([a-zA-Z -]+?) ([\d,]+)\\,MiB", printed)}
+    check("peak GPU memory printed in Table 1 caption equals runs-and-memory.csv",
+          report, {label: peaks[run] for run, label, _ in want.values()})
+    check("Table 1 caption uses the generated peak GPU memory", "\\PeakMemory" in (PAPER / "manuscript.tex").read_text(), True)
+    summary = json.loads((gm / "rerun-comparison-summary.json").read_text())
+    check("re-run of 11 December 2026: equal / different, per verifier",
+          {v: (summary[v]["equal"], summary[v]["different"]) for v in ("homography", "dense", "registered", "still")},
+          {v: (1280, 0) for v in ("homography", "dense", "registered", "still")})
+
+
 def abstract_words():
     tex = (PAPER / "manuscript.tex").read_text()
     text = tex[tex.index("\\begin{abstract}") + 16:tex.index("\\end{abstract}")]
@@ -317,5 +353,6 @@ if __name__ == "__main__":
     retest_two()
     selection_test()
     room_tests()
+    gpu_memory()
     abstract_words()
     print(f"All {CHECKS} checks passed.")

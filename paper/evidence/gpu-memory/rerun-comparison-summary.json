@@ -1,0 +1,186 @@
+{
+  "homography": {
+    "verifier": "Homography (baseline_200)",
+    "status": "compared",
+    "cases": 1280,
+    "new_records_count": 1280,
+    "equal": 1280,
+    "different": 0,
+    "records_identical_except_runtime": 1280,
+    "new": {
+      "removals_found": 378,
+      "false_deletions": 1,
+      "actually_removed": 640,
+      "actually_retained": 640,
+      "answers": {
+        "PRESENT": 398,
+        "REMOVED": 379,
+        "UNKNOWN": 503
+      }
+    },
+    "saved": {
+      "removals_found": 378,
+      "false_deletions": 1,
+      "actually_removed": 640,
+      "actually_retained": 640,
+      "answers": {
+        "PRESENT": 398,
+        "REMOVED": 379,
+        "UNKNOWN": 503
+      }
+    },
+    "report": {
+      "removals_found": 378,
+      "false_deletions": 1
+    },
+    "differing_cases": [],
+    "saved_records": "../../paper/evidence/raw-scores/homography/records.jsonl",
+    "new_records": "raw-scores/homography/records.jsonl"
+  },
+  "dense": {
+    "verifier": "Dense geometry (geometry)",
+    "status": "compared",
+    "cases": 1280,
+    "new_records_count": 1280,
+    "equal": 1280,
+    "different": 0,
+    "records_identical_except_runtime": 1280,
+    "new": {
+      "removals_found": 399,
+      "false_deletions": 2,
+      "actually_removed": 640,
+      "actually_retained": 640,
+      "answers": {
+        "PRESENT": 398,
+        "REMOVED": 401,
+        "UNKNOWN": 481
+      }
+    },
+    "saved": {
+      "removals_found": 399,
+      "false_deletions": 2,
+      "actually_removed": 640,
+      "actually_retained": 640,
+      "answers": {
+        "PRESENT": 398,
+        "REMOVED": 401,
+        "UNKNOWN": 481
+      }
+    },
+    "report": {
+      "removals_found": 399,
+      "false_deletions": 2
+    },
+    "differing_cases": [],
+    "saved_records": "../../paper/evidence/raw-scores/dense/records.jsonl",
+    "new_records": "raw-scores/dense/records.jsonl"
+  },
+  "registered": {
+    "verifier": "Zero-shot Qwen (score_registered.py)",
+    "status": "compared",
+    "cases": 1280,
+    "new_records_count": 1280,
+    "equal": 1280,
+    "different": 0,
+    "records_identical_except_runtime": 1280,
+    "new": {
+      "removals_found": 419,
+      "false_deletions": 51,
+      "actually_removed": 640,
+      "actually_retained": 640,
+      "answers": {
+        "PRESENT": 362,
+        "REMOVED": 470,
+        "UNKNOWN": 448
+      }
+    },
+    "saved": {
+      "removals_found": 419,
+      "false_deletions": 51,
+      "actually_removed": 640,
+      "actually_retained": 640,
+      "answers": {
+        "PRESENT": 362,
+        "REMOVED": 470,
+        "UNKNOWN": 448
+      }
+    },
+    "report": {
+      "removals_found": 419,
+      "false_deletions": 51
+    },
+    "differing_cases": [],
+    "saved_records": "../../paper/evidence/raw-scores/registered/records.jsonl",
+    "new_records": "raw-scores/registered/records.jsonl"
+  },
+  "still": {
+    "verifier": "Fine-tuned Qwen (STILL place, locked 0.00071)",
+    "status": "compared",
+    "cases": 1280,
+    "equal": 1280,
+    "different": 0,
+    "new": {
+      "removals_found": 462,
+      "false_deletions": 36,
+      "actually_removed": 640,
+      "actually_retained": 640,
+      "answers": {
+        "NO_DELETE": 476,
+        "REMOVED": 498,
+        "UNKNOWN": 306
+      }
+    },
+    "saved": {
+      "removals_found": 462,
+      "false_deletions": 36,
+      "actually_removed": 640,
+      "actually_retained": 640,
+      "answers": {
+        "NO_DELETE": 476,
+        "REMOVED": 498,
+        "UNKNOWN": 306
+      }
+    },
+    "report": {
+      "removals_found": 462,
+      "false_deletions": 36
+    },
+    "place_available_mismatch_cases": 0,
+    "max_abs_diff_rounded_place_score_per_case": 0.0,
+    "cases_with_rounded_place_score_change": 0,
+    "raw_probabilities": {
+      "place": {
+        "saved_rows": 958,
+        "new_rows": 958,
+        "common": 958,
+        "only_saved": 0,
+        "only_new": 0,
+        "bit_identical_p": 958,
+        "max_abs_diff_p_changed": 0.0,
+        "max_abs_diff_any_p": 0.0,
+        "rounded5_p_changed_differs": 0
+      },
+      "scene": {
+        "saved_rows": 1192,
+        "new_rows": 1192,
+        "common": 1192,
+        "only_saved": 0,
+        "only_new": 0,
+        "bit_identical_p": 1192,
+        "max_abs_diff_p_changed": 0.0,
+        "max_abs_diff_any_p": 0.0,
+        "rounded5_p_changed_differs": 0
+      }
+    },
+    "anchors": {
+      "saved": 1192,
+      "new": 1192,
+      "identical": 1192,
+      "frame_or_box_differs": 0,
+      "max_visible_share_abs_diff": 0.0
+    },
+    "differing_cases": [],
+    "saved_decisions": "saved-still-package/main-decisions.csv",
+    "new_decisions": "still/main-decisions.csv"
+  }
+}

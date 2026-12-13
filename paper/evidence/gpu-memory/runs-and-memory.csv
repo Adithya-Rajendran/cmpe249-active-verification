@@ -1,0 +1,7 @@
+run,start_utc,end_utc,wall_seconds,peak_gpu_app_used_memory_mib,gpu_samples_with_value,gpu_samples_without_value,peak_system_used_mib,system_used_mib_at_start,system_samples
+homography,2026-12-11T23:44:21Z,2026-12-11T23:47:15Z,174,1165,162,0,8223,4269,171
+dense,2026-12-11T23:47:25Z,2026-12-11T23:58:56Z,691,7723,662,0,18067,4308,672
+registered,2026-12-11T23:59:07Z,2026-12-12T00:24:31Z,1524,25317,1456,0,45697,4326,1474
+still (Pi3 + infer.py main),2026-12-12T00:24:41Z,2026-12-12T00:45:06Z,1225,19607,1139,0,42370,3787,1185
+level-shelf STILL (Pi3 + infer_panels.py shelf),2026-12-12T00:45:15Z,2026-12-12T00:52:06Z,411,19599,369,0,43043,3766,399
+level-shelf zero-shot Qwen gate,2026-12-12T00:52:16Z,2026-12-12T01:01:31Z,555,25317,505,0,44859,3893,539

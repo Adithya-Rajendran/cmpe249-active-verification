@@ -19,6 +19,9 @@ TABLE_INPUTS = (
     "evidence/queries.csv",
     "evidence/retests/corridor-workshop/counts.csv",
     "evidence/retests/level-shelf/counts.csv",
+    "evidence/gpu-memory/runs-and-memory.csv",
+    "evidence/gpu-memory/samples-still.csv",
+    "evidence/gpu-memory/still-pass-boundary.txt",
 )
 ENGINES = {"isaac": "Isaac Sim", "mujoco": "MuJoCo"}
 ORIGINAL = {"homography": "Homography baseline", "dense": "Dense geometry (VGGT)", "registered": "Zero-shot Qwen"}
@@ -36,6 +39,13 @@ MAIN = (
     ("dense", "Dense geometry (VGGT)", "dense_seconds"),
     ("registered_qwen", "Zero-shot Qwen", "registered_seconds"),
     ("still_place", "Fine-tuned Qwen (STILL)", None),
+)
+# Peak GPU memory in the re-run of 11 December 2026: run name in runs-and-memory.csv, name in the caption.
+MEMORY = (
+    ("homography", "homography baseline"),
+    ("dense", "dense geometry"),
+    ("registered", "zero-shot Qwen"),
+    ("still (Pi3 + infer.py main)", "STILL"),
 )
 # Gate and reader ablation: label, main-panel (subset, method), system name in both re-test count files.
 ABLATION = (
@@ -147,6 +157,15 @@ def table_source():
         for cells in records:
             lines.append("  " + " & ".join(map(str, cells)) + r" \\")
         lines.append("}")
+    memory = {r["run"]: int(r["peak_gpu_app_used_memory_mib"]) for r in read_csv(TABLE_INPUTS[6])}
+    peaks = [f"{label} {memory[run]:,}\\,MiB" for run, label in MEMORY]
+    lines.append(f"\\newcommand{{\\PeakMemory}}{{{', '.join(peaks[:-1])} and {peaks[-1]}}}")
+    # Largest sample of the STILL reader process before its whole-scene pass began.
+    start = (ROOT / TABLE_INPUTS[8]).read_text().split("scene_pass_start_utc=")[1].strip()
+    samples = [line.split(", ") for line in (ROOT / TABLE_INPUTS[7]).read_text().splitlines() if line.strip()]
+    reader = samples[-1][1]
+    crop_pass = max(int(v.removesuffix(" MiB")) for t, pid, v in samples if pid == reader and t < start)
+    lines.append(f"\\newcommand{{\\PeakMemoryCropPass}}{{{crop_pass:,}\\,MiB}}")
     return "\n".join(lines) + "\n"
 
 
