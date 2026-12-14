@@ -11,24 +11,44 @@ hashes with only the code-hash fields masked (tests/shelf_golden.py). Pinned her
   - the renderer without Isaac: sim/isaac_batch.py main() against tests/fake_isaac.py for SD1000 (annotator call log, PNG
     metadata, render settings, labels) and the pxr call log of the real build_stage for SD1000 and DES0.
 """
+import errno
 import json
 import os
 import platform
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 from sim import arrange as A
 from tests import shelf_golden as G
 
+
+def have_share():
+    try:
+        return G.DEV60.is_dir() and G.SHELF_DEV_V3.is_dir()
+    except OSError as exc:
+        # An offline automount can report ENODEV instead of a missing directory.
+        if exc.errno != errno.ENODEV:
+            raise
+        return False
+
+
 GOLD = G.load_golden()
-HAVE_SHARE = G.DEV60.is_dir() and G.SHELF_DEV_V3.is_dir()
+HAVE_SHARE = have_share()
 SAME_PYTHON = platform.python_version() == GOLD["made"]["python"]
 FULL = os.environ.get("CMPE249_GOLDEN_FULL") == "1"
 SLOW = os.environ.get("CMPE249_GOLDEN_SLOW") == "1"
 
 
 class TestGoldenFile(unittest.TestCase):
+    def test_offline_mount_only_skips_share_checks(self):
+        with patch.object(Path, "is_dir", side_effect=OSError(errno.ENODEV, "offline")):
+            self.assertFalse(have_share())
+        with patch.object(Path, "is_dir", side_effect=PermissionError(errno.EACCES, "denied")):
+            with self.assertRaises(PermissionError):
+                have_share()
+
     def test_complete(self):
         g = GOLD["generator"]
         self.assertEqual(len(g["arrangements"]), 64)
