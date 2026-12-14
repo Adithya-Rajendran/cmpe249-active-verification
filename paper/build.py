@@ -3,6 +3,7 @@
 import csv
 import json
 import os
+import statistics
 import subprocess
 import tempfile
 import zipfile
@@ -15,17 +16,45 @@ TABLE_INPUTS = (
     "evidence/summary.json",
     "evidence/still-comparison-counts.csv",
     "evidence/still-exact-pairs.csv",
+    "evidence/queries.csv",
+    "evidence/retests/corridor-workshop/counts.csv",
+    "evidence/retests/level-shelf/counts.csv",
+    "evidence/gpu-memory/runs-and-memory.csv",
+    "evidence/gpu-memory/samples-still.csv",
+    "evidence/gpu-memory/still-pass-boundary.txt",
 )
 ENGINES = {"isaac": "Isaac Sim", "mujoco": "MuJoCo"}
-ORIGINAL = {"homography": "Homography", "dense": "Dense geometry", "registered": "Zero-shot Qwen"}
+ORIGINAL = {"homography": "Homography baseline", "dense": "Dense geometry (VGGT)", "registered": "Zero-shot Qwen"}
 DELETION = {
-    "homography": "Homography",
-    "dense": "Dense geometry",
+    "homography": "Homography baseline",
+    "dense": "Dense geometry (VGGT)",
     "registered_qwen": "Zero-shot Qwen",
-    "still_place": "STILL, registered crop",
-    "still_place_conservative": "STILL, conservative crop",
+    "still_place": "Fine-tuned Qwen (STILL)",
+    "still_place_conservative": "STILL, conservative threshold",
     "still_fused": "STILL, scene plus crop",
 }
+# Main table: method in the STILL comparison files, label, seconds column of queries.csv.
+MAIN = (
+    ("homography", "Homography baseline", "homography_seconds"),
+    ("dense", "Dense geometry (VGGT)", "dense_seconds"),
+    ("registered_qwen", "Zero-shot Qwen", "registered_seconds"),
+    ("still_place", "Fine-tuned Qwen (STILL)", None),
+)
+# Peak GPU memory in the re-run of 11 December 2026: run name in runs-and-memory.csv, name in the caption.
+MEMORY = (
+    ("homography", "homography baseline"),
+    ("dense", "dense geometry"),
+    ("registered", "zero-shot Qwen"),
+    ("still (Pi3 + infer.py main)", "STILL"),
+)
+# Gate and reader ablation: label, main-panel (subset, method), system name in both re-test count files.
+ABLATION = (
+    ("Zero-shot Qwen, VGGT gate", ("full", "registered_qwen"), "vggt_qwen"),
+    ("STILL, no VGGT gate", ("full", "still_place"), "still_place_no_gate"),
+    ("VGGT gate + STILL", ("old_registration_pass", "still_place"), "pair"),
+    ("Homography baseline", ("full", "homography"), "baseline_200"),
+    ("Dense geometry (VGGT)", ("full", "dense"), "geometry"),
+)
 
 
 def signed_points(number):
@@ -67,10 +96,10 @@ def table_source():
         commitments = [f"{cert[method]['commit']}/{exact}" if exact else "---" for method in ORIGINAL]
         rows["ExactRows"].append((label, f"{exact}/{cert['pairs']}", cert["layouts"], *commitments))
 
-    full = {
-        row["method"]: row for row in read_csv(TABLE_INPUTS[1])
-        if (row["subset"], row["engine"]) == ("full", "both")
+    comparison = {
+        (row["subset"], row["method"]): row for row in read_csv(TABLE_INPUTS[1]) if row["engine"] == "both"
     }
+    full = {method: row for (subset, method), row in comparison.items() if subset == "full"}
     exact_pairs = {r["method"]: r for r in read_csv(TABLE_INPUTS[2])}
     for method, label in DELETION.items():
         r = full[method]
@@ -81,12 +110,62 @@ def table_source():
             exact_pairs[method]["delete_both"],
         ))
 
+    queries = read_csv(TABLE_INPUTS[3])
+    rows["MainRows"] = []
+    for method, label, seconds in MAIN:
+        r = full[method]
+        assert (r["removed"], r["retained"]) == ("640", "640"), method
+        median = f"{statistics.median(float(q[seconds]) for q in queries):.2f}" if seconds else "---$^{a}$"
+        rows["MainRows"].append((label, r["detected_removals"], r["false_deletions"],
+                                 exact_pairs[method]["delete_both"], median))
+
+    retest_one = {r["system"]: r for r in read_csv(TABLE_INPUTS[4]) if r["group_type"] == "pooled"}
+    retest_two = {(r["set"], r["system"]): r for r in read_csv(TABLE_INPUTS[5]) if r["group_type"] == "pooled"}
+    for r in retest_one.values():
+        assert (r["removed"], r["retained"]) == ("256", "256")
+    rows["AblationRows"] = []
+    for label, key, system in ABLATION:
+        main = comparison[key]
+        one = retest_one[system]
+        two = retest_two["primary", system]
+        assert (two["removed"], two["retained"]) == ("96", "96")
+        mark = "$^{b}$" if key[0] == "old_registration_pass" else ""
+        rows["AblationRows"].append((
+            label, main["detected_removals"] + mark, main["false_deletions"] + mark,
+            one["detected_removals"], one["false_deletions"],
+            two["detected_removals"], two["false_deletions"]))
+
+    by_panel = {(r["group"], r["system"]): r for r in read_csv(TABLE_INPUTS[4]) if r["group_type"] == "panel"}
+    rows["RetestOneRows"] = []
+    rows["RetestTwoRows"] = []
+    for label, _, system in ABLATION:
+        cells = [label]
+        for panel in ("corridor", "workshop"):
+            r = by_panel[panel, system]
+            cells += [r["detected_removals"], r["false_deletions"]]
+        cells += [retest_one[system]["detected_removals"], retest_one[system]["false_deletions"]]
+        rows["RetestOneRows"].append(cells)
+        cells = [label]
+        for subset in ("primary", "replication"):
+            r = retest_two[subset, system]
+            cells += [r["detected_removals"], r["false_deletions"]]
+        rows["RetestTwoRows"].append(cells)
+
     lines = ["% Generated from archived evidence. Run build.py to regenerate these rows."]
     for command, records in rows.items():
         lines.append(f"\\newcommand{{\\{command}}}{{%")
         for cells in records:
             lines.append("  " + " & ".join(map(str, cells)) + r" \\")
         lines.append("}")
+    memory = {r["run"]: int(r["peak_gpu_app_used_memory_mib"]) for r in read_csv(TABLE_INPUTS[6])}
+    peaks = [f"{label} {memory[run]:,}\\,MiB" for run, label in MEMORY]
+    lines.append(f"\\newcommand{{\\PeakMemory}}{{{', '.join(peaks[:-1])} and {peaks[-1]}}}")
+    # Largest sample of the STILL reader process before its whole-scene pass began.
+    start = (ROOT / TABLE_INPUTS[8]).read_text().split("scene_pass_start_utc=")[1].strip()
+    samples = [line.split(", ") for line in (ROOT / TABLE_INPUTS[7]).read_text().splitlines() if line.strip()]
+    reader = samples[-1][1]
+    crop_pass = max(int(v.removesuffix(" MiB")) for t, pid, v in samples if pid == reader and t < start)
+    lines.append(f"\\newcommand{{\\PeakMemoryCropPass}}{{{crop_pass:,}\\,MiB}}")
     return "\n".join(lines) + "\n"
 
 
@@ -95,12 +174,13 @@ def package_source(output):
         "manuscript.tex", "appendix.tex", "result-tables.tex", "references.bib",
         "corl_2026.sty", "corlabbrvnat.bst", "build.py", *TABLE_INPUTS,
         "hidden_pair_pixels.py", "draw_hidden_patch.py", "evidence/hidden-pair-pixels.txt",
-        "evidence/queries.csv", "evidence/arrangements.csv", "evidence/isaac-input-pairs.csv",
+        "evidence/arrangements.csv", "evidence/isaac-input-pairs.csv",
+        "latency.py", "evidence/latency.txt", "evidence/still-inference-timing.txt",
     ]
-    files.extend(p.relative_to(ROOT).as_posix() for p in (ROOT / "figures").glob("*.png"))
+    files.extend(p.relative_to(ROOT).as_posix() for p in (ROOT / "figures").glob("*.pdf"))
     with zipfile.ZipFile(output, "w", compression=zipfile.ZIP_DEFLATED) as archive:
         for name in sorted(files):
-            info = zipfile.ZipInfo(name, (2026, 11, 21, 12, 0, 0))
+            info = zipfile.ZipInfo(name, (2026, 12, 7, 12, 0, 0))
             info.external_attr = 0o100644 << 16
             archive.writestr(info, (ROOT / name).read_bytes(), compress_type=zipfile.ZIP_DEFLATED)
 
@@ -112,7 +192,7 @@ def main():
         tables.write_text(generated, encoding="utf-8")
 
     env = os.environ.copy()
-    env.setdefault("SOURCE_DATE_EPOCH", "1795262400")
+    env.setdefault("SOURCE_DATE_EPOCH", "1796644800")  # 7 December 2026, 12:00 UTC
     with tempfile.TemporaryDirectory(dir=ROOT) as folder:
         staging = Path(folder)
         subprocess.run(

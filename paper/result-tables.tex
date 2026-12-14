@@ -4,11 +4,11 @@
   MuJoCo & 63/80 & 78/80 & $+18.8$ ($+10.0$ to $+27.5$) \\
 }
 \newcommand{\CoverageRows}{%
-  Isaac Sim & Homography & 387 & 387 & 0 & 0 \\
-   & Dense geometry & 397 & 397 & 0 & 0 \\
+  Isaac Sim & Homography baseline & 387 & 387 & 0 & 0 \\
+   & Dense geometry (VGGT) & 397 & 397 & 0 & 0 \\
    & Zero-shot Qwen & 391 & 415 & 24 & 0 \\
-  MuJoCo & Homography & 389 & 390 & 1 & 0 \\
-   & Dense geometry & 400 & 402 & 2 & 0 \\
+  MuJoCo & Homography baseline & 389 & 390 & 1 & 0 \\
+   & Dense geometry (VGGT) & 400 & 402 & 2 & 0 \\
    & Zero-shot Qwen & 390 & 417 & 27 & 0 \\
 }
 \newcommand{\ExactRows}{%
@@ -16,10 +16,39 @@
   MuJoCo & 88/320 & 16 & 0/88 & 1/88 & 4/88 \\
 }
 \newcommand{\DeletionRows}{%
-  Homography & 378 (59.1\%) & 1 (0.16\%) & 0 \\
-  Dense geometry & 399 (62.3\%) & 2 (0.31\%) & 1 \\
+  Homography baseline & 378 (59.1\%) & 1 (0.16\%) & 0 \\
+  Dense geometry (VGGT) & 399 (62.3\%) & 2 (0.31\%) & 1 \\
   Zero-shot Qwen & 419 (65.5\%) & 51 (7.97\%) & 4 \\
-  STILL, registered crop & 462 (72.2\%) & 36 (5.63\%) & 11 \\
-  STILL, conservative crop & 213 (33.3\%) & 3 (0.47\%) & 1 \\
+  Fine-tuned Qwen (STILL) & 462 (72.2\%) & 36 (5.63\%) & 11 \\
+  STILL, conservative threshold & 213 (33.3\%) & 3 (0.47\%) & 1 \\
   STILL, scene plus crop & 579 (90.5\%) & 160 (25.00\%) & 79 \\
 }
+\newcommand{\MainRows}{%
+  Homography baseline & 378 & 1 & 0 & 0.10 \\
+  Dense geometry (VGGT) & 399 & 2 & 1 & 0.51 \\
+  Zero-shot Qwen & 419 & 51 & 4 & 1.32 \\
+  Fine-tuned Qwen (STILL) & 462 & 36 & 11 & ---$^{a}$ \\
+}
+\newcommand{\AblationRows}{%
+  Zero-shot Qwen, VGGT gate & 419 & 51 & 133 & 16 & 56 & 8 \\
+  STILL, no VGGT gate & 462 & 36 & 122 & 0 & 66 & 12 \\
+  VGGT gate + STILL & 405$^{b}$ & 1$^{b}$ & 120 & 0 & 51 & 0 \\
+  Homography baseline & 378 & 1 & 126 & 5 & 53 & 0 \\
+  Dense geometry (VGGT) & 399 & 2 & 120 & 9 & 52 & 3 \\
+}
+\newcommand{\RetestOneRows}{%
+  Zero-shot Qwen, VGGT gate & 53 & 10 & 80 & 6 & 133 & 16 \\
+  STILL, no VGGT gate & 42 & 0 & 80 & 0 & 122 & 0 \\
+  VGGT gate + STILL & 40 & 0 & 80 & 0 & 120 & 0 \\
+  Homography baseline & 46 & 5 & 80 & 0 & 126 & 5 \\
+  Dense geometry (VGGT) & 41 & 1 & 79 & 8 & 120 & 9 \\
+}
+\newcommand{\RetestTwoRows}{%
+  Zero-shot Qwen, VGGT gate & 56 & 8 & 44 & 12 \\
+  STILL, no VGGT gate & 66 & 12 & 44 & 6 \\
+  VGGT gate + STILL & 51 & 0 & 35 & 2 \\
+  Homography baseline & 53 & 0 & 37 & 1 \\
+  Dense geometry (VGGT) & 52 & 3 & 39 & 1 \\
+}
+\newcommand{\PeakMemory}{homography baseline 1,165\,MiB, dense geometry 7,723\,MiB, zero-shot Qwen 25,317\,MiB and STILL 19,607\,MiB}
+\newcommand{\PeakMemoryCropPass}{18,419\,MiB}

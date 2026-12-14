@@ -48,7 +48,7 @@ uv run --no-project --python 3.13.5 --with numpy==2.5.3 --with opencv-python-hea
     python -m unittest discover -s tests -t .
 ```
 
-- Expected: `Ran 647 tests`, `OK (skipped=10)`, about 110 s on the Jetson. Skips: 9 need `mujoco`, 1 needs CUDA and the model weights.
+- Measured on 7 December 2026, in a fresh clone of commit `d64012d` without the author's data share, on a Jetson Orin Nano: `Ran 1031 tests`, `OK (skipped=11)`, 322 s. Tests that need the data share, the untracked `runs/` folder, CUDA or model weights skip when those are absent.
 - Below, `UV_RUN` is that same environment as a shell variable:
 
 ```bash
@@ -313,7 +313,7 @@ $UV_PY tools/watch.py runs/shelf_dev_v3 --stale-minutes 20 --resume        # --f
 
 ## 7. What you can verify
 
-**Unit tests** (section 3.1): 647 tests, OK, 10 skipped. The tests for the physical capture tools are separate: `uv run ... python -m unittest discover -s capture/tests -t .` gave 159 tests, OK, 6 skipped, in 292 s on the Jetson. On the Pi: `python3 -m unittest discover -s capture/tests` ([capture/README.md](../capture/README.md)).
+**Unit tests** (section 3.1): 1031 tests, OK, 11 skipped, measured on 7 December 2026 (this guide counted 647 tests, OK, 10 skipped, at an earlier commit). The tests for the physical capture tools are separate: `uv run ... python -m unittest discover -s capture/tests -t .` gave 159 tests, OK, 6 skipped, in 292 s on the Jetson. On the Pi: `python3 -m unittest discover -s capture/tests` ([capture/README.md](../capture/README.md)).
 
 **Synthetic reruns are byte-identical.** Run each command twice with different `--out` and compare with `diff -r`:
 

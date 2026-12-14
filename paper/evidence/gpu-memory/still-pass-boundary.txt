@@ -1,0 +1,19 @@
+Source: runs/2026-12-11-main-panel-rerun/still/infer-main.log
+Source sha256: afccca5eef25bc798d9f8d48ed33229d49822af3a98fac4bb77c1c7325a35715
+Batch settings (runs/2026-12-11-main-panel-rerun/still/batch-place.json and batch-scene.json): crop pass batch_size 1, whole-scene pass batch_size 4
+Exact lines (line number: text):
+2:main: 1192 unique scene queries, 958 valid places
+5:main place 1/958 cases, 0.9s
+35:main place 958/958 cases, 210.1s
+36:main scene 4/1192 cases, 2.0s
+74:main scene 1192/1192 cases, 568.4s
+Run end (runs/2026-12-11-main-panel-rerun/still/time-end.txt, written after the reader process ended): 2026-12-12T00:45:06Z
+Derivation: 00:45:06 minus 568.4 s gives 00:35:37.6. Minus a further 210.1 s gives 00:32:07.5.
+The crop pass began at about 2026-12-12T00:32:07Z. The whole-scene pass began at about 2026-12-12T00:35:38Z.
+Samples near both boundaries (samples-still.csv, line number: text):
+390:2026-12-12T00:32:07Z, 3377098, 18397 MiB
+592:2026-12-12T00:35:37Z, 3377098, 18419 MiB
+593:2026-12-12T00:35:38Z, 3377098, 19387 MiB
+596:2026-12-12T00:35:41Z, 3377098, 19607 MiB
+Reader samples before the whole-scene pass are the samples of the last process ID in samples-still.csv with a time before this second:
+scene_pass_start_utc=2026-12-12T00:35:38Z

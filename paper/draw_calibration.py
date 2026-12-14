@@ -4,13 +4,12 @@ import hashlib
 import json
 from pathlib import Path
 
-import matplotlib
-
-matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 from matplotlib.patches import Rectangle
 from PIL import Image
+
+from figure_style import TEXT_WIDTH, save
 
 ROOT = Path(__file__).resolve().parent
 DATA = ROOT / "evidence/calibration-illustration"
@@ -29,16 +28,16 @@ def main():
     y, x = np.where(mask)
     if not len(x):
         raise ValueError("Expected a retained target in this example")
-    fig, ax = plt.subplots(1, 4, figsize=(7.05, 1.58))
-    fig.subplots_adjust(left=0.005, right=0.995, top=0.84, bottom=0.08, wspace=0.035)
+    fig, ax = plt.subplots(1, 4, figsize=(TEXT_WIDTH, 1.42))
+    fig.subplots_adjust(left=0.005, right=0.995, top=0.78, bottom=0.03, wspace=0.035)
     for panel, role, title in zip(
         ax,
         ("reference", "retained", "removed", "mask"),
         (
-            "Earlier reference",
-            "Retained, panel placed",
-            "Removed, panel placed",
-            "Retained target mask",
+            "Earlier image\nwith the box",
+            "Kept,\npanel in place",
+            "Removed,\npanel in place",
+            "Mask of the\nkept object",
         ),
     ):
         with Image.open(DATA / (role + ".png")) as source:
@@ -48,7 +47,7 @@ def main():
                 cmap="gray",
                 vmin=0,
                 vmax=255,
-                interpolation="nearest",
+                interpolation="none",
             )
         if role == "reference":
             panel.add_patch(
@@ -63,18 +62,17 @@ def main():
                 xytext=(0.29, 0.80),
                 textcoords="axes fraction",
                 color="white",
-                fontsize=7,
+                fontsize=7.5,
                 ha="center",
                 arrowprops={"arrowstyle": "-", "color": "white", "lw": 0.65},
             )
-        panel.set_title(title, fontsize=7.8, pad=3.3)
+        panel.set_title(title, fontsize=7.5, pad=3, linespacing=1.1)
         panel.set_xticks([])
         panel.set_yticks([])
         for spine in panel.spines.values():
             spine.set_edgecolor("#aebbbb")
             spine.set_linewidth(0.45)
-    fig.savefig(ROOT / "figures/calibration-sliver.png", dpi=240, facecolor="white")
-    plt.close(fig)
+    save(fig, "calibration-sliver.pdf")
 
 
 if __name__ == "__main__":

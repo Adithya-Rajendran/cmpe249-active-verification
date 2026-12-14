@@ -1,0 +1,219 @@
+{
+  "protocol_sha256": "14f574b5972f771a5d7951d457aedc007a1218c4fa609cd4d680b7f83eecd662",
+  "place_threshold": 0.00071,
+  "pi3_minimum_visible_share": 0.3,
+  "pooled_pair": {
+    "n": 512,
+    "removed": 256,
+    "retained": 256,
+    "detected_removals": 120,
+    "missed_removals": 136,
+    "false_deletions": 0,
+    "non_deleting_answers": 392,
+    "unknown_answers": 0
+  },
+  "per_panel_pair": {
+    "corridor": {
+      "n": 192,
+      "removed": 96,
+      "retained": 96,
+      "detected_removals": 40,
+      "missed_removals": 56,
+      "false_deletions": 0,
+      "non_deleting_answers": 152,
+      "unknown_answers": 0
+    },
+    "workshop": {
+      "n": 320,
+      "removed": 160,
+      "retained": 160,
+      "detected_removals": 80,
+      "missed_removals": 80,
+      "false_deletions": 0,
+      "non_deleting_answers": 240,
+      "unknown_answers": 0
+    }
+  },
+  "per_simulator_pair": {
+    "isaac": {
+      "n": 256,
+      "removed": 128,
+      "retained": 128,
+      "detected_removals": 64,
+      "missed_removals": 64,
+      "false_deletions": 0,
+      "non_deleting_answers": 192,
+      "unknown_answers": 0
+    },
+    "mujoco": {
+      "n": 256,
+      "removed": 128,
+      "retained": 128,
+      "detected_removals": 56,
+      "missed_removals": 72,
+      "false_deletions": 0,
+      "non_deleting_answers": 200,
+      "unknown_answers": 0
+    }
+  },
+  "per_panel_simulator_pair": {
+    "corridor_isaac": {
+      "n": 96,
+      "removed": 48,
+      "retained": 48,
+      "detected_removals": 24,
+      "missed_removals": 24,
+      "false_deletions": 0,
+      "non_deleting_answers": 72,
+      "unknown_answers": 0
+    },
+    "corridor_mujoco": {
+      "n": 96,
+      "removed": 48,
+      "retained": 48,
+      "detected_removals": 16,
+      "missed_removals": 32,
+      "false_deletions": 0,
+      "non_deleting_answers": 80,
+      "unknown_answers": 0
+    },
+    "workshop_isaac": {
+      "n": 160,
+      "removed": 80,
+      "retained": 80,
+      "detected_removals": 40,
+      "missed_removals": 40,
+      "false_deletions": 0,
+      "non_deleting_answers": 120,
+      "unknown_answers": 0
+    },
+    "workshop_mujoco": {
+      "n": 160,
+      "removed": 80,
+      "retained": 80,
+      "detected_removals": 40,
+      "missed_removals": 40,
+      "false_deletions": 0,
+      "non_deleting_answers": 120,
+      "unknown_answers": 0
+    }
+  },
+  "identical_pairs": {
+    "total": 64,
+    "with_removed_answer_on_any_twin": 0,
+    "with_removed_answer_on_both_twins": 0,
+    "still_place_removed_on_any_twin": 0,
+    "per_panel": {
+      "corridor": {
+        "total": 24,
+        "pair_any_twin_removed": 0
+      },
+      "workshop": {
+        "total": 40,
+        "pair_any_twin_removed": 0
+      }
+    }
+  },
+  "reading_band": "partly_repeats",
+  "reading_band_rule": {
+    "repeats": "false deletions <= 1, no REMOVED on any identical twin, removals detected >= 126",
+    "does_not_repeat": "corridor false deletions >= 10 or workshop false deletions >= 6",
+    "partly_repeats": "every other result"
+  },
+  "layouts_with_pair_false_deletion": 0,
+  "layouts_listed": [],
+  "pair_false_deletions_by_layout": {},
+  "bootstrap": {
+    "label": "descriptive",
+    "statistic": "pair false deletions minus vggt_qwen false deletions (counts)",
+    "unit": "layout",
+    "layouts": 8,
+    "draws": 10000,
+    "seed": 20261202,
+    "point_estimate": -16,
+    "per_layout": {
+      "COR01": -1,
+      "COR02": 0,
+      "COR03": -1,
+      "COR04": -5,
+      "COR05": -1,
+      "COR06": -3,
+      "COR07": -1,
+      "COR08": -4
+    },
+    "retained_per_layout": {
+      "COR01": 32,
+      "COR02": 32,
+      "COR03": 32,
+      "COR04": 32,
+      "COR05": 32,
+      "COR06": 32,
+      "COR07": 32,
+      "COR08": 32
+    },
+    "p2_5": -25.0,
+    "p97_5": -7.975000000000364
+  },
+  "still_place_no_gate": {
+    "n": 512,
+    "removed": 256,
+    "retained": 256,
+    "detected_removals": 122,
+    "missed_removals": 134,
+    "false_deletions": 0,
+    "non_deleting_answers": 390,
+    "unknown_answers": 261
+  },
+  "saved_systems": {
+    "baseline_200": {
+      "n": 512,
+      "removed": 256,
+      "retained": 256,
+      "detected_removals": 126,
+      "missed_removals": 130,
+      "false_deletions": 5,
+      "non_deleting_answers": 381,
+      "unknown_answers": 261
+    },
+    "geometry": {
+      "n": 512,
+      "removed": 256,
+      "retained": 256,
+      "detected_removals": 120,
+      "missed_removals": 136,
+      "false_deletions": 9,
+      "non_deleting_answers": 383,
+      "unknown_answers": 318
+    },
+    "vggt_qwen": {
+      "n": 512,
+      "removed": 256,
+      "retained": 256,
+      "detected_removals": 133,
+      "missed_removals": 123,
+      "false_deletions": 16,
+      "non_deleting_answers": 363,
+      "unknown_answers": 277
+    }
+  },
+  "pi3_crop_withheld_queries": 261,
+  "pi3_crop_withheld_distinct_inputs": 197,
+  "gate_passed_queries": 235,
+  "gate_passed_without_crop": 23,
+  "pair_false_deletions": [],
+  "input_sha256": {
+    "protocol": "14f574b5972f771a5d7951d457aedc007a1218c4fa609cd4d680b7f83eecd662",
+    "thresholds": "69087a7e846bf4f75cc34e153ec1cf12d45bbcd833fad37fca2c0edace81dfff",
+    "settings": "64b62481c620e59aeb53d2aca41af6feee24c8bdd1f88f530906c233d30010d5",
+    "corridor_decisions": "a2158b63d9ff98d25ca8b36da9282fa74f4da13d24dbd78f4233fbf9f10f1dc0",
+    "corridor_pairs": "46fc1e426bfc6977bb6a803e6dd3d4a17131d1223f10488b013d0dad7e3e7ea1",
+    "corridor_aliases": "7091bdb89012f0a449e33da4651afa3ffd7456dcdd1d157107b1936c7fe693b8",
+    "corridor_anchors": "33642346bbd893ccf797650d854c4bf6a595cfaf4a1669b209582de5315b240d",
+    "corridor_probabilities_place": "da6d138a2093eed8a8fc94a6c51ea4a0abe02d9626f45ee5f2eeec2b702f8386",
+    "workshop_decisions": "f4c3aa88e237f174fb87e0591f3a848df3ca526396eb17602d4adbda9f3708e9",
+    "workshop_pairs": "903810a95c0e6e1955e812f0be9f2b8869ac1f8275cddd5cd97281912f0d5df3",
+    "workshop_aliases": "406591cb6ce279ec2e35f694e50be95c2220f79262b2cf627a163473bbd7df62",
+    "workshop_anchors": "19ee85a9638c067f8c2fa4761a3f7253d233d3cd1a309e163ce5ce815547e941",
+    "workshop_probabilities_place": "4995e4063aa65b56d7334db600d858cffea884a473468864a36118e84a9db093"
+  }
+}

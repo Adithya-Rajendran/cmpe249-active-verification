@@ -1,0 +1,3 @@
+Median seconds per query, evidence/queries.csv
+all queries (n=1280): homography_seconds=0.098 dense_seconds=0.511 registered_seconds=1.322
+queries where Qwen ran (n=834): homography_seconds=0.097 dense_seconds=0.512 registered_seconds=1.398

@@ -3,16 +3,15 @@
 import csv
 from pathlib import Path
 
-import matplotlib
-
-matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.lines import Line2D
 
+from figure_style import NAMES, TEXT_WIDTH, save
+
 ROOT = Path(__file__).resolve().parent
 SPECS = [
-    ("homography", "Homography", "#354852", "o", -0.10),
-    ("dense", "Dense geometry", "#008378", "s", 0.10),
+    ("homography", NAMES["homography"], "#354852", "o", -0.10),
+    ("dense", NAMES["dense"], "#008378", "s", 0.10),
 ]
 
 
@@ -29,10 +28,10 @@ def main():
         "Table · gelatin box",
         "Table · marker",
     ]
-    fig, axes = plt.subplots(1, 2, sharey=True, figsize=(7.15, 2.65))
-    fig.subplots_adjust(left=0.17, right=0.974, top=0.83, bottom=0.24, wspace=0.14)
+    fig, axes = plt.subplots(1, 2, sharey=True, figsize=(TEXT_WIDTH, 2.3))
+    fig.subplots_adjust(left=0.205, right=0.975, top=0.88, bottom=0.30, wspace=0.18)
     for ax, engine, name in zip(axes, ("isaac", "mujoco"), ("Isaac Sim", "MuJoCo")):
-        ax.set_title(name, loc="left", fontweight="bold", fontsize=10)
+        ax.set_title(name, loc="left", fontweight="bold", fontsize=8.5)
         for y, (env, obj) in enumerate(factors):
             group = [
                 r
@@ -53,7 +52,7 @@ def main():
                 ax.scatter(
                     x,
                     y + offset,
-                    s=36,
+                    s=28,
                     marker=shape,
                     linewidth=0.9,
                     edgecolor=color,
@@ -64,7 +63,7 @@ def main():
         ax.set_xlim(-0.5, 20.5)
         ax.set_xticks(range(0, 21, 5))
         ax.set_ylim(3.45, -0.48)
-        ax.tick_params(axis="both", length=0, labelsize=8)
+        ax.tick_params(axis="both", length=0, labelsize=7.5)
         ax.grid(axis="x", color="#dfe5e6", linewidth=0.65, zorder=0)
         for spine in ax.spines.values():
             spine.set_visible(False)
@@ -76,7 +75,7 @@ def main():
             marker=shape,
             markeredgecolor=color,
             markerfacecolor="white" if shape == "o" else color,
-            markersize=5.8,
+            markersize=5.2,
             label=name,
         )
         for _, name, color, shape, _ in SPECS
@@ -84,15 +83,15 @@ def main():
     fig.legend(
         handles=handles,
         loc="lower center",
-        bbox_to_anchor=(0.56, 0.015),
+        bbox_to_anchor=(0.59, 0.0),
         ncol=2,
         frameon=False,
-        fontsize=8.3,
+        fontsize=7.5,
         handletextpad=0.2,
         columnspacing=1.4,
     )
-    fig.savefig(ROOT / "figures/primary-by-target.png", dpi=240, facecolor="white")
-    plt.close(fig)
+    fig.text(0.59, 0.125, "Clear removals found after the camera moved, of 20 per group", ha="center", fontsize=7.5)
+    save(fig, "primary-by-target.pdf")
 
 
 if __name__ == "__main__":

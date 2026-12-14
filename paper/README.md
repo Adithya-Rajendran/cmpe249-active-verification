@@ -1,6 +1,10 @@
-# Counterfactual audit of object removal
+# Flip One Object: a counterfactual audit of scene-memory verifiers
 
 Adithya Rajendran, San José State University.
+
+The paper asks when a verifier erases an object that is still there.
+The audit groups false deletions by visibility and tests which errors an extra registration check prevents.
+The December 2026 edition adds the two declared re-tests of the VGGT gate + STILL pair. [Re-test evidence](evidence/retests/README.md)
 
 Read the paper or download the editable LaTeX source. [Paper (PDF)](Rajendran-counterfactual-scene-memory.pdf) · [Source for Overleaf (ZIP)](Rajendran-counterfactual-scene-memory-latex.zip)
 The main study tests whether to erase a remembered object on a shelf or a tabletop.
@@ -19,6 +23,19 @@ The furnished workshop repeats those corridors with a traversable doorway and ro
 Read the three [shelf](https://github.com/Adithya-Rajendran/cmpe249-active-verification/blob/scene-memory-audit-v1/notes/2026-11-18-level-shelf.md), [corridor](https://github.com/Adithya-Rajendran/cmpe249-active-verification/blob/scene-memory-audit-v1/notes/2026-11-18-corridor-transfer.md) and [workshop](https://github.com/Adithya-Rajendran/cmpe249-active-verification/blob/scene-memory-audit-v1/notes/2026-11-18-workshop-clearance.md) studies.
 The manuscript reports each follow-up separately.
 The portable supplement includes the protocols, decisions, pair tables, and independent checks under `followups/`.
+
+## Check the December report
+
+Use a repository checkout with Python 3.10 or later, NumPy and Pillow.
+Run this command from the repository root.
+
+```sh
+python3 paper/reproduce.py
+```
+
+The [CPU checks](../README.md#reproduce-the-reported-numbers) use saved scores, both re-tests and the recorded system measurements.
+They compare the generated LaTeX rows with `result-tables.tex`. They need no image archive or GPU.
+The November supplement below covers the three original verifiers. Use this checkout for the December additions.
 
 ## Reproduce the main comparison
 
@@ -58,10 +75,13 @@ The retrospective comparison uses the same 1,280 main queries and ten separate d
 STILL missed 178 of 640 removals and falsely deleted 36 of 640 retained objects.
 Zero-shot Qwen missed 221 and falsely deleted 51. [Results and example crops](../notes/2026-11-20-trained-still.md)
 
-From a repository checkout, run these commands at the repository root with Python 3.11 or later.
+From a repository checkout, run these commands at the repository root.
+The package README asks for Python 3.11 or later. On 7 December 2026 the recount also passed with Python 3.10.12.
 The CPU recount needs only the Python standard library and the [comparison package](../notes/figures/2026-11-20-still-verifier/trained-still-comparison.zip).
 
 ```sh
+(
+set -e
 evidence="$PWD/paper/evidence"
 package="$PWD/notes/figures/2026-11-20-still-verifier/trained-still-comparison.zip"
 work_dir=$(mktemp -d)
@@ -71,21 +91,22 @@ python3 evaluate.py calibrate . "$evidence/exploratory-decisions.csv"
 python3 evaluate.py evaluate . "$evidence/queries.csv" "$evidence/pairs.csv"
 python3 raw_recount.py . "$evidence"
 sha256sum --check SHA256SUMS.txt
+)
 ```
 
 In a standalone supplement built from this revision, set `evidence="$PWD/evidence"` and `package="$evidence/trained-still-comparison.zip"` at its root.
-Then run the same commands from `work_dir=$(mktemp -d)` onward.
+Keep the parentheses and replace the two path assignments in the command block.
 
 `counts.csv` gives both error counts by simulator and by the original Qwen alignment check.
 `exact-pairs.csv` counts deletions on the 88 identical pairs.
 `paired-differences.csv` gives the paired layout intervals.
 The manuscript reads the exported [counts](evidence/still-comparison-counts.csv) and [exact-pair table](evidence/still-exact-pairs.csv).
 
-To rebuild the paper's STILL figure, run this command inside the extracted comparison package.
-The reference figure uses Matplotlib 3.11.2 and the two JPEG crops that the verifier received.
+To rebuild the paper's STILL figure, run this command from the paper directory.
+It reads the two JPEG crops that the verifier received directly from the comparison package and writes `figures/still-registered-pair.pdf`.
 
 ```sh
-python3 draw_example.py . "$evidence/pairs.csv" still-registered-pair.png
+python3 draw_still_crops.py
 ```
 
 For fresh STILL inference, follow the extracted package's README with the [main RGB archive](https://github.com/Adithya-Rajendran/cmpe249-active-verification/releases/download/scene-memory-audit-v1/delivered-rgb.zip) and [development RGB archive](https://github.com/Adithya-Rajendran/cmpe249-active-verification/releases/download/scene-memory-audit-v1/exploratory-inputs.zip).
@@ -141,11 +162,12 @@ python3 development/workshop_realism/supplement.py /path/to/workshop-inputs.zip
 ## Check the visibility analysis
 
 Use the revised source and the original query and pair tables.
-Run `python3 draw_visibility.py` from the manuscript directory to rebuild the figure and the [answer counts](evidence/answers-by-visibility.csv).
+Run `python3 draw_visibility.py` from the manuscript directory. It rebuilds the figure and the [answer counts](evidence/answers-by-visibility.csv).
+It also writes the [false deletions by visibility and blocker position](evidence/false-deletions-by-visibility.csv).
 Each removed query inherits its retained twin's exposure. The table lists every answer by simulator, method, physical state, and exposure band.
 
 The largest band starts at 99.95%. Of its 406 retained views, 402 had complete exposure.
-All 47 exposed targets that Qwen falsely deleted had complete exposure. [Visibility figure](figures/answers-by-visibility.png)
+All 47 exposed targets that Qwen falsely deleted had complete exposure. [Visibility figure](figures/answers-by-visibility.pdf)
 
 Run `python3 reader_controls.py` for the unchanged images, target sizes, reference boxes, and exploratory score threshold.
 We selected this threshold check after scoring.
@@ -163,6 +185,7 @@ We selected this threshold check after scoring.
 - Read `evidence/pre-score-input-audit.json` for the image comparison before scoring.
 - Read `evidence/design/PROTOCOL.md` for the prospective development design.
 - Use `evidence/calibration.json` to inspect the patch and the controls for each calibration pair.
+- Open `evidence/hidden-matched-repeats.csv` for the whole-image differences of the ten fully hidden calibration pairs.
 - Use `evidence/archived-capability.csv` to check the language model screen on clear controls.
 - Open `evidence/exploratory-decisions.csv` for the earlier comparison on ten layouts.
 
@@ -194,8 +217,9 @@ The `native_exact` field compares the native reference and revisit images before
 
 ## Reproduce the paper
 
-The source archive contains the main text, appendix, references, seven figures, and both official CoRL style files. [Main LaTeX file](manuscript.tex)
-It includes the data and code for the four result tables and the hidden-pixel check. [Editable source archive](Rajendran-counterfactual-scene-memory-latex.zip)
+The source archive contains the main text, appendix, references, ten figures, and both official CoRL style files. [Main LaTeX file](manuscript.tex)
+It includes the evidence files that `build.py` reads for the eight tables, the latency script and the hidden-pixel check. [Editable source archive](Rajendran-counterfactual-scene-memory-latex.zip)
+All figures are PDF files. Plots and the pipeline diagram are vector graphics. Panels of simulator images embed the original renders.
 
 In Overleaf, upload the source archive as a new project.
 Select `manuscript.tex` as the main document and compile it with XeLaTeX.
@@ -210,23 +234,76 @@ python3 build.py
 ```
 
 This command regenerates the table rows from the evidence, runs LaTeX and BibTeX, and writes the PDF and editable ZIP.
+Two runs of the command gave the same PDF and the same ZIP, byte for byte, on 7 December 2026.
+
+For 109 checks against the evidence, use the `paper/` folder of the repository checkout.
+The editable LaTeX archive contains only the inputs for the build. The checker needs the full repository and the Python standard library.
+
+```sh
+python3 check_report_numbers.py
+```
+
+It ends with `All 109 checks passed.`
+
+### Figures
+
+Run these commands from the paper directory. Each command writes one PDF to `figures/`.
+Two runs with the same font files gave the same bytes. A different Liberation Sans version can change the PDF bytes and letter shapes.
+
+| Figure | File | Command |
+| --- | --- | --- |
+| 1 | `fresh-matched-pair.pdf` | `python3 draw_fresh_case.py /path/to/delivered-rgb.zip` |
+| 2 | `pipeline.pdf` | `python3 draw_pipeline.py` |
+| 3 | `test-cases.pdf` | `python3 draw_test_cases.py /path/to/delivered-rgb.zip` |
+| 4 | `tradeoff.pdf` | `python3 draw_tradeoff.py` |
+| 5 | `answers-by-visibility.pdf` | `python3 draw_visibility.py` |
+| 6 | `counterfactual-example.pdf` | `python3 draw_example.py` |
+| 7 | `primary-by-target.pdf` | `python3 draw_results.py` |
+| 8 | `still-registered-pair.pdf` | `python3 draw_still_crops.py` |
+| 9 | `calibration-sliver.pdf` | `python3 draw_calibration.py` |
+| 10 | `isaac-hidden-patch.pdf` | `python3 draw_hidden_patch.py /path/to/native/isaac/calibration` |
+
+`figure_style.py` holds the shared names, colors and text width.
+`draw_fresh_case.py` and `draw_visibility.py` also rewrite their evidence files with the same bytes.
+
+### Re-test evidence and latency
+
+The folder `evidence/retests/` holds the protocols, scores, evaluators and recounts of both declared re-tests. [Re-test guide](evidence/retests/README.md)
+Rebuild the counts of each re-test from the repository root.
+
+```sh
+python3 paper/rebuild_retest.py corridor-workshop
+python3 paper/rebuild_retest.py level-shelf
+```
+
+Each command prints `identical` for four output files.
+Recompute the median seconds per query from the paper directory.
+
+```sh
+python3 latency.py | diff - evidence/latency.txt
+```
+
+`evidence/still-inference-timing.txt` quotes the log lines of the STILL reader time.
+The folder `evidence/gpu-memory/` holds the peak GPU memory of a re-run of the four verifiers on 11 December 2026. [GPU memory guide](evidence/gpu-memory/README.md)
+It holds the GPU memory samples of each run and the comparison of the new answers with the scored answers.
+`check_report_numbers.py` recomputes each peak from its samples.
 
 ### Check the data and figures
 
-The CPU recount used Python 3.10.12, NumPy 1.21.5, and Pillow 9.0.1.
-The original five figures used Matplotlib 3.5.1. The calibration recount used SciPy 1.8.0.
+Every CPU command in this guide ran with system Python 3.10.12, NumPy 1.21.5, Pillow 9.0.1, Matplotlib 3.5.1 and SciPy 1.8.0.
+The figure programs use Matplotlib. The calibration recount uses SciPy.
 
 Run these commands from the full paper directory in the repository.
 
 ```sh
-python3 recount.py > reproduced-summary.json
+python3 recount.py | diff - evidence/summary.json
 python3 draw_example.py
 python3 draw_calibration.py
 python3 draw_results.py
 python3 draw_visibility.py
 ```
 
-The recount checks each decision against the raw score and each pair against the earlier image audit.
+The recount checks each decision against the raw score and each pair against the earlier image audit. A `diff` that prints nothing means a match.
 It recomputes the paired layout intervals.
 It also verifies the decoded pixels in the two exploratory examples.
 The image archive uses one file per unique PNG.
@@ -269,6 +346,15 @@ python3 recount_calibration.py mujoco /path/to/native/mujoco/calibration --conve
 python3 render_differences.py mujoco /path/to/native/mujoco/calibration
 ```
 
+The third command measures the calibration pairs that have zero visible target pixels.
+It prints the whole-image difference across the two physical states and across repeated captures of one state.
+[The saved output](evidence/hidden-matched-repeats.csv) holds five pairs per simulator.
+The medians in Appendix F come from this file: 0.321 across states and 0.326 across repeats in Isaac Sim.
+Both medians are zero in MuJoCo.
+
+On 11 December 2026, a new run on both simulators gave the saved values with no difference.
+That run used Pillow 9.0.1 and NumPy 1.21.5 on the Jetson.
+
 ### Check the fully hidden Isaac Sim pairs
 
 Run the following commands from this repository's paper directory.
@@ -282,6 +368,6 @@ python3 draw_hidden_patch.py /path/to/native/isaac/calibration
 
 The first command checks the main pairs and their scene records.
 It then checks separate calibration views with repeated captures.
-The final command uses the extracted calibration images for Figure 7. [Pixel measurements](evidence/hidden-pair-pixels.txt)
+The final command uses the extracted calibration images for Figure 10. [Pixel measurements](evidence/hidden-pair-pixels.txt)
 
 See `software/README.md` in the supplement for simulator and scorer details.

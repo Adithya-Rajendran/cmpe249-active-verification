@@ -1,6 +1,6 @@
 # Project documents
 
-Start with the [two-image simulation paper and reader guide](../paper/README.md).
+Start with the [paper and its guide](../paper/README.md). The paper is a counterfactual audit of when scene-memory verifiers erase real objects.
 The [original experiment plan](EXPERIMENT_PLAN.md) and [2026-11-06 freeze](FREEZE.md) belong to an earlier view-selection study.
 The freeze records file checksums for replay of that study.
 
@@ -8,7 +8,7 @@ The freeze records file checksums for replay of that study.
 
 | Document | Purpose |
 | --- | --- |
-| [Paper and evidence](../paper/README.md) | Completed simulation audit, manuscript source, figures and reproducible results |
+| [Paper and evidence](../paper/README.md) | Completed simulation audit, the two declared re-tests, manuscript source, figures and reproducible results |
 | [Proposal](PROPOSAL.md) | Question, candidate contribution and closest research |
 | [Method](METHOD.md) | Inputs, evidence requirements, verifier controls and limits |
 | [Evaluation](EVALUATION_PLAN.md) | Labels, metrics, splits, comparisons and decisions |
@@ -22,7 +22,7 @@ The freeze records file checksums for replay of that study.
 
 Read the [completed scoring review](../notes/2026-11-17-scoring-and-label-review.md) before interpreting the method.
 Read the [VA-TAMP review](../notes/2026-11-17-va-tamp-and-simulation-scope.md) for the current literature assessment.
-The final evaluation used simulation only. The extra-view study ended at design. The final paper reports a separate replay of old images.
+The final evaluation used simulation only. The extra-view study ended at design. The final paper reports a separate replay of old images and two declared re-tests on archived images. [Re-test evidence](../paper/evidence/retests/README.md)
 
 ## Historical study and submissions
 

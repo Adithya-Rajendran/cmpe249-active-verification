@@ -1,0 +1,98 @@
+{
+ "queries_by_state_crop": {
+  "corridor/clear_present/crop=False": 1,
+  "corridor/clear_present/crop=True": 47,
+  "corridor/clear_removed/crop=False": 4,
+  "corridor/clear_removed/crop=True": 44,
+  "corridor/placed_present/crop=False": 48,
+  "corridor/placed_removed/crop=False": 48,
+  "workshop/clear_present/crop=True": 80,
+  "workshop/clear_removed/crop=True": 80,
+  "workshop/placed_present/crop=False": 80,
+  "workshop/placed_removed/crop=False": 80
+ },
+ "gate_pass_by_state_crop": {
+  "corridor/clear_present/crop=False": 1,
+  "corridor/clear_present/crop=True": 35,
+  "corridor/clear_removed/crop=False": 3,
+  "corridor/clear_removed/crop=True": 41,
+  "corridor/placed_present/crop=False": 10,
+  "corridor/placed_removed/crop=False": 9,
+  "workshop/clear_present/crop=True": 56,
+  "workshop/clear_removed/crop=True": 80
+ },
+ "vggt_qwen_false_deletions": {
+  "corridor/placed_present/crop=False": 10,
+  "workshop/clear_present/crop=True": 6
+ },
+ "vggt_qwen_fd_still_scores": [
+  [
+   "1bb9bcf34fbe1a542c5c1cbb",
+   "workshop",
+   "clear_present",
+   "1e-05"
+  ],
+  [
+   "2e72072a5a2f64dfb678733b",
+   "workshop",
+   "clear_present",
+   "1e-05"
+  ],
+  [
+   "5595b1e2f3d1b9e09c2b8dba",
+   "workshop",
+   "clear_present",
+   "1e-05"
+  ],
+  [
+   "6e4d4132819ddf50f105a91d",
+   "workshop",
+   "clear_present",
+   "1e-05"
+  ],
+  [
+   "bfa867eb64dd872541268a82",
+   "workshop",
+   "clear_present",
+   "1e-05"
+  ],
+  [
+   "fbadf1a473ec3025569df5ed",
+   "workshop",
+   "clear_present",
+   "1e-05"
+  ]
+ ],
+ "geometry_false_deletions": {
+  "corridor/clear_present/crop=True": 1,
+  "workshop/clear_present/crop=True": 8
+ },
+ "pair_detections_by_state": {
+  "corridor/clear_removed": 40,
+  "workshop/clear_removed": 80
+ },
+ "vggt_qwen_detections_by_state": {
+  "corridor/clear_removed": 44,
+  "corridor/placed_removed": 9,
+  "workshop/clear_removed": 80
+ },
+ "identical_pairs_by_state_gate": {
+  "corridor/placed_present/gate=False,False": 17,
+  "corridor/placed_present/gate=True,True": 7,
+  "workshop/placed_present/gate=False,False": 40
+ },
+ "removed_scored_below_threshold": [
+  [
+   "cc110c93c488cf60575e00f1",
+   "corridor",
+   "0.00034",
+   "False"
+  ],
+  [
+   "d4798ed48cd32d3ae459b3dc",
+   "corridor",
+   "0.0002",
+   "True"
+  ]
+ ]
+}

@@ -1,0 +1,7 @@
+{
+ "differences": [
+  "summary bootstrap p2_5: mine=-26 theirs=-25.0",
+  "summary bootstrap p97_5: mine=-7 theirs=-7.975000000000364"
+ ],
+ "n": 2
+}
