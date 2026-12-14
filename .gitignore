@@ -6,6 +6,8 @@ data/raw/
 data/processed/
 checkpoints/
 runs/
+# Personal recordings and local video exports.
+/videos/
 *.log
 .DS_Store
 # Local tool state and generated review previews.

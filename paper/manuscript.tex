@@ -9,61 +9,61 @@
 }
 \input{result-tables}
 
-% Video link. Leave the macro empty until the video exists; the PDF then prints "Video: link pending".
+% The course accepts a separate video link in the Canvas submission.
+% Set this macro to include a clickable link in the PDF as well.
 \def\videourl{}
-\newcommand{\videoline}{\ifx\videourl\empty\textbf{Video: link pending}\else Video: \url{\videourl}\fi}
+\newcommand{\videoline}{\ifx\videourl\empty\else\\{\normalfont\small\href{\videourl}{Two-minute video demo}}\fi}
 
 \title{Flip One Object: A Counterfactual Audit of When\\
   Scene-Memory Verifiers Erase Real Objects}
 \author{Adithya Rajendran\\San Jos\'e State University\\[2pt]
-  {\normalfont\small Code and data: \url{https://github.com/Adithya-Rajendran/cmpe249-active-verification}}\\
-  {\normalfont\small \videoline}}
+  {\normalfont\small Code and data: \url{https://github.com/Adithya-Rajendran/cmpe249-active-verification}}\videoline}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
-A robot that keeps a memory of objects must decide from one revisit image whether a remembered object is gone. Erasing an object that is still there is the costly error, and answering \emph{unknown} is safe. We ask when a verifier erases an object that is still there, and why. Our counterfactual audit renders every revisit twice in simulation, once with the target kept and once with it removed, and holds the layout, camera and blocking panel fixed. This gives exact ground truth and, in MuJoCo, 88 identical image pairs on which only \emph{unknown} is correct. Across 1,280 decisions in Isaac Sim and MuJoCo, the two vision-language verifiers found more removals (419 and 462 of 640) than the two geometric ones (378 and 399), but erased 51 and 36 kept objects instead of 1 and 2. Splitting the errors by target visibility shows two different failures. Zero-shot Qwen erased objects in plain view (47 of its 51 false deletions), and fine-tuned STILL erased them only behind a blocker (all 36). This diagnosis points to a registration gate in front of the reader (the VGGT gate). In the primary set of a declared re-test, STILL alone erased 12 kept objects and STILL behind the registration gate erased none, but the gate cost removals, and the gated verifier did not beat a homography baseline. The result is not a better verifier. It is a test that shows where a verifier is unsafe.
+A robot remembers a box on a shelf. On the next visit, a panel blocks the view. Should the robot erase the box from memory? We tested four verifiers by rendering each revisit twice in simulation, once with the target kept and once with it removed. We held the camera, layout and blocker fixed. In 88 MuJoCo pairs, opposite states produced identical inputs. A verifier that gives the same definite answer twice must be wrong once. Across 1,280 decisions per verifier in Isaac Sim and MuJoCo, two vision-language systems found more removals than two geometric systems but erased more kept objects. The errors differed sharply by visibility. In 47 of zero-shot Qwen's 51 false deletions, the entire target was visible. All 36 false deletions by fine-tuned STILL involved a partly or fully hidden target. We tested an extra geometric check before allowing STILL to delete. On the primary shelf re-test, false deletions fell from 12 to zero, but removals found fell from 66 to 51 of 96. A homography baseline found 53 with no false deletions. The audit shows which errors the check prevented and what the robot missed in return.
 \end{abstract}
 \keywords{robot scene memory, occlusion, counterfactual evaluation, abstention}
 
 \section{Introduction}
 \label{sec:intro}
 
-A service robot keeps a memory of where it last saw each object. When it passes a shelf again, it compares the new image with the remembered one and updates the memory. Figure~\ref{fig:shelf} shows the hard case. A panel now stands where a gelatin box sat. The box may be gone, or it may be behind the panel. In this simulated pair the two revisit images are identical, pixel for pixel, so no method that reads the image can tell the two states apart.
+Suppose someone asks a service robot to fetch a box of gelatin. The robot remembers the shelf, but a panel now covers the spot where it last saw the box. Figure~\ref{fig:shelf} shows why the decision is hard. Whether the box is behind the panel or gone, the robot sees exactly the same pixels.
 
-\begin{figure}[b]
+\begin{figure}[!b]
   \centering
   \includegraphics[width=\linewidth]{figures/fresh-matched-pair.pdf}
-  \caption{One identical pair from the MuJoCo shelf panel. The yellow box marks the remembered gelatin box in the earlier image. In the middle revisit the box is still behind the panel, and in the right revisit it is gone. Two rule-based verifiers answered \emph{unknown} for both images. A vision-language model answered \emph{removed} for both, so it erased a real object once.}
+  \caption{A MuJoCo shelf. The yellow box marks the target in the earlier image. The two revisits look identical. Homography and dense geometry answered \emph{unknown} twice. Zero-shot Qwen answered \emph{removed} twice, erasing a valid memory in the middle image.}
   \label{fig:shelf}
 \end{figure}
 
-We call the component that makes this decision a \emph{verifier}. It receives an earlier image, a box around the remembered object in that image, and one revisit image. It answers \emph{present}, \emph{removed} or \emph{unknown}. Two errors are possible. A missed removal leaves a stale record that a later clear look can fix. A \emph{false deletion}, the answer \emph{removed} for an object that is still there, erases a real object from memory, and a robot that trusts its memory has no reason to look for it again. The answer \emph{unknown} costs only a later look. A verifier that always answers \emph{removed} finds every removal, and one that always answers \emph{unknown} never errs, so the two errors must be counted together.
+We call the component that makes this decision a \emph{verifier}. A \emph{false deletion} erases the record of an object that is still there. A robot that relies on its memory might then skip the shelf entirely. A \emph{missed removal} leaves an outdated record and might send the robot back for a box that is gone. Answering \emph{unknown} avoids the first error but leaves a real removal unresolved. We therefore count both the objects a verifier wrongly erases and the removals it finds.
 
-This paper asks one research question: \emph{when does a verifier erase an object that is still there, and why?} Our claim is that a counterfactual audit shows where a verifier is unsafe, and that one aggregate error count hides what the audit shows. The audit renders every revisit twice, once with the target kept and once with it removed, and holds everything else fixed. The contributions are:
+\emph{When does a verifier erase an object that is still there?} Our claim is that separating errors by target visibility reveals which false deletions a geometric check can prevent. We test this claim in three steps.
 \begin{itemize}
-  \item A counterfactual audit design with exact ground truth, including 88 pixel-identical pairs on which only \emph{unknown} is right.
-  \item A comparison of four verifiers on 1,280 decisions in two simulators, with false deletions split by how much of the target was visible.
-  \item A declared ablation that separates the two stages of a verifier, the registration gate and the reader, on two further test sets, with the negative results and their limits.
+  \item We render each revisit with the target kept and removed. The 88 pixel-identical pairs test whether a verifier withholds judgment when the evidence cannot distinguish the states.
+  \item We compare four verifiers on the same 1,280 decisions in two simulators and group false deletions by how much of the target was visible.
+  \item We hold the reader fixed and test an additional registration check on two further sets. We check whether preventing false deletions also costs correct detections.
 \end{itemize}
 
-The study began as active view selection: a robot that cannot see the target chooses further camera positions. In a frozen test on 200 simulated arrangements, a learned view ranker and an untrained left-or-right rule each found 336 of 400 removals (Appendix~\ref{app:selection}). A learned ranker did no better than a fixed rule, and the best possible order, which uses all five views, found only 343 of 400, so we studied the single-revisit decision.
+We first asked where a robot should look next. On 200 simulated arrangements, a learned view ranker and an untrained left-or-right rule each found 336 of 400 removals. Even the best order in hindsight found only 343. More importantly, the stopping rule required two clear misses to delete an object. None of the 800 kept episodes contained two such misses across all five views (Appendix~\ref{app:selection}). No ordering could expose a false deletion. We turned to the decision that comes before choosing another view.
 
 \section{Related work}
 \label{sec:related}
 
-\paragraph{Scene change detection.} SceneDiff benchmarks object changes across visits with different viewpoints~\citep{scenediff}. GeoSCD uses geometric priors to detect changes between unaligned views~\citep{geoscd}. STILL registers the former place of an object in the new view and trains a vision-language model to compare the two places~\citep{still}. These methods report whether a change was detected. We supply the object and its box, and we ask whether the revisit can support any answer.
+\paragraph{Scene change detection.} SceneDiff benchmarks verifiable object changes across visits with different viewpoints~\citep{scenediff}. GeoSCD uses geometric priors to detect changes between unaligned views~\citep{geoscd}. STILL registers an object's former location and explicitly distinguishes a changed location from one the camera cannot see~\citep{still}. We supply the object and its box, then test the same verifier on opposite physical states that can produce identical inputs.
 
-\paragraph{Memory and active observation under occlusion.} PBD-AG removes a stored object only after repeated observable misses~\citep{pbdag}. SafeVantage and VA-TAMP collect further observations when a decision depends on visibility~\citep{safevantage,vatamp}. BAVO-Bench benchmarks active viewpoint recovery from occlusion in robotic manipulation~\citep{bavo}. These systems decide where to look next. Our audit tests the decision that comes before: whether one revisit is enough to delete.
+\paragraph{Memory and active observation under occlusion.} PBD-AG requires repeated observable misses before accepting evidence of absence~\citep{pbdag}. SafeVantage and VA-TAMP collect further observations when a decision depends on visibility~\citep{safevantage,vatamp}. BAVO-Bench benchmarks active viewpoint recovery from occlusion in robotic manipulation~\citep{bavo}. Our audit asks whether a single revisit justifies deleting a memory before the robot moves again.
 
-\paragraph{Abstention and counterfactual evaluation.} Selective classification scores coverage and error together~\citep{reject}. IntPhys tests object permanence with matched observations, and HuMeGo tests actions that depend on an earlier cue~\citep{intphys,humego}. TRAPSBench, SpatialUncertain and VAD-R ask when vision-language models should not answer, and the Counterfactual Memory Audit varies a robot's history at a fixed observation~\citep{trapsbench,spatialuncertain,vad-r,cma}. SceneForge shows that interventions such as object removal also change shadows and reflections~\citep{sceneforge}. We hold both the history and the scene fixed and flip only the target. \textbf{The gap.} Existing benchmarks score whether a change was detected. We score whether one image can support any answer.
+\paragraph{Abstention and counterfactual evaluation.} Selective classification scores coverage and error together~\citep{reject}. IntPhys tests object permanence with matched observations, and HuMeGo tests actions that depend on an earlier cue~\citep{intphys,humego}. TRAPSBench, SpatialUncertain and VAD-R ask when vision-language models should withhold an answer~\citep{trapsbench,spatialuncertain,vad-r}. The Counterfactual Memory Audit varies a robot's history at a fixed observation~\citep{cma}. We hold the history fixed and change the target's presence. As SceneForge illustrates, removal can also change shadows and reflections~\citep{sceneforge}. We check the resulting pixels before treating a pair as indistinguishable.
 
 \section{Method: the counterfactual audit}
 \label{sec:method}
 
 \subsection{The decision and its two errors}
-A query gives the verifier an earlier image, a box around the target in that image, and one revisit image. A \emph{removal found} is the answer \emph{removed} when the target was removed. A \emph{false deletion} is the answer \emph{removed} when the target was kept. An \emph{unknown} answer counts as neither: it does not find a removal and it does not erase an object. Every verifier in this study has two stages (Figure~\ref{fig:pipeline}). A \emph{gate} first tries to find the remembered place in the revisit. If it fails, the answer is \emph{unknown}. A \emph{reader} then compares the two places and answers.
+The verifier receives a reference image, a box around the target and one revisit image. A \emph{gate} first tries to locate the remembered place in the revisit. A \emph{reader} then compares the two places (Figure~\ref{fig:pipeline}). The three original systems answer \emph{present}, \emph{removed} or \emph{unknown}. For STILL we record only whether it deletes. In all systems a failed gate withholds deletion. A deletion counts as a \emph{removal found} if the target was removed and a \emph{false deletion} if it stayed.
 
 \begin{figure}[t]
   \centering
@@ -75,7 +75,7 @@ A query gives the verifier an earlier image, a box around the target in that ima
 \subsection{Twin renders and identical pairs}
 For each revisit, the simulator renders two \emph{twins}: one with the target kept and one with the target removed. Removal only turns off the rendering of the target. The layout, the camera, the lighting and the \emph{blocker} (a panel or box that can stand between the camera and the target) stay the same. The simulator therefore knows the true state of every query.
 
-When the two twins give the same earlier image, the same box and the same revisit image, we call them an \emph{identical pair}. A deterministic verifier must give the same answer on both twins. A definite answer, \emph{present} or \emph{removed}, is then wrong on one twin. Only \emph{unknown} is right on both. An identical pair thus tests abstention with exact ground truth. The converse does not hold: unequal pixels do not prove that the target is visible, because shadows or renderer effects can also differ.
+When the two twins give the same earlier image, the same box and the same revisit image, we call them an \emph{identical pair}. A deterministic verifier must give the same answer on both twins. A definite answer, \emph{present} or \emph{removed}, is then wrong on one twin. Only abstention avoids a wrong definite answer across the pair. We can therefore test whether a verifier commits when its inputs cannot distinguish the states. The converse does not hold: unequal pixels do not prove that the target is visible, because shadows or renderer effects can also differ.
 
 \begin{figure}[t]
   \centering
@@ -95,25 +95,29 @@ The main panel has 16 layouts: 8 on a shelf and 8 on a tabletop. Each layout pla
 
 \textbf{Zero-shot Qwen.} \emph{Zero-shot} means that the public model is used with a prompt and no training on this task. Behind the VGGT gate, Qwen3.5-9B reads both views and two crops and answers \emph{present}, \emph{removed} or \emph{unknown}~\citep{qwen,qwen-weights}.
 
-\textbf{Fine-tuned Qwen (STILL).} STILL is a Qwen3.5-9B model that its authors fine-tuned to compare a remembered place with the same place in a new view~\citep{still,still-weights}. We use their released checkpoint and pipeline. Pi3, a model that estimates 3D geometry from images, projects the box into the revisit~\citep{pi3}. If too little of the box is visible, Pi3 gives no crop and STILL does not delete. Otherwise STILL gives a change score, and a score of at least 0.00071 means \emph{removed}. We chose that threshold on ten separate development layouts and locked it before STILL scored the main panel. This comparison is retrospective: we had inspected the main panel before STILL was scored. The two Qwen systems also differ in gate, crops, prompt and threshold, not only in fine-tuning.
+\textbf{Fine-tuned Qwen (STILL).} STILL is a Qwen3.5-9B model that its authors fine-tuned to compare a remembered place with the same place in a new view~\citep{still,still-weights}. We use their released checkpoint to score registered crops. Pi3, a model that estimates 3D geometry from images, projects the box into the revisit~\citep{pi3}. If too little of the box projects into the revisit, Pi3 gives no crop and STILL does not delete. Otherwise STILL gives a change score, and a score of at least 0.00071 means \emph{removed}. We chose that threshold on ten separate development layouts and locked it before STILL scored the main panel. This comparison is retrospective: we had inspected the main panel before STILL was scored. The two Qwen systems differ in gate, crops, prompt and threshold, so their comparison cannot isolate fine-tuning.
 
 \textbf{The declared pair (VGGT gate + STILL).} After the main panel we wrote down one combined rule: answer \emph{removed} only when the VGGT gate passes and STILL answers \emph{removed}. Section~\ref{sec:ablation} tests it.
 
 \subsection{Measures, the adoption rule and the layout bootstrap}
-We report removals found of all removed targets and false deletions of all kept targets, so \emph{unknown} answers count against removals found. On identical pairs we count the pairs on which a verifier deleted both twins. We report the median seconds per query and the peak GPU memory on the workstation. A \emph{clear removal} is a removed target with the blocker parked. Before scoring the main panel we fixed (local records, Appendix~\ref{app:operating}) one comparison and an adoption rule for dense geometry against the homography baseline: dense geometry must find more clear removals after the camera moved in each simulator, add no new wrong definite answer anywhere on the panel, and abstain on every identical pair. The layout is the unit of analysis. Intervals are 95\% percentile intervals from 10,000 resamples of whole layouts. They are descriptive.
+We count removals found among all removed targets and false deletions among all kept targets. Abstaining on a removal counts as a miss. On identical pairs we count how often the verifier deletes both twins. We also report timing and sampled GPU memory on the workstation.
+
+Before scoring, we set four conditions for adopting dense geometry over homography (Appendix~\ref{app:operating}). With the blocker parked and the camera moved, dense geometry had to find more removals in each simulator and improve on at least two tabletop layouts per simulator. It also had to add no new wrong definite answer anywhere and abstain on every available identical pair. We report descriptive 95\% percentile intervals from 10,000 resamples of whole layouts within the shelf and tabletop groups.
 
 \section{Experiments}
 \label{sec:experiments}
 
 \subsection{Setup}
-The \textbf{main panel} has the 1,280 decisions of Section~\ref{sec:method}. \textbf{Re-test 1} uses 512 archived decisions (256 removed, 256 kept) from eight corridor layouts, in which a bottle or a drill stands behind a sliding door, and the same eight layouts furnished as a workshop, both from an earlier room test (Appendix~\ref{app:rooms}). STILL had never scored these images. \textbf{Re-test 2} uses the eight shelf layouts of the main panel with two new camera treatments: the camera rolled until the shelf edge is level, or placed straight in front of the shelf. Its primary set has 192 decisions (96 removed, 96 kept) with no earlier STILL score. A replication set of 128 views replays camera stops of the main panel. For each re-test the rule, the counts and the reading of the result were written and hashed before STILL scored its new images. Each re-test was scored once on archived images, and an independent recount from the raw files matched every count (Appendix~\ref{app:retests}). All verifiers ran on an NVIDIA GB10 workstation. Appendix~\ref{app:data} lists the released data and the commands that rebuild every count.
+The main panel contains the 1,280 decisions of Section~\ref{sec:method}. \textbf{Re-test 1} uses 512 archived decisions (256 removed, 256 kept) from eight corridor layouts, in which a bottle or a drill stands behind a sliding door, and the same eight layouts furnished as a workshop, both from an earlier room test (Appendix~\ref{app:rooms}). STILL had never scored these images.
 
-\subsection{Main result: the vision-language verifiers found more removals and erased far more kept objects}
+\textbf{Re-test 2} uses the eight shelf layouts of the main panel with two new camera treatments: the camera rolled until the shelf edge is level, or placed straight in front of the shelf. Its primary set has 192 decisions (96 removed, 96 kept) with no earlier STILL score. A replication set of 128 views replays camera stops of the main panel. Before each re-test we wrote and hashed the rule, the measures and the criteria for interpreting the result. We scored each re-test once on archived images. An independent recount from the raw files matched every count (Appendix~\ref{app:retests}). All verifiers ran on an NVIDIA GB10 workstation. Appendix~\ref{app:data} lists the released data and the commands that rebuild every count.
+
+\subsection{Which verifiers found removals, and what did they erase?}
 \label{sec:main}
 
 \begin{table}[t]
   \centering
-  \caption{The four verifiers on the main panel of 1,280 decisions. ``Both deleted'' counts identical MuJoCo pairs on which the verifier answered \emph{removed} for both twins. Median seconds per query on the GB10 workstation, over all 1,280 queries; for zero-shot Qwen the median is 1.40\,s over the 834 queries where Qwen ran. $^{a}$Not timed end to end: the STILL reader alone took 0.22\,s per crop, and Pi3 registration was not timed. Peak GPU memory in a re-run on 11 December 2026 (Appendix~\ref{app:data}): \PeakMemory.}
+  \caption{The four verifiers on the main panel of 1,280 decisions. ``Both deleted'' counts identical MuJoCo pairs on which the verifier answered \emph{removed} for both twins. Median seconds per query on the GB10 workstation, over all 1,280 queries. For zero-shot Qwen the median is 1.40\,s over the 834 queries where Qwen ran. $^{a}$The STILL reader averaged 0.22\,s per crop. We did not time Pi3 registration. Peak GPU memory in a re-run on 11 December 2026 (Appendix~\ref{app:data}): \PeakMemory.}
   \label{tab:main}
   \begin{tabular}{lrrrr}
     \toprule
@@ -132,7 +136,9 @@ The \textbf{main panel} has the 1,280 decisions of Section~\ref{sec:method}. \te
   \label{fig:tradeoff}
 \end{figure}
 
-Finding more removals than the geometric verifiers cost tens of false deletions (Table~\ref{tab:main}, Figure~\ref{fig:tradeoff}). The two geometric verifiers erased one or two kept objects. Between the two vision-language verifiers, STILL found more removals than zero-shot Qwen and erased fewer kept objects. STILL at its other settings shows the same price: the conservative threshold erased almost nothing but found about half as many removals, and the whole-scene rule found the most removals and erased a quarter of the kept objects. On the 88 identical pairs, where only \emph{unknown} is right, among the four verifiers, those that found more removals also deleted both twins more often. The geometric verifiers were also the fastest, by about an order of magnitude for the homography baseline over zero-shot Qwen.
+Replacing the dense geometric reader with zero-shot Qwen behind the same gate found 20 more removals but erased 49 more kept objects (Table~\ref{tab:main}). STILL found more removals than either system and erased fewer kept objects than zero-shot Qwen. Its operating point mattered (Figure~\ref{fig:tradeoff}). The conservative threshold cut false deletions from 36 to 3 but found only 213 of 640 removals. Adding the whole-scene score found 579 removals and erased a quarter of the kept objects.
+
+Among the three systems timed end to end, median time per query was 0.10\,s for homography, 0.51\,s for dense geometry and 1.32\,s for zero-shot Qwen. The crop timing for STILL excludes registration and cannot establish its rank.
 
 \subsection{Registration ablation: better alignment, failed adoption rule}
 \label{sec:registration}
@@ -150,7 +156,7 @@ Finding more removals than the geometric verifiers cost tens of false deletions 
   \end{tabular}
 \end{table}
 
-Replacing the planar warp with dense geometry is a controlled ablation: the reader stays the same and only the gate changes. Dense geometry found more clear removals after camera motion in both simulators (Table~\ref{tab:primary}), mostly on the tabletop. It still failed the adoption rule. It erased two kept markers on two MuJoCo shelf layouts that the homography baseline had not erased, one behind the wide panel and one in plain view, and it deleted both twins of one identical pair (Appendix~\ref{app:geometry}). Better alignment helps when camera motion makes a clear removal hard to see. The same alignment can also succeed on a panel that covers the remembered place, and a mismatch there then reads as a removal.
+We replaced the planar warp with dense geometry and kept the reader fixed. Dense geometry found more clear removals after camera motion in both simulators (Table~\ref{tab:primary}), mostly on the tabletop. It still failed the adoption rule. It erased two kept markers on two MuJoCo shelf layouts that the homography baseline had not erased, one behind the wide panel and one in plain view, and it deleted both twins of one identical pair (Appendix~\ref{app:geometry}). Registration can align the panel that covers the remembered place. The reader can then mistake a mismatch with that panel for a removal.
 
 \subsection{Where the errors are}
 \label{sec:where}
@@ -162,9 +168,11 @@ Replacing the planar warp with dense geometry is a controlled ablation: the read
   \label{fig:visibility}
 \end{figure}
 
-Splitting the errors by target visibility separates two failures (Figure~\ref{fig:visibility}). Zero-shot Qwen erased objects that were in plain view: 47 of its 51 false deletions had the whole target visible, and 22 of those had the blocker parked out of the way. STILL never erased a fully visible object. All 36 of its false deletions had the blocker in place, 28 with the target fully hidden and 8 with it partly visible. Qwen erred mostly on objects it could see. STILL erred only when a blocker covered the object.
+Camera motion cannot explain all of zero-shot Qwen's false deletions. Of 51 errors, 29 occurred at the original pose. On 7 of 80 MuJoCo controls, Qwen even erased the target when the reference and revisit were identical (Appendix~\ref{app:geometry}). Visibility separated the systems more clearly (Figure~\ref{fig:visibility}). In 47 of Qwen's errors the entire target was visible. Every STILL error involved a blocker, with 28 targets fully hidden and 8 partly visible.
 
-The identical pairs show the same split. The homography baseline abstained on every identical pair. The VGGT gate let Qwen read only four pairs, and Qwen deleted both twins of each. STILL deleted both twins of most pairs on which Pi3 gave it a crop (Appendix~\ref{app:geometry}). The two systems also use different gates. On the 834 queries that the VGGT gate passed, STILL erased one kept object and Qwen 51. The other errors of STILL came from views that the VGGT gate rejected but Pi3 still cropped. That comparison is a filter applied after scoring, so the next section tests it as a declared rule.
+All 221 missed removals in the zero-shot system were \emph{unknown} answers at the VGGT gate. Of these, 112 occurred at the original pose and 109 after the camera moved. Qwen found all 419 removals that reached the reader. On the 88 identical pairs, homography always abstained. The VGGT gate passed four pairs and Qwen deleted both twins of each. Pi3 gave STILL crops on 16 pairs and STILL deleted both twins of 11.
+
+We then asked what would happen if STILL could delete only when the VGGT gate passed. Among the 834 queries that passed, STILL erased one kept object and zero-shot Qwen erased 51. We chose this filter after inspecting the scores. The next section tests it on further images under a rule written before scoring.
 
 \subsection{Gate and reader ablation}
 \label{sec:ablation}
@@ -184,9 +192,9 @@ The identical pairs show the same split. The homography baseline abstained on ev
   \end{tabular}
 \end{table}
 
-STILL stopped erasing hidden objects only when the VGGT gate filtered its inputs, and the same gate did not stop zero-shot Qwen (Table~\ref{tab:ablation}; full counts in Tables~\ref{tab:retest-one} and~\ref{tab:retest-two}). In the primary set of re-test 2, every false deletion of STILL alone had the blocker in place, and the VGGT gate rejected each of those views. The gate passed no fully hidden kept target, so the pair avoided these errors by abstaining on the hidden views. On the identical pairs of the primary set, the pair deleted neither twin of any pair, and STILL alone deleted a twin in 3. In both re-tests the layout bootstrap interval of the difference in false deletions, pair minus Qwen, lay below zero (Appendix~\ref{app:retests}).
+On the primary shelf set of re-test 2, the extra gate prevented all 12 false deletions by STILL (Table~\ref{tab:ablation}). Eight targets were fully hidden and four were partly visible. The gate rejected every one of those views. On the 15 identical pairs, STILL alone deleted both twins of three pairs. The gate prevented all three errors. It also reduced removals found from 66 to 51 of 96. Homography found 53 with no false deletions. On the replication set the gated system still erased two kept objects (Table~\ref{tab:retest-two}).
 
-The gate also cost removals: it took STILL from 66 to 51 removals found in re-test 2, and in both re-tests the pair found fewer removals than the homography baseline. The reading of both re-tests, fixed before scoring, is therefore ``partly repeats''. Re-test 1 also had a blind spot: with the door closed, Pi3 gave STILL no crop on any of the 256 views, so that test never showed STILL a hidden view.
+Re-test 1 could not establish a benefit over STILL alone. Pi3 supplied no crop on any of the 256 closed-door views, so the reader never saw those hidden targets (Table~\ref{tab:retest-one}). Compared with zero-shot Qwen, gated STILL made 16 fewer false deletions in re-test 1 and 8 fewer in re-test 2. The respective 95\% layout intervals for these reductions were 8 to 25 and 3 to 14. The pair found fewer removals than homography in both tests, so both met the predeclared criterion for a partial repeat (Appendix~\ref{app:retests}).
 
 \section{Failure analysis, negative results and limitations}
 \label{sec:limitations}
@@ -201,15 +209,18 @@ The gate also cost removals: it took STILL from 66 to 51 removals found in re-te
   \item \textbf{Isaac Sim produced no identical pair.} Its fully hidden twins differ by a fraction of one intensity level, about as much as unchanged views, and the cause is unresolved (Appendix~\ref{app:calibration}).
 \end{enumerate}
 
-\paragraph{Limitations.} The study uses simulation only, with self-built scenes: 16 layouts in the main panel and 8 in each re-test. One researcher designed the scenes, chose the measures and scored the verifiers. The STILL comparison on the main panel is retrospective, and the 834-query result is a filter applied after scoring. The two re-tests are its declared version, but their timestamps are local, with no external witness. Re-test 2 reuses the shelf layouts of the main panel and was chosen after the result of re-test 1. The plain-view errors of zero-shot Qwen are a main-panel fact: in re-test 1, 10 of its 16 false deletions were on door-closed corridor views that the gate passed, and 6 were in the open workshop. The claim that the robot can receive exactly the same observation in both states holds for MuJoCo only. Removal turns off rendering, so contact, relocation and moving occluders are absent. Peak GPU memory comes from one later run, sampled once per second, and no verifier ran on an edge device.
+\paragraph{Limitations.} All scenes were simulated. The main panel used 16 layouts and each re-test used eight. One researcher designed the scenes, chose the measures and scored the verifiers. The STILL comparison on the main panel is retrospective, and the 834-query result is a filter applied after scoring. The two re-tests are its declared version, but their timestamps are local, with no external witness. Re-test 2 reuses the shelf layouts of the main panel and was chosen after the result of re-test 1.
+
+The pattern of errors in plain view did not hold across scenes. In re-test 1, zero-shot Qwen made 10 of its 16 false deletions in closed-door corridors and 6 in the open workshop. Only MuJoCo produced identical inputs for opposite states. Removal turns off rendering, so contact, relocation and moving occluders are absent. Peak GPU memory comes from one later run, sampled once per second, and no verifier ran on an edge device.
 
 \section{Conclusion and future work}
 \label{sec:conclusion}
 
-A counterfactual audit flips one object and holds everything else fixed, so it knows the true answer for every revisit and finds the views where no answer is possible. On 1,280 decisions it showed that the vision-language verifiers found more removals only at the price of tens of false deletions, and it separated a verifier that misreads visible objects from one that deletes behind blockers. That diagnosis pointed to a registration gate in front of the reader (the VGGT gate), which removed the blocked-view errors of STILL in the primary set of a declared re-test but did not beat a simple baseline on removals. The result is not a better verifier. It is a test that shows where a verifier is unsafe. The planned external test holds the policy fixed and varies the memory verifier on a RoboDojo grasp-and-place task in Isaac Sim~\citep{robodojo}, with a language-model program that calls a grasp primitive backed by cuRobo~\citep{codeaspolicies,curobo}, to measure whether a false deletion also costs a successful grasp. The same test can try a second look after an \emph{unknown} answer, which a replay of archived camera stops explores (Appendix~\ref{app:replay}).
+The same deletion can call for different remedies. Adding a registration check to STILL prevented all 12 false deletions on the primary shelf re-test but cost 15 correct detections. Zero-shot Qwen already used that check. It still erased fully visible targets even when the camera returned to the same pose. The paired audit tells us which failure to investigate before changing the verifier.
 
-\clearpage
-\acknowledgments{Codex and Terra helped with implementation, simulator operation, computational review and manuscript preparation. Claude reviewed claims, ran the stop replay, ran the 2 December re-tests under the author's written protocol and helped restructure this edition. The author is responsible for all content.}
+The next question is whether a second look is worth the delay. An archived replay used a different reference at each camera stop (Appendix~\ref{app:replay}). A stronger test would keep the original reference fixed, request one more view after \emph{unknown}, and count both recovered removals and new false deletions. A separate RoboDojo grasp-and-place test in Isaac Sim~\citep{robodojo} could hold the policy fixed, vary the verifier and measure how often a false deletion costs a successful grasp. A language-model program could call a grasp primitive backed by cuRobo~\citep{codeaspolicies,curobo}.
+
+\acknowledgments{Codex and Terra helped with implementation, simulator operation, computational review and manuscript preparation. Claude reviewed claims, ran the stop replay, ran the 2 December re-tests under the author's written protocol and helped restructure the report. The author is responsible for all content.}
 \bibliography{references}
 
 \clearpage

@@ -1,25 +1,40 @@
 # Flip One Object: a counterfactual audit of when scene-memory verifiers erase real objects
 
-Adithya Rajendran · CMPE 249, San José State University · Fall 2026 · Course project: occlusion-aware active verification for robot scene memory
+Adithya Rajendran · CMPE 249 · San José State University · Fall 2026 · Solo project
 
-**Concluded December 2026.** A robot remembers a box on a shelf. On its next visit, a panel covers the spot. Should it erase the box from memory? This simulation study asks when a verifier erases an object that is still there, and why. The audit is the result, not a better verifier.
+[Final report (PDF)](paper/Rajendran-counterfactual-scene-memory.pdf) · [LaTeX source (ZIP)](paper/Rajendran-counterfactual-scene-memory-latex.zip) · [Results and commands](#reproduce-the-reported-numbers) · [Images and original scores](https://github.com/Adithya-Rajendran/cmpe249-active-verification/releases/tag/scene-memory-audit-v1)
 
-The audit renders every revisit twice, once with the target kept and once with the target removed. Everything else stays fixed.
+A robot remembers a box on a shelf. A panel now blocks its view. Should the robot erase the box from memory?
 
-The researcher generated 16 layouts with two seeded arrangements for each combination of surface, target and blocker. Each shelf or tabletop held a gelatin box or a large marker. Either a wide panel or a white box served as the blocker. Isaac Sim and MuJoCo rendered the same layouts. [Layout records](paper/evidence/arrangements.csv) · [Study design](development/paper_audit/PROTOCOL.md)
+I rendered each revisit twice in simulation, once with the object and once without it. The camera, layout and blocker stayed fixed.
+In [88 MuJoCo pairs](paper/evidence/still-exact-pairs.csv), the inputs matched pixel for pixel. A verifier that gives the same definite answer twice must be wrong once.
 
-The two vision-language verifiers found more removals (419 and 462 of 640) than the two geometric ones (378 and 399). They also erased 51 and 36 kept objects instead of 1 and 2. Zero-shot Qwen erased objects in plain view (47 of its 51 false deletions). Fine-tuned STILL erased objects only behind a blocker (all 36).
+**What went wrong?** In 47 of 51 false deletions by zero-shot Qwen, the entire target was visible. All 36 false deletions by fine-tuned STILL involved partly or fully hidden objects. [Counts by visibility](paper/evidence/false-deletions-by-visibility.csv)
 
-This diagnosis points to a registration gate in front of the reader (the VGGT gate). In the primary set of a declared re-test, STILL alone erased 12 kept objects and the VGGT gate + STILL pair erased none. The registration gate cost removals, and the pair did not find more removals than the homography baseline. The result is not a better verifier. It is a test that shows where a verifier is unsafe. [Main counts](paper/evidence/still-comparison-counts.csv) · [Re-test evidence](paper/evidence/retests/README.md)
+**What did the extra check cost?** On the primary shelf re-test, an extra registration check reduced false deletions by STILL from 12 to zero.
+It also reduced removals found from 66 to 51 of 96. Homography found 53 with no false deletions. [Re-test evidence](paper/evidence/retests/README.md)
 
-Dense geometry detected more clear removals after camera motion in both simulators. It also introduced two false deletions on MuJoCo shelves and failed the study’s improvement rule. The study ended before collecting real-camera evaluation data or running the proposed one-extra-view experiment. [Primary results](paper/evidence/summary.json)
+## Check the December report on a CPU
 
-[Read the paper (PDF)](paper/Rajendran-counterfactual-scene-memory.pdf) · [Edit the CoRL LaTeX source (ZIP)](paper/Rajendran-counterfactual-scene-memory-latex.zip) · [Download the exact images and results](https://github.com/Adithya-Rajendran/cmpe249-active-verification/releases/tag/scene-memory-audit-v1) · [Reproduce the comparison](paper/README.md#reproduce-the-main-comparison)
+Use Python 3 with NumPy and Pillow in a repository checkout. Run this command from the repository root.
+
+```sh
+python3 paper/reproduce.py
+```
+
+The [script](paper/reproduce.py) runs checks A through H and compares the generated LaTeX table rows with the report source.
+It uses the saved outputs. It needs no GPU, model download or private data share.
+The [November release](paper/README.md#reproduce-the-main-comparison) supplies the original images and three scorers.
+This checkout adds the trained STILL comparison, both re-tests, timing and GPU memory.
+
+[Setup](#setup) · [Repository map](#repository-map) · [Run the tests](#run-the-tests) · [Rebuild the PDF](paper/README.md#reproduce-the-paper) · [Example and results](#when-a-hidden-box-looks-gone)
+
+**Study design.** Isaac Sim and MuJoCo rendered the same 16 shelf and tabletop layouts. Each combination of surface, target and blocker had two seeded arrangements.
+The targets were a gelatin box and a large marker. The blockers were a wide panel and a white box.
+The study ended before real-camera evaluation or a test of one extra view with a fixed reference.
+[Layout records](paper/evidence/arrangements.csv) · [Study design](development/paper_audit/PROTOCOL.md)
 
 **Terms.** The paper says "Fine-tuned Qwen (STILL)", "kept" and "removals found". The evidence files and older notes say "trained STILL", "retained" and "removal recall". The two sets of terms name the same things.
-
-**Start here.** Read the [paper (PDF)](paper/Rajendran-counterfactual-scene-memory.pdf). Check each number with the [reproduce table](#reproduce-the-reported-numbers). Rebuild the PDF with the [paper guide](paper/README.md#reproduce-the-paper).
-Find any folder in the [repository map](#repository-map). Set up Python in [Setup](#setup).
 
 ## Repository map
 
@@ -62,7 +77,14 @@ Three setups exist. Use the smallest one that answers your question.
 
 ### 1. CPU checks of the reported numbers
 
-Use the system Python with NumPy and Pillow. The recount programs need nothing else.
+Use Python 3.10 or later with NumPy and Pillow. The CPU recount needs no deep learning framework.
+With [uv](https://docs.astral.sh/uv/), run the checks in an isolated environment from the repository root.
+
+```sh
+uv run --no-project --python 3.13.5 --with numpy==2.5.3 --with pillow==13.0.0 python paper/reproduce.py
+```
+
+The individual shell commands below also use Bash, `diff`, `unzip` and `sha256sum`.
 `paper/recount.py` uses NumPy and Pillow. The replay, the exporter comparison and the STILL recount use only the Python standard library.
 The figure programs also use Matplotlib. `paper/recount_calibration.py` also uses SciPy.
 
@@ -121,7 +143,8 @@ The primary place threshold is 0.00071. [STILL note](notes/2026-11-20-trained-st
 The earlier view-selection study fitted a learned view ranker with `verify/ranker.py`. The fitted models and their commands are in [frozen/](frozen/README.md).
 [docs/REPRODUCE.md](docs/REPRODUCE.md) describes that study.
 
-**Evaluation.** The CPU recount checks every reported number against the saved decisions. Run it with the commands in the next section.
+**Evaluation.** The CPU recount checks the saved decisions, comparison tables and timing records.
+The [results table](#reproduce-the-reported-numbers) maps each claim to a file and a command.
 
 **Fresh inference.** New inference needs a GPU and the downloaded image archives.
 Follow [Reproduce the trained STILL comparison](paper/README.md#reproduce-the-trained-still-comparison) for STILL.
@@ -129,7 +152,7 @@ Follow `software/README.md` in the scoring supplement for zero-shot Qwen and the
 
 ## Reproduce the reported numbers
 
-Run every command from the repository root. Each table row names the evidence file and the command that checks it.
+Run `python3 paper/reproduce.py` for the full sequence. For individual checks, run the commands below from the repository root.
 
 | Result in the paper | Value | Evidence file | Command |
 | --- | --- | --- | --- |
@@ -145,6 +168,7 @@ Run every command from the repository root. Each table row names the evidence fi
 | STILL deletes both states of an identical pair | 11 of 88 pairs | `paper/evidence/still-exact-pairs.csv` | C |
 | The 834 queries that the original registration check admitted (a filter applied after scoring) | Qwen: 419 detected and 51 false deletions. STILL: 405 detected and 1 false deletion. | `paper/evidence/still-comparison-counts.csv` (`old_registration_pass`) | C |
 | Qwen false deletions with the whole target visible | 47 of 51 | `paper/evidence/queries.csv` | E |
+| Qwen by camera pose, original then moved | 29 and 22 false deletions. The registration gate withheld 112 and 109 actual removals. | `paper/evidence/queries.csv` | H |
 | Retrospective replay, homography, 640 blocker-placed starts | 196 correct at the start stop, 292 with the mask-assisted choice, 319 at the ceiling | `paper/evidence/archived-stop-replay.txt` (section A) | D |
 | Re-test 1, corridor and workshop, removals found / false deletions of 256 removed and 256 kept | VGGT gate + STILL 120/0. STILL with no VGGT gate 122/0. Homography 126/5. Dense geometry 120/9. Zero-shot Qwen 133/16. | `paper/evidence/retests/corridor-workshop/counts.csv` | F |
 | Re-test 2, level shelf, primary set of 96 removed and 96 kept | VGGT gate + STILL 51/0. STILL with no VGGT gate 66/12. Homography 53/0. Dense geometry 52/3. Zero-shot Qwen 56/8. | `paper/evidence/retests/level-shelf/counts.csv` | F |
@@ -168,9 +192,11 @@ python3 development/paper_audit/compare_exports.py paper/evidence paper/evidence
   --homography baseline_200 --dense geometry --registered vggt_qwen
 ```
 
-Command C recounts the STILL comparison in a temporary folder. It then compares its tables with the saved tables.
+Command C recounts the STILL comparison in a temporary folder. The parentheses keep your shell in the repository root.
 
 ```sh
+(
+set -e
 evidence="$PWD/paper/evidence"
 package="$PWD/notes/figures/2026-11-20-still-verifier/trained-still-comparison.zip"
 work_dir=$(mktemp -d)
@@ -182,6 +208,7 @@ python3 raw_recount.py . "$evidence"
 sha256sum --check SHA256SUMS.txt
 diff counts.csv "$evidence/still-comparison-counts.csv"
 diff exact-pairs.csv "$evidence/still-exact-pairs.csv"
+)
 ```
 
 Command D replays the archived answers with a reference at each stop.
@@ -209,7 +236,7 @@ Command G recomputes the median seconds per query.
 python3 paper/latency.py | diff - paper/evidence/latency.txt
 ```
 
-Command H makes 108 checks of the main text and the appendices against their evidence files.
+Command H runs 109 checks against the evidence for the main text and the appendices.
 For the 6 November test, it checks the values against the two tracked notes. The episode records of that test are not in Git.
 
 ```sh
@@ -220,7 +247,8 @@ On 7 December 2026 on the Jetson Orin Nano, A, B, C, D and E each passed in unde
 A `diff` that prints nothing means a match. B ends with "All decision, input, pair and primary interval comparisons agreed."
 Command C prints `OK` for every file in `SHA256SUMS.txt` and then prints nothing. Command E printed `false_deletions` 51, `fully_exposed_errors` 47 and `fully_hidden_errors` 4.
 
-Command F printed `identical` for each of the four files of both re-tests. Command G printed nothing. On 12 December 2026, command H ended with `All 108 checks passed.`
+Command F printed `identical` for each of the four files of both re-tests. Command G printed nothing.
+On 14 December 2026, command H ended with `All 109 checks passed.`
 None of the commands changed a file that Git tracks.
 
 To rebuild the visibility figure and `paper/evidence/answers-by-visibility.csv`, run `python3 paper/draw_visibility.py`.
@@ -229,7 +257,8 @@ The commands for the image archives, the calibration recount and the LaTeX build
 
 ## Run the tests
 
-Run this command from the repository root. The historical shelf checks include the NumPy version in their arrangement hashes.
+Run the suite from the root of a Git clone. The pipeline tests call `git archive` and need the commit history.
+The historical shelf checks include the NumPy version in their arrangement hashes.
 
 ```sh
 uv run --no-project --python 3.13.5 \
@@ -238,11 +267,13 @@ uv run --no-project --python 3.13.5 \
     python -m unittest discover -s tests -t .
 ```
 
-On 7 December 2026 the suite ran 1031 tests. The result was OK with 11 skipped, in 322 s on a Jetson Orin Nano.
+On 14 December 2026 the suite ran 1,032 tests in 326 seconds. It reported no failures and 11 skips.
+The run used a local clone of `aa8c392` with the submission changes and the package versions above.
+Four tests needed the data share, three needed local run files and one needed CUDA, weights and a camera image.
+Three optional checks require `CMPE249_GOLDEN_SLOW=1`.
 
-The run used a fresh clone of commit `d64012d` without the author's data share.
-The tests that read the data share or the untracked `runs/` folder skip when it is absent.
-`tests/test_shelf_goldens.py` skips without the share. `tests/test_tabletop_dev49.py` and `tests/test_tabletop_transfer11.py` skip without `runs/`.
+The shelf tests still check the generator and renderer when the data share is offline.
+Only the tests in `TestShareFiles` need that share.
 `tests/test_pipeline_test_specs.py` only compares the share path as text.
 
 ## When a hidden box looks gone

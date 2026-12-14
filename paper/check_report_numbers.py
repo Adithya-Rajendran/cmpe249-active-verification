@@ -1,4 +1,4 @@
-"""Check every reported number of the final edition against its evidence file.
+"""Check the reported results of the final edition against the saved evidence.
 
 Run from the repository root: python3 paper/check_report_numbers.py
 It uses only the standard library. It reads the files under paper/evidence/, the tracked STILL
@@ -167,7 +167,11 @@ def main_panel():
           all(float(r["retained_second_repeat"]) == second_repeat(r, "placed_present")
               and float(r["removed_second_repeat"]) == second_repeat(r, "placed_removed") for r in hidden), True)
     qwen_fd = [r for r in q if r["truth"] == "PRESENT" and r["registered"] == "REMOVED"]
-    check("Qwen false deletions at the exact pose", sum(r["level"] == "D0" for r in qwen_fd), 29)
+    check("Qwen false deletions by camera pose", Counter(r["level"] for r in qwen_fd), Counter(D0=29, D6=22))
+    misses = [r for r in q if r["truth"] == "REMOVED" and r["registered"] != "REMOVED"]
+    check("Qwen missed removals by pose, answer and reason",
+          Counter((r["level"], r["registered"], r["registered_gate"]) for r in misses),
+          Counter({("D0", "UNKNOWN", "registration_gate"): 112, ("D6", "UNKNOWN", "registration_gate"): 109}))
     dense_new = [r for r in q if r["truth"] == "PRESENT" and r["dense"] == "REMOVED" and r["homography"] != "REMOVED"]
     check("dense new false deletions (simulator, surface, target)",
           sorted((r["engine"], r["environment"], r["target"]) for r in dense_new),

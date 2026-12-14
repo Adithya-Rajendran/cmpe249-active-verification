@@ -2,8 +2,8 @@
 
 Adithya Rajendran, San José State University.
 
-The paper asks when a verifier erases an object that is still there, and why.
-The audit is the result, not a better verifier.
+The paper asks when a verifier erases an object that is still there.
+The audit groups false deletions by visibility and tests which errors an extra registration check prevents.
 The December 2026 edition adds the two declared re-tests of the VGGT gate + STILL pair. [Re-test evidence](evidence/retests/README.md)
 
 Read the paper or download the editable LaTeX source. [Paper (PDF)](Rajendran-counterfactual-scene-memory.pdf) · [Source for Overleaf (ZIP)](Rajendran-counterfactual-scene-memory-latex.zip)
@@ -23,6 +23,19 @@ The furnished workshop repeats those corridors with a traversable doorway and ro
 Read the three [shelf](https://github.com/Adithya-Rajendran/cmpe249-active-verification/blob/scene-memory-audit-v1/notes/2026-11-18-level-shelf.md), [corridor](https://github.com/Adithya-Rajendran/cmpe249-active-verification/blob/scene-memory-audit-v1/notes/2026-11-18-corridor-transfer.md) and [workshop](https://github.com/Adithya-Rajendran/cmpe249-active-verification/blob/scene-memory-audit-v1/notes/2026-11-18-workshop-clearance.md) studies.
 The manuscript reports each follow-up separately.
 The portable supplement includes the protocols, decisions, pair tables, and independent checks under `followups/`.
+
+## Check the December report
+
+Use a repository checkout with Python 3.10 or later, NumPy and Pillow.
+Run this command from the repository root.
+
+```sh
+python3 paper/reproduce.py
+```
+
+The [CPU checks](../README.md#reproduce-the-reported-numbers) use saved scores, both re-tests and the recorded system measurements.
+They compare the generated LaTeX rows with `result-tables.tex`. They need no image archive or GPU.
+The November supplement below covers the three original verifiers. Use this checkout for the December additions.
 
 ## Reproduce the main comparison
 
@@ -67,6 +80,8 @@ The package README asks for Python 3.11 or later. On 7 December 2026 the recount
 The CPU recount needs only the Python standard library and the [comparison package](../notes/figures/2026-11-20-still-verifier/trained-still-comparison.zip).
 
 ```sh
+(
+set -e
 evidence="$PWD/paper/evidence"
 package="$PWD/notes/figures/2026-11-20-still-verifier/trained-still-comparison.zip"
 work_dir=$(mktemp -d)
@@ -76,10 +91,11 @@ python3 evaluate.py calibrate . "$evidence/exploratory-decisions.csv"
 python3 evaluate.py evaluate . "$evidence/queries.csv" "$evidence/pairs.csv"
 python3 raw_recount.py . "$evidence"
 sha256sum --check SHA256SUMS.txt
+)
 ```
 
 In a standalone supplement built from this revision, set `evidence="$PWD/evidence"` and `package="$evidence/trained-still-comparison.zip"` at its root.
-Then run the same commands from `work_dir=$(mktemp -d)` onward.
+Keep the parentheses and replace the two path assignments in the command block.
 
 `counts.csv` gives both error counts by simulator and by the original Qwen alignment check.
 `exact-pairs.csv` counts deletions on the 88 identical pairs.
@@ -220,18 +236,19 @@ python3 build.py
 This command regenerates the table rows from the evidence, runs LaTeX and BibTeX, and writes the PDF and editable ZIP.
 Two runs of the command gave the same PDF and the same ZIP, byte for byte, on 7 December 2026.
 
-Check 108 values of the report against the evidence files. The script needs only the Python standard library.
+For 109 checks against the evidence, use the `paper/` folder of the repository checkout.
+The editable LaTeX archive contains only the inputs for the build. The checker needs the full repository and the Python standard library.
 
 ```sh
 python3 check_report_numbers.py
 ```
 
-It ends with `All 108 checks passed.`
+It ends with `All 109 checks passed.`
 
 ### Figures
 
 Run these commands from the paper directory. Each command writes one PDF to `figures/`.
-Two runs of every command gave the same bytes.
+Two runs with the same font files gave the same bytes. A different Liberation Sans version can change the PDF bytes and letter shapes.
 
 | Figure | File | Command |
 | --- | --- | --- |

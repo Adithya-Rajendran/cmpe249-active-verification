@@ -19,7 +19,7 @@ ROWS = [
     ("Homography\nbaseline", "Planar warp fitted\nto image edges", "DINOv2 similarity\nand obstruction rule", THREE),
     ("Dense geometry\n(VGGT)", "VGGT pose\nand depth", "The same\nDINOv2 rule", THREE),
     ("Zero-shot Qwen", "The VGGT gate", "Qwen3.5-9B reads\nviews and crops", THREE),
-    ("Fine-tuned Qwen\n(STILL)", "Pi3 box\nprojection", "STILL change score\nabove a threshold", TWO),
+    ("Fine-tuned Qwen\n(STILL)", "Pi3 box\nprojection", "Rounded STILL score\nat least 0.00071", TWO),
     ("VGGT gate\n+ STILL", "The VGGT gate", "STILL on Pi3 crops,\nsame threshold", TWO),
 ]
 
@@ -67,7 +67,7 @@ def main():
     fail_y = top - 0.24
     arrow(ax, (gx + gw / 2, top - 0.01), (gx + gw / 2, fail_y + 0.06), color=MUTED)
     ax.text(gx + gw / 2 + 0.06, top - 0.11, "fail", fontsize=SIZE, color=MUTED, style="italic", va="center")
-    ax.text(gx + gw / 2 - 0.25, fail_y, "unknown: keep the memory and look again", fontsize=SIZE,
+    ax.text(gx + gw / 2 - 0.25, fail_y, "Keep the memory. The target state is unresolved.", fontsize=SIZE,
             ha="left", va="top", color=INK)
 
     # One row per system.
