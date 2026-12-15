@@ -7,7 +7,7 @@
 - **Driver:** `tools/pipeline.py configs/pipeline/shelf_dev_v3_evidence.json --from-stage evidence`, with zero alerts from the evidence stage.
 - **Evidence:** on the GB10, from `git archive` of 694f46c. Provenance is in `runs/shelf_dev_v3_evidence/evidence_provenance.json`.
   - Every output has one record per job: 1800 random-arrangement views and 120 DES views.
-  - The outputs are in `/mnt/bench-data/datasets/cmpe249-active-verification/sim/shelf_dev_v3/evidence/`.
+  - The outputs are in `$CMPE249_DATASET_ROOT/sim/shelf_dev_v3/evidence/`.
   - Step times on the random-arrangement views: frozen v0.2.1 225 s, v0.3 2013 s (about 1.1 s per view, CPU-bound ECC).
 - **select-v4:** the same α = 0.10, grid and 60 leave-one-arrangement-out folds for every variant. The local runs are in `runs/shelf_dev_v3_evidence/select/<variant>/`.
 - **Summary:** `runs/shelf_dev_v3_evidence/summary.md` and `summary.json`, written by `tools/evidence_summary.py`.

@@ -23,6 +23,7 @@ import copy
 import hashlib
 import io
 import json
+import os
 import shutil
 import sys
 from collections.abc import Mapping
@@ -33,9 +34,11 @@ import numpy as np
 
 REPO = Path(__file__).resolve().parents[1]
 GOLDEN_PATH = REPO / "tests" / "golden" / "shelf_goldens.json"
-SIM_SHARE = Path("/mnt/bench-data/datasets/cmpe249-active-verification/sim")
-DEV60 = SIM_SHARE / "shelf_v3_geometry" / "dev60"          # the 64 shelf_v3 dev arrangements (python -m sim.arrange, make_v3.py)
-SHELF_DEV_V3 = SIM_SHARE / "shelf_dev_v3"                    # the rendered shelf_v3 dev set (isaac_batch + episodes + check_batch)
+DATASET_ROOT = os.environ.get("CMPE249_DATASET_ROOT")         # the optional data share; the share tests skip when it is unset
+# unset: a path that does not exist, so the share tests skip as they do for an offline mount
+SIM_SHARE = Path(DATASET_ROOT or "/nonexistent/CMPE249_DATASET_ROOT-unset") / "sim"
+DEV60 = SIM_SHARE / "shelf_v3_geometry" / "dev60"         # the 64 shelf_v3 dev arrangements (python -m sim.arrange, make_v3.py)
+SHELF_DEV_V3 = SIM_SHARE / "shelf_dev_v3"                 # the rendered shelf_v3 dev set (isaac_batch + episodes + check_batch)
 CONFIG = "configs/sim/arrange_shelf_v3.json"                 # spelled as make_v3 / dev60 spelled it (unhashed.config_path)
 POSITIONS = "configs/sim/positions_shelf_A.json"
 MASK = "<masked: code hash>"

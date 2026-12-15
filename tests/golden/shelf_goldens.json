@@ -18,7 +18,7 @@
  },
  "generator": {
   "config": "configs/sim/arrange_shelf_v3.json",
-  "source": "/mnt/bench-data/datasets/cmpe249-active-verification/sim/shelf_v3_geometry/dev60",
+  "source": "$CMPE249_DATASET_ROOT/sim/shelf_v3_geometry/dev60",
   "slot_list": {
    "dev": {
     "sha256": "1f6fa9d3be598ab0c8d0fcf8d2589298b461b54f3d708096dd71a0dffefe3b59",
@@ -315,7 +315,7 @@
   }
  },
  "rendered_set": {
-  "root": "/mnt/bench-data/datasets/cmpe249-active-verification/sim/shelf_dev_v3",
+  "root": "$CMPE249_DATASET_ROOT/sim/shelf_dev_v3",
   "episodes": {
    "files": {
     "jobs_refL1.json": "75916bc97a11eebe13c2181cc56f799c66c5724a7f3b43be8198e66d5e2504d9",

@@ -1,10 +1,12 @@
 """Build a development-only cue audit. Source paths never enter model inputs."""
 import hashlib
 import json
+import os
+import sys
 from pathlib import Path
 from PIL import Image, ImageDraw
 
-ROOT = Path('/mnt/bench-data/datasets/cmpe249-active-verification/sim/tabletop_dev49')
+ROOT = Path(os.environ.get('CMPE249_DATASET_ROOT') or sys.exit('set CMPE249_DATASET_ROOT to the dataset share')) / 'sim/tabletop_dev49'
 OUT = Path('runs/2026-11-16-support-audit')
 # Lexical first four complete random arrangements, independent of model results.
 IDS = ['TD5011', 'TD5012', 'TD5013', 'TD5014']

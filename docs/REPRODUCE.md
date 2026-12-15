@@ -31,8 +31,8 @@ Every command below was checked against the code (`--help` or the argparse sourc
 - **One shared data folder.** The Jetson and the GB10 must see the same data root at the same absolute path. Jobs and annotations store absolute paths.
 
 ```bash
-export DATA_ROOT=/path/to/cmpe249-active-verification   # the author used /mnt/bench-data/datasets/cmpe249-active-verification
-export SETS=$DATA_ROOT/sim
+export CMPE249_DATASET_ROOT=/path/to/cmpe249-active-verification
+export SETS=$CMPE249_DATASET_ROOT/sim
 ```
 
 ## 3. Software

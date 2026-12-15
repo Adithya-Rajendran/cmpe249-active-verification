@@ -100,9 +100,10 @@ ANNOTATION_SCHEMA = "cmpe249.evidence-annotation.v0"   # same strings as percept
 JOBS_SCHEMA = "cmpe249.evidence-jobs.v0"
 DETAIL_SCHEMA = "cmpe249.ocid-truth-detail.v0"
 MANIFEST_SCHEMA = "cmpe249.ocid-episodes-manifest.v0"
-DATA_BASE = Path("/mnt/bench-data/datasets/cmpe249-active-verification/ocid")
-DEFAULT_ROOT = DATA_BASE / "extracted" / "OCID-dataset"
-DEFAULT_OUT_BASE = DATA_BASE / "episodes"
+DATASET_ROOT = os.environ.get("CMPE249_DATASET_ROOT")   # the dataset share; the defaults below need it
+DATA_BASE = Path(DATASET_ROOT) / "ocid" if DATASET_ROOT else None
+DEFAULT_ROOT = DATA_BASE / "extracted" / "OCID-dataset" if DATA_BASE else None
+DEFAULT_OUT_BASE = DATA_BASE / "episodes" if DATA_BASE else None
 
 # ---- label encoding (verified, README)
 LABEL_NO_DEPTH = 0
@@ -562,12 +563,16 @@ def build(root: str | Path, out: str | Path, limit_sequences: int | None = None,
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(prog="public_data.ocid", description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--root", default=str(DEFAULT_ROOT), help="unpacked OCID-dataset directory")
-    ap.add_argument("--out", default=str(DEFAULT_OUT_BASE / LOADER_VERSION), help="output directory")
+    ap.add_argument("--root", default=str(DEFAULT_ROOT) if DEFAULT_ROOT else None,
+                    help="unpacked OCID-dataset directory (default: $CMPE249_DATASET_ROOT/ocid/extracted/OCID-dataset)")
+    ap.add_argument("--out", default=str(DEFAULT_OUT_BASE / LOADER_VERSION) if DEFAULT_OUT_BASE else None,
+                    help="output directory (default: $CMPE249_DATASET_ROOT/ocid/episodes/<loader_version>)")
     ap.add_argument("--limit-sequences", type=int, default=None, help="only the first N sequences (sorted)")
     ap.add_argument("--force", action="store_true",
                     help="overwrite an existing output of this loader (deletes its annotations/ and evidence/)")
     args = ap.parse_args(argv)
+    if args.root is None or args.out is None:
+        ap.error("set CMPE249_DATASET_ROOT or pass both --root and --out")
     if (Path(args.out) / "MANIFEST.json").exists() and not args.force:
         print(f"{args.out} already holds episodes (MANIFEST.json); pass --force to overwrite "
               f"(deletes its annotations/ and evidence/)", file=sys.stderr)

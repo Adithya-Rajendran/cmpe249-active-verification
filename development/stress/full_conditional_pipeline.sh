@@ -1,8 +1,9 @@
 #!/bin/bash
 # Reviewed conditional operator pipeline. It never runs a task language model.
 set -Eeuo pipefail
-root=/mnt/bench-data/datasets/cmpe249-active-verification/stress-dev-v1-20261117
-py=/home/ascent/Projects/SJSU/Fall26/CMPE249/cmpe249-active-verification/.venv/bin/python
+repo=$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)
+root="${CMPE249_DATASET_ROOT:?set CMPE249_DATASET_ROOT to the dataset share}/stress-dev-v1-20261117"
+py="${CMPE249_PYTHON:-$repo/.venv/bin/python}"
 scoring="$root/full-scoring-source-v1"
 analysis="$root/full-analysis-source-v1"
 job="$root/full-conditional-job-v1"

@@ -4,6 +4,7 @@ import argparse
 import copy
 import hashlib
 import json
+import os
 import platform
 from pathlib import Path
 import numpy as np
@@ -31,9 +32,10 @@ def historical(p):
     seeds, layouts, sources = set(), set(), []
     exclude = ROOT / p['historical_exclude']
     roots = [ROOT / root for root in p['historical_search_roots']]
-    mount = Path('/mnt/bench-data/datasets/cmpe249-active-verification/sim')
-    if not mount.is_dir():
-        raise RuntimeError('historical geometry mount unavailable')
+    dataset_root = os.environ.get('CMPE249_DATASET_ROOT')
+    mount = Path(dataset_root) / 'sim' if dataset_root else None
+    if mount is None or not mount.is_dir():
+        raise RuntimeError('historical geometry mount unavailable: set CMPE249_DATASET_ROOT')
     roots += sorted(d for d in mount.glob('*geometry') if 'test' not in d.name)
     for directory in roots:
         if not directory.exists():

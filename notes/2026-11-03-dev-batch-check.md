@@ -4,7 +4,7 @@
 
 ## What was rendered
 
-- **Set:** `/mnt/bench-data/datasets/cmpe249-active-verification/sim/shelf_dev_v1_check/` (called `ROOT` below). `shelf_dev_v0` was not touched.
+- **Set:** `$CMPE249_DATASET_ROOT/sim/shelf_dev_v1_check/` (called `ROOT` below). `shelf_dev_v0` was not touched.
 - **Arrangements:**
   - The first slot of each class in the dev slot list: SD1000 (M16-L, slot 0), SD1001 (IND28, slot 1), SD1002 (S8, slot 2), SD1005 (ycb_box, slot 5), SD1007 (M16-R, slot 7), SD1010 (white_box, slot 10).
   - The four design cases DES0 to DES3.

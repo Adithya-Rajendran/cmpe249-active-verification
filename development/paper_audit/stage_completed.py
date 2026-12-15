@@ -14,7 +14,8 @@ from pathlib import Path
 
 ROOT=Path(__file__).resolve().parents[2]
 OP=ROOT/'runs/2026-11-18-paper-audit-v1/operator'
-REMOTE='/mnt/bench-data/datasets/cmpe249-active-verification/'
+DATASET_ROOT=os.environ.get('CMPE249_DATASET_ROOT') or sys.exit('set CMPE249_DATASET_ROOT to the dataset share')
+REMOTE=DATASET_ROOT.rstrip('/')+'/'
 BASE=REMOTE+'paper-audit-v1-20261118/'
 SSH=['-o','BatchMode=yes','-o','StrictHostKeyChecking=yes']
 HOST=os.environ.get('CMPE249_CAPTURE_HOST','gb10')

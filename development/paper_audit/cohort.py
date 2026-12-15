@@ -2,6 +2,7 @@
 import argparse
 import copy
 import json
+import os
 from pathlib import Path
 from sim import arrange as A
 from development.stress import build_cohort as B
@@ -35,8 +36,9 @@ def generate(output, declaration_path, prior=None):
         ctx=A.load_context(ROOT/config); dev=ctx.config['slots']['dev']
         reserved.update(range(dev['primary_seed_start'],dev['primary_seed_start']+len(A.slot_list(ctx))))
         for values in dev['reserve'].values(): reserved.update(values)
-    mount=Path('/mnt/bench-data/datasets/cmpe249-active-verification')
-    if not mount.is_dir(): raise RuntimeError('historical dataset mount unavailable')
+    dataset_root=os.environ.get('CMPE249_DATASET_ROOT')
+    mount=Path(dataset_root) if dataset_root else None
+    if mount is None or not mount.is_dir(): raise RuntimeError('historical dataset mount unavailable: set CMPE249_DATASET_ROOT')
     for name in ('cross-sim-dev-20261117','stress-dev-v1-20261117','support-labels-dev-20261118','label-localization-dev-20261118'):
         for path in (mount/name).rglob('*.json'):
             try: item=json.loads(path.read_bytes())

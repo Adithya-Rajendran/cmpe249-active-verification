@@ -1,7 +1,7 @@
 {
   "study_id": "cross-sim-dev-v1",
   "synthetic": false,
-  "analysis_path": "/mnt/bench-data/datasets/cmpe249-active-verification/cross-sim-dev-20261117/pilot/scoring-v1/analysis.json",
+  "analysis_path": "$CMPE249_DATASET_ROOT/cross-sim-dev-20261117/pilot/scoring-v1/analysis.json",
   "analysis_sha256": "38a3918d9c5f7a519e9549ccf7396167126e8a1380baad3be3f75b8c50812fd9",
   "exporter_sha256": "0411c3c54235dbc9d3db5b361fdab37fb70b5437d8e992973c169f79e878ea90",
   "matplotlib_version": "3.5.1",

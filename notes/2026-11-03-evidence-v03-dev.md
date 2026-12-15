@@ -3,7 +3,7 @@
 **Simulation only, development data, nothing frozen.** Everything here comes from the Isaac Sim check batch (6 random arrangements and 4 design cases, 300 query views). Every choice below was made while looking at these views. They are the data the cue was built on, so they are not a test of it. The 60 dev arrangements are the real development set.
 
 **Inputs.**
-- The check batch: `/mnt/bench-data/datasets/cmpe249-active-verification/sim/shelf_dev_v1_check/` (called `ROOT` below). The primary jobs are `jobs_refL1.json` (random) and `jobs_design_refL1.json` (design), and the frozen v0.2.1 outputs are `evidence_refL1{,.diag}.jsonl` and `evidence_design_refL1{,.diag}.jsonl`.
+- The check batch: `$CMPE249_DATASET_ROOT/sim/shelf_dev_v1_check/` (called `ROOT` below). The primary jobs are `jobs_refL1.json` (random) and `jobs_design_refL1.json` (design), and the frozen v0.2.1 outputs are `evidence_refL1{,.diag}.jsonl` and `evidence_design_refL1{,.diag}.jsonl`.
 - Evidence paths are written as `RUN/...`, where `RUN` is `runs/2026-11-03-evidence-v03/` in the `cp3-evidence` worktree on the Jetson. It is gitignored and local only.
 - The analysis scripts are in `RUN/scripts/`. Labels are joined only for scoring, in `RUN/scripts/load.py`.
 

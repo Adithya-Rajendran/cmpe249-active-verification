@@ -4,7 +4,7 @@
 
 ## Datasets on the share
 
-Location: `/mnt/bench-data/datasets/cmpe249-active-verification/`, an NFS share mounted at the same path on the Jetson and the GB10. The `README.md` there gives each dataset's source, licence and citation; `manifests.json` gives every URL, size and checksum.
+Location: `$CMPE249_DATASET_ROOT/`. This is an NFS share, mounted at the same path on the Jetson and the GB10. The `README.md` there gives each dataset's source, licence and citation; `manifests.json` gives every URL, size and checksum.
 
 | Dataset | Size | Why it is here | Licence |
 |---|---|---|---|

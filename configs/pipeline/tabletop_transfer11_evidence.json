@@ -59,7 +59,7 @@
     "tau_q": 0.3,
     "tau_occ": 0.35,
     "tau_match": 0.65,
-    "source": "/home/jetson/Projects/SJSU/Fall26/CMPE249/cmpe249-active-verification/runs/shelf_dev_v3_evidence/select/v03_image/frozen_candidate.json",
+    "source": "runs/shelf_dev_v3_evidence/select/v03_image/frozen_candidate.json",
     "sha256": "4a06de0eebe407aad27b58fdfce3751460b5357924aba93a6f6830095b93b983"
    },
    "v021_image": null

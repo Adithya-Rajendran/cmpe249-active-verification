@@ -3,12 +3,14 @@ import hashlib
 import json
 import math
 import random
+import os
+import sys
 from pathlib import Path
 import numpy as np
 from PIL import Image
 
 OUT = Path('runs/2026-11-18-paper-audit-v1/scoring/controls')
-ROOT = Path('/mnt/bench-data/datasets/cmpe249-active-verification/cross-sim-dev-20261117/qualification')
+ROOT = Path(os.environ.get('CMPE249_DATASET_ROOT') or sys.exit('set CMPE249_DATASET_ROOT to the dataset share')) / 'cross-sim-dev-20261117/qualification'
 LEDGER = Path('runs/2026-11-16-support-audit-v1/ledger.json')
 
 def sha(p): return hashlib.sha256(Path(p).read_bytes()).hexdigest()

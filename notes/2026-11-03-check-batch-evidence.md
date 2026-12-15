@@ -2,7 +2,7 @@
 
 **Simulation only.** Everything here was rendered in Isaac Sim. This is a **pipeline smoke test on 6 random arrangements**; it is not a study result and selects nothing.
 
-**Input.** The checkpoint-2 check batch: `/mnt/bench-data/datasets/cmpe249-active-verification/sim/shelf_dev_v1_check/`.
+**Input.** The checkpoint-2 check batch: `$CMPE249_DATASET_ROOT/sim/shelf_dev_v1_check/`.
 - It holds one arrangement per quota slot class (SD1000 M16-L, SD1001 IND28, SD1002 S8, SD1005 ycb_box, SD1007 M16-R, SD1010 white_box) plus DES0–DES3.
 - Rendering and its checks are in [the batch note](2026-11-03-dev-batch-check.md).
 

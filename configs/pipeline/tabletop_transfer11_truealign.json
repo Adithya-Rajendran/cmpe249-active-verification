@@ -77,7 +77,7 @@
  },
  "summary": {
   "script": "tools/quality_resampling.py",
-  "v03_candidate": "/home/jetson/Projects/SJSU/Fall26/CMPE249/cmpe249-active-verification/runs/shelf_dev_v3_evidence/select/v03_image/frozen_candidate.json",
+  "v03_candidate": "runs/shelf_dev_v3_evidence/select/v03_image/frozen_candidate.json",
   "illustrative": {
    "tau_q": 0.6,
    "tau_occ": 0.3,

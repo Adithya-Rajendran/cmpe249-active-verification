@@ -91,7 +91,7 @@ class TestGenerator(unittest.TestCase):
                                  g["arrangements"][aid]["arrangement_sha256"])
 
 
-@unittest.skipUnless(HAVE_SHARE, f"needs the share ({G.SIM_SHARE})")
+@unittest.skipUnless(HAVE_SHARE, f"needs the share (set CMPE249_DATASET_ROOT; now {G.SIM_SHARE})")
 class TestShareFiles(unittest.TestCase):
     def test_dev60_arrangements_and_index(self):
         g = GOLD["generator"]

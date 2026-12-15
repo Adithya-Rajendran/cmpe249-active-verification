@@ -5,7 +5,7 @@
 **Baseline.** Frozen v0.2.1 stays the baseline. With no tags its `tag_align` returns None, so it falls back to identity: no registration, and `align_ok` False.
 
 **Paths.**
-- `ALIGN` is `/home/jetson/Projects/SJSU/Fall26/CMPE249/cmpe249-active-verification/runs/2026-11-03-evidence-v03-align/`, in the main copy, so it survives removal of the worktree.
+- `ALIGN` is `runs/2026-11-03-evidence-v03-align/`, in the main copy, so it survives removal of the worktree.
 - Scripts are in `ALIGN/scripts/`, outputs and summaries in `ALIGN/out/`.
 - Evaluation scripts ran on the GB10's CPU, from `~/cmpe249-sim/evidence_v03/align`, against a `git archive` copy of this branch in `~/cmpe249-sim/evidence_v03/cp3`. The first local-window sweeps ran on the Jetson.
 

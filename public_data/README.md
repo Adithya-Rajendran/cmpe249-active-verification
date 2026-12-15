@@ -14,7 +14,7 @@ own capture; nothing here may be used to report results.
 
 ## OCID: what the data actually looks like (checked 2026-10-23)
 
-Source: `/mnt/bench-data/datasets/cmpe249-active-verification/ocid/extracted/OCID-dataset`
+Source: `$CMPE249_DATASET_ROOT/ocid/extracted/OCID-dataset`
 (unpacked from `ocid/raw/OCID-dataset.tar.gz`). Every statement below was checked by a script over
 all 178 sequences / 2390 label frames, not taken from the paper.
 
@@ -93,7 +93,7 @@ are rare: 72 of 178 sequences have any. The split is by **arrangement** = `<set>
 shared by top and bottom: val if sha256(`ocid-split-v0|<arrangement>`) / 2^64 < 0.25. Each
 arrangement's split depends only on its own id.
 
-Output (`--out`, default `/mnt/bench-data/datasets/cmpe249-active-verification/ocid/episodes/<loader_version>/`):
+Output (`--out`, default `$CMPE249_DATASET_ROOT/ocid/episodes/<loader_version>/`):
 `annotations/<seq_key>/<frame>.json` (cmpe249.evidence-annotation.v0, one per reference frame,
 stop = camera index), `jobs.json` (cmpe249.evidence-jobs.v0), `truth.json` (episode_id ->
 visible|occluded|removed, as in pilot 2), `truth_detail.jsonl` (every recorded number) and
