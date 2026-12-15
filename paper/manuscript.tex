@@ -36,11 +36,11 @@ Suppose someone asks a service robot to fetch a box of gelatin. The robot rememb
 
 We call the component that makes this decision a \emph{verifier}. A \emph{false deletion} erases the record of an object that is still there. A robot that relies on its memory might then skip the shelf entirely. A \emph{missed removal} leaves an outdated record and might send the robot back for a box that is gone. Answering \emph{unknown} avoids the first error but leaves a real removal unresolved. We therefore count both the objects a verifier wrongly erases and the removals it finds.
 
-\emph{When does a verifier erase an object that is still there?} Our claim is that the visibility of the target separates false deletions that a geometric registration check prevents from those that it does not. We test this claim in three steps.
+\emph{When does a verifier erase an object that is still there?} Our claim is that false deletions are of two kinds, and that an extra geometric registration check removes only one of them. In our simulated tests, the check stopped a fine-tuned verifier from erasing hidden targets. A zero-shot verifier that already used such a check still erased targets in plain view. Our contributions are:
 \begin{itemize}
-  \item We render each revisit with the target kept and removed. The 88 pixel-identical pairs test whether a verifier withholds judgment when the evidence cannot distinguish the states.
-  \item We compare four verifiers on the same 1,280 decisions in two simulators and group false deletions by how much of the target was visible.
-  \item We hold the reader fixed and test an additional registration check on two further sets. We check whether preventing false deletions also costs correct detections.
+  \item \textbf{A counterfactual audit.} We render each revisit with the target kept and removed. In 88 pixel-identical pairs, a verifier that gives the same definite answer twice is wrong once.
+  \item \textbf{False deletions by visibility.} We compare four verifiers on the same 1,280 decisions in two simulators and group each false deletion by how much of the target was visible.
+  \item \textbf{The cost of the check.} We hold the reader fixed and add the registration check on two further sets, under rules written before scoring. We report the false deletions it prevented and the correct detections it cost.
 \end{itemize}
 
 This study replaces an earlier test of where the robot should look next. That test could not expose a false deletion with any order of views, so we study the single-view decision that comes first (Appendix~\ref{app:selection}).
