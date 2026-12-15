@@ -2,7 +2,7 @@
 
 Adithya Rajendran · CMPE 249 · San José State University · Fall 2026 · Solo project
 
-[Final report (PDF)](paper/Rajendran-counterfactual-scene-memory.pdf) · [Two-minute video](https://youtu.be/NNE20tp0cm4) · [LaTeX source (ZIP)](paper/Rajendran-counterfactual-scene-memory-latex.zip) · [Results and commands](#reproduce-the-reported-numbers) · [Images and original scores](https://github.com/Adithya-Rajendran/cmpe249-active-verification/releases/tag/scene-memory-audit-v1)
+[Final report (PDF)](paper/Rajendran-counterfactual-scene-memory.pdf) · [LaTeX source (ZIP)](paper/Rajendran-counterfactual-scene-memory-latex.zip) · [Results and commands](#reproduce-the-reported-numbers) · [Images and original scores](https://github.com/Adithya-Rajendran/cmpe249-active-verification/releases/tag/scene-memory-audit-v1)
 
 A robot remembers a box on a shelf. A panel now blocks its view. Should the robot erase the box from memory?
 
