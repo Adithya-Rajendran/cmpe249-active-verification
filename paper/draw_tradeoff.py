@@ -12,9 +12,9 @@ import matplotlib.pyplot as plt
 from figure_style import EVIDENCE, INK, MUTED, NAMES, RULE, TEXT_WIDTH, WRONG, CORRECT, save
 
 POINTS = [  # method, label, filled, label offset in points, horizontal alignment
-    ("homography", NAMES["homography"], True, (9, -22), "left"),
+    ("homography", NAMES["homography"], True, (3, -27), "left"),
     ("dense", NAMES["dense"], True, (8, -7), "left"),
-    ("registered_qwen", NAMES["qwen"], True, (9, -6), "left"),
+    ("registered_qwen", NAMES["qwen"], True, (12, -6), "left"),
     ("still_place", NAMES["still"], True, (4, 12), "left"),
     ("still_place_conservative", "STILL, conservative threshold", False, (7, 0), "left"),
     ("still_fused", "STILL, scene plus crop", False, (-7, 0), "right"),
@@ -36,7 +36,10 @@ def main():
         ax.annotate(f"{label}\n{y} found, {x} false", (x, y), xytext=offset, textcoords="offset points",
                     ha=ha, va="center", fontsize=7.5,
                     color=INK if filled else MUTED, fontweight="bold" if filled else "normal", linespacing=1.1,
-                    bbox=dict(boxstyle="square,pad=0.15", facecolor="white", edgecolor="none"), zorder=4)
+                    bbox=dict(boxstyle="square,pad=0.15", facecolor="white", edgecolor="none"), zorder=4,
+                    # a leader line ties the homography label to the lower of the two close markers
+                    arrowprops=dict(arrowstyle="-", color=INK, lw=0.6, shrinkA=0, shrinkB=3.5, relpos=(0.0, 1.0))
+                    if method == "homography" else None)
     ax.set_xlim(-6, 175)
     ax.set_ylim(170, 640)
     ax.set_xlabel("False deletions, of 640 kept objects")
