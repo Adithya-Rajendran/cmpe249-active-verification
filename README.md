@@ -403,10 +403,7 @@ The retrospective explains how baseline checks, access to external data and adva
 
 ## AI assistance
 
-This is a solo project. The researcher directed the work and AI assistants carried out most of it.
-The researcher wrote little of the code.
-
-The researcher chose the research question, designed the layouts, chose the measures and decision rules, and wrote the protocols for the two re-tests.
+This is a solo project. The researcher chose the research question, designed the layouts, chose the measures and decision rules, and wrote the protocols for the two re-tests.
 The researcher is responsible for every source, experimental record and claim.
 
 AI coding assistants wrote most of the software and document drafts under that direction.
