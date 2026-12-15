@@ -3,7 +3,7 @@
 **Simulation results only.** This records the checkpoint-2 review fixes to `sim/`, the `shelf_v2` generator config, and a small
 render check on the GB10. Nothing here is a result of the study. `shelf_v1` and `shelf_dev_v1_check` were not touched.
 
-Evidence lives in `/mnt/bench-data/datasets/cmpe249-active-verification/sim/` (called `SIM` below):
+Evidence lives in `$CMPE249_DATASET_ROOT/sim/` (called `SIM` below):
 `shelf_v2_geometry/` (feasibility scan and matrices, dev 60 generation, test slot list) and `shelf_dev_v2_check/` (the render check).
 Code: branch `cp2-fix-sim`, `sim/arrange.py` sha256 `63603aff...`, `sim/isaac_batch.py` `217ea28b...`, config `shelf_v2`
 (canonical-JSON sha256 `bc0e58be...`).

@@ -7,7 +7,7 @@ The researcher authorized plan corrections and changes as needed before bounded 
 
 The first eight-candidate search selected 13/60 middle-band stops for shelf and 9/60 for tabletop.
 The tabletop count missed the planned minimum of 12/60.
-Evidence: `/mnt/bench-data/datasets/cmpe249-active-verification/stress-dev-v1-20261117/geometry/summary.json` and `generation_log.json`.
+Evidence: `$CMPE249_DATASET_ROOT/stress-dev-v1-20261117/geometry/summary.json` and `generation_log.json`.
 The main reviewer independently read both the counts and the per-slot candidate records.
 
 Increase the valid-candidate cap from 8 to 32 for every slot in both environments.

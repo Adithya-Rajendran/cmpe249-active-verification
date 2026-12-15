@@ -21,7 +21,6 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 import pipeline  # noqa: E402
 
 REPO = Path(__file__).resolve().parents[1]
-SIM = "/mnt/bench-data/datasets/cmpe249-active-verification/sim"
 CONFIGS = {"shelf": "arrange_shelf_v3", "tabletop": "arrange_tabletop_v1"}
 KNOWN = {"jobs", "out", "part", "set"}
 
@@ -171,8 +170,10 @@ class TestSpecsTest(unittest.TestCase):
                 self.assertEqual(spec["remote"], "configs/pipeline/remote.test.local.json")
                 ignored = subprocess.run(["git", "-C", str(REPO), "check-ignore", "-q", spec["remote"]])
                 self.assertEqual(ignored.returncode, 0, "host details stay out of git")
-                self.assertEqual(spec["set_root"], f"{SIM}/{run}")
-                self.assertEqual(spec["generation_log"], f"{SIM}/{run}_geometry/arr/index/generation_log.json")
+                # the frozen specs keep the share path they were frozen with: check its shape, not its prefix
+                sim = spec["set_root"].removesuffix(f"/{run}")
+                self.assertTrue(sim.endswith("/sim"), spec["set_root"])
+                self.assertEqual(spec["generation_log"], f"{sim}/{run}_geometry/arr/index/generation_log.json")
                 self.assertEqual(r["script"], "render_test.py")
                 self.assertEqual(r["arrangements_dir"], f"arr_{run}")
                 self.assertEqual(r["expected"], quota_total(quota))

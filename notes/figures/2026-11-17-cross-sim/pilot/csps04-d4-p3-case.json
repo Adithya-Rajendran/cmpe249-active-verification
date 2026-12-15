@@ -23,15 +23,15 @@
   },
   "source_rgb": {
     "reference": {
-      "path": "/mnt/bench-data/datasets/cmpe249-active-verification/cross-sim-dev-20261117/pilot/mujoco-v1/CSPS04/D0/rgb/reference_P3.png",
+      "path": "$CMPE249_DATASET_ROOT/cross-sim-dev-20261117/pilot/mujoco-v1/CSPS04/D0/rgb/reference_P3.png",
       "sha256": "ad9c7f2d1935db18590ccd711ff0b14d96efaf7d780bd3b016020ac167ab0692"
     },
     "placed_present": {
-      "path": "/mnt/bench-data/datasets/cmpe249-active-verification/cross-sim-dev-20261117/pilot/mujoco-v1/CSPS04/D4/rgb/placed_present_P3.png",
+      "path": "$CMPE249_DATASET_ROOT/cross-sim-dev-20261117/pilot/mujoco-v1/CSPS04/D4/rgb/placed_present_P3.png",
       "sha256": "77cc2dbe24e3e45f94ac817959c8fc60f9c72b6583f1fafcb6d2000cf5d7849b"
     },
     "placed_removed": {
-      "path": "/mnt/bench-data/datasets/cmpe249-active-verification/cross-sim-dev-20261117/pilot/mujoco-v1/CSPS04/D4/rgb/placed_removed_P3.png",
+      "path": "$CMPE249_DATASET_ROOT/cross-sim-dev-20261117/pilot/mujoco-v1/CSPS04/D4/rgb/placed_removed_P3.png",
       "sha256": "77cc2dbe24e3e45f94ac817959c8fc60f9c72b6583f1fafcb6d2000cf5d7849b"
     }
   },
