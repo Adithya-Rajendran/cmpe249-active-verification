@@ -403,6 +403,16 @@ The retrospective explains how baseline checks, access to external data and adva
 
 ## AI assistance
 
-AI tools assisted with literature review, software, analysis and document preparation.
-The researcher must verify the sources, experimental records and final claims.
+This is a solo project. The researcher directed the work and AI assistants carried out most of it.
+The researcher wrote little of the code.
+
+The researcher chose the research question, designed the layouts, chose the measures and decision rules, and wrote the protocols for the two re-tests.
+The researcher is responsible for every source, experimental record and claim.
+
+AI coding assistants wrote most of the software and document drafts under that direction.
+Codex and Terra helped with software, simulator operation, computational review and manuscript preparation.
+Claude reviewed claims, ran the stop replay, ran the 2 December re-tests under the written protocol, and helped restructure the report.
+
+The commit history shows this openly. A commit made with an assistant carries a `Co-Authored-By` line.
+Two commits of 15 December 2026 (`7b8be26`, `e7506e4`) have Claude as the author.
 The existing submission files remain historical records of the original proposal.
