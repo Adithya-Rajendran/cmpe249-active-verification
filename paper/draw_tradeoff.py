@@ -12,8 +12,8 @@ import matplotlib.pyplot as plt
 from figure_style import EVIDENCE, INK, MUTED, NAMES, RULE, TEXT_WIDTH, WRONG, CORRECT, save
 
 POINTS = [  # method, label, filled, label offset in points, horizontal alignment
-    ("homography", NAMES["homography"], True, (7, -11), "left"),
-    ("dense", NAMES["dense"], True, (7, 7), "left"),
+    ("homography", NAMES["homography"], True, (9, -22), "left"),
+    ("dense", NAMES["dense"], True, (8, -7), "left"),
     ("registered_qwen", NAMES["qwen"], True, (9, -6), "left"),
     ("still_place", NAMES["still"], True, (4, 12), "left"),
     ("still_place_conservative", "STILL, conservative threshold", False, (7, 0), "left"),
