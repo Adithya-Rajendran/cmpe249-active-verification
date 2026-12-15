@@ -9,9 +9,8 @@
 }
 \input{result-tables}
 
-% The course accepts a separate video link in the Canvas submission.
-% Set this macro to include a clickable link in the PDF as well.
-\def\videourl{}
+% Two-minute video demo. Leave the macro empty to drop the link from the title block.
+\def\videourl{https://youtu.be/NNE20tp0cm4}
 \newcommand{\videoline}{\ifx\videourl\empty\else\\{\normalfont\small\href{\videourl}{Two-minute video demo}}\fi}
 
 \title{Flip One Object: A Counterfactual Audit of When\\
@@ -41,14 +40,14 @@ Suppose someone asks a service robot to fetch a box of gelatin. The robot rememb
 
 We call the component that makes this decision a \emph{verifier}. A \emph{false deletion} erases the record of an object that is still there. A robot that relies on its memory might then skip the shelf entirely. A \emph{missed removal} leaves an outdated record and might send the robot back for a box that is gone. Answering \emph{unknown} avoids the first error but leaves a real removal unresolved. We therefore count both the objects a verifier wrongly erases and the removals it finds.
 
-\emph{When does a verifier erase an object that is still there?} Our claim is that separating errors by target visibility reveals which false deletions a geometric check can prevent. We test this claim in three steps.
+\emph{When does a verifier erase an object that is still there?} Our claim is that the visibility of the target separates false deletions that a geometric registration check prevents from those that it does not. We test this claim in three steps.
 \begin{itemize}
   \item We render each revisit with the target kept and removed. The 88 pixel-identical pairs test whether a verifier withholds judgment when the evidence cannot distinguish the states.
   \item We compare four verifiers on the same 1,280 decisions in two simulators and group false deletions by how much of the target was visible.
   \item We hold the reader fixed and test an additional registration check on two further sets. We check whether preventing false deletions also costs correct detections.
 \end{itemize}
 
-We first asked where a robot should look next. On 200 simulated arrangements, a learned view ranker and an untrained left-or-right rule each found 336 of 400 removals. Even the best order in hindsight found only 343. More importantly, the stopping rule required two clear misses to delete an object. None of the 800 kept episodes contained two such misses across all five views (Appendix~\ref{app:selection}). No ordering could expose a false deletion. We turned to the decision that comes before choosing another view.
+This study replaces an earlier test of where the robot should look next. That test could not expose a false deletion with any order of views, so we study the single-view decision that comes first (Appendix~\ref{app:selection}).
 
 \section{Related work}
 \label{sec:related}
