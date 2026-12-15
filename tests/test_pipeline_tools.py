@@ -158,8 +158,23 @@ class TestEvidenceJobs(unittest.TestCase):
         with self.assertRaises(SystemExit):                         # downstream readers refuse it too
             provenance.output(a, "{out}/v_refL1.jsonl")
 
+    def wait_for_job_exit(self, run_dir: str) -> None:
+        """The job script writes its rc file just before it exits. Wait until its process is gone, so that the next
+        probe cannot see the finished job as still running."""
+        (pid_file,) = (self.t / "remote_run").glob("*.pid")
+        pid = int(pid_file.read_text())
+        deadline = time.time() + 10
+        while time.time() < deadline:
+            try:
+                os.kill(pid, 0)
+            except ProcessLookupError:
+                return
+            time.sleep(0.05)
+        self.fail(f"the job of {run_dir} (pid {pid}) did not exit")
+
     def test_deleting_the_output_dir_relaunches_a_finished_job(self) -> None:
         a = self.run_job("A", "run_a")
+        self.wait_for_job_exit("run_a")
         Path(a["outputs"].popitem()[0]).unlink()
         Path(a["out"], "provenance.json").unlink()
         Path(a["out"]).rmdir()

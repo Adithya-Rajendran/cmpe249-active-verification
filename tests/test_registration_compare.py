@@ -79,6 +79,7 @@ class TestScore(unittest.TestCase):
                             c0_timing=None, cand_timing=None, original_c0=None)
         return rc.score(a)
 
+    @unittest.skipUnless(rc.CANDIDATE.exists(), "needs the pinned shelf candidate in the untracked run folder")
     def test_criteria(self):
         # C0: removed L1 refused (identity, quality 0); every other view on the truth
         def c0(e):
@@ -105,6 +106,7 @@ class TestScore(unittest.TestCase):
         self.assertTrue(L2["criteria"]["5_common_geometry"])
         self.assertTrue(o["pass"])
 
+    @unittest.skipUnless(rc.CANDIDATE.exists(), "needs the pinned shelf candidate in the untracked run folder")
     def test_a_present_clear_miss_or_lost_yield_fails(self):
         def c0(e):
             return T5, None, (0.2 if "removed" in e else 0.9), 0.9, 0.1

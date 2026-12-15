@@ -2,7 +2,7 @@
 
 Adithya Rajendran · CMPE 249 · San José State University · Fall 2026 · Solo project
 
-[Final report (PDF)](paper/Rajendran-counterfactual-scene-memory.pdf) · [LaTeX source (ZIP)](paper/Rajendran-counterfactual-scene-memory-latex.zip) · [Results and commands](#reproduce-the-reported-numbers) · [Images and original scores](https://github.com/Adithya-Rajendran/cmpe249-active-verification/releases/tag/scene-memory-audit-v1)
+[Final report (PDF)](paper/Rajendran-counterfactual-scene-memory.pdf) · [Two-minute video](https://youtu.be/NNE20tp0cm4) · [LaTeX source (ZIP)](paper/Rajendran-counterfactual-scene-memory-latex.zip) · [Results and commands](#reproduce-the-reported-numbers) · [Images and original scores](https://github.com/Adithya-Rajendran/cmpe249-active-verification/releases/tag/scene-memory-audit-v1)
 
 A robot remembers a box on a shelf. A panel now blocks its view. Should the robot erase the box from memory?
 
@@ -272,6 +272,9 @@ The run used a local clone of `aa8c392` with the submission changes and the pack
 Four tests needed the data share, three needed local run files and one needed CUDA, weights and a camera image.
 Three optional checks require `CMPE249_GOLDEN_SLOW=1`.
 
+On 15 December 2026 a fresh clone of `b4ffc64` on an x86 computer ran 1,023 tests in 126 seconds.
+It reported no failures and 14 skips. That computer had no data share, no local run files and no GPU.
+
 The shelf tests still check the generator and renderer when the data share is offline.
 Only the tests in `TestShareFiles` need that share.
 `tests/test_pipeline_test_specs.py` only compares the share path as text.
@@ -375,47 +378,9 @@ The same researcher designed the layouts, chose the evaluation rules and scored 
 | [Label audit](notes/2026-11-16-development-support-audit.md) | Support labels, ambiguous fragments and review limits |
 | [Development pilot](notes/2026-11-16-development-pilot.md) | Completed runs, failed baseline qualification and next decisions |
 
-## Earlier development
+## Earlier studies
 
-Early physical-camera photos checked the capture setup. The final evaluation used simulation images throughout.
-
-The first study tested camera view selection. That study is complete, with important limits in its design.
-The final study tested whether the images support a decision about a remembered object.
-The first development pilot is complete. Its model verifier failed an obvious kept-target control.
-
-The camera-displacement run is complete. Guard controls recover many abstentions without added physical errors.
-AI support judgments remain provisional after qualification and a repeated audit.
-
-The paired pilot tested 1,200 queries in Isaac Sim and MuJoCo. The wider alignment guard gave 803 correct answers and one false removal.
-RGB geometry resolved all 25 clear tabletop removals at the largest displacement in each simulator.
-It made two new false removals in one shelf setup. The declared rule ends this version.
-
-In a separate label pilot, Terra identified all four partly visible kept objects per simulator.
-It abstained on all four partly occluded removals in each simulator and failed qualification.
-
-On four fresh layouts, asking Terra to locate the object first recovered two partial removals in MuJoCo and zero in Isaac.
-Only MuJoCo passed qualification.
-The fixed-camera calibration detected every parked-blocker change and missed its required partial yield in both engines.
-
-The final study measured simulator outcomes. Physical-camera transfer and general visual support on unequal images remain unmeasured.
-
-## Earlier view-selection study
-
-The [completed study](https://github.com/Adithya-Rajendran/cmpe249-active-verification/tree/b81ded23d6710bf792e96ac53b5104fce6b177a1) ended at `b81ded2`.
-The historical tag `simulation-freeze-1` identifies the [original freeze commit](https://github.com/Adithya-Rajendran/cmpe249-active-verification/tree/6d0ed94a73a20ff41549a2383b07f0358bf69ad9).
-The later audit does not replace its results.
-
-| Record | Purpose |
-| --- | --- |
-| [Frozen results](notes/2026-11-06-test-results.md) | Original declared comparisons |
-| [Post-hoc review](notes/2026-11-12-posthoc-review.md) | Later analyses and interpretation limits |
-| [Historical freeze](docs/FREEZE.md) | Original manifest and runbook |
-| [Freeze addenda](docs/FREEZE_ADDENDA.md) | Exceptions, later analyses and closure |
-| [Historical experiment plan](docs/EXPERIMENT_PLAN.md) | Original study only |
-| [Historical reproduction guide](docs/REPRODUCE.md) | Original software and data pipeline |
-| [Document snapshots](docs/archive/2026-11-16-reset/ARCHIVE.md) | Previous README and proposal |
-
-The later project treated the earlier test data as development evidence.
+The development pilots and the earlier view-selection study are in the [document guide](docs/README.md#earlier-development).
 
 ## Existing software
 

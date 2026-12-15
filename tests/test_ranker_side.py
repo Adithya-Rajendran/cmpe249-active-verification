@@ -514,10 +514,12 @@ class ValidationTest(unittest.TestCase):
         y = (X[:, 0] + np.random.default_rng(2).normal(size=60) > 0).astype(float)
         arr = tuple(f"A{i % 6 + 1}" for i in range(60))
         rows = rk.Rows(X, y, np.full(60, 0.1), arr, ("a", "b"))
-        every = [f"A{i}" for i in range(7)]       # A0 has no row; it sorts first, so it shifts every later fold
+        # A15 has no row. It sorts second, so A6 moves to its fold and A5 joins A1. A rowless arrangement that sorts
+        # first only renames the folds (the same groups of rows), so its losses can match bit for bit.
+        every = sorted([f"A{i}" for i in range(1, 7)] + ["A15"])
         with_rowless = rk.fit_with_selection(rows, every)
         self.assertEqual((with_rowless.n_training_arrangements, with_rowless.n_arrangements_with_rows), (7, 6))
-        self.assertEqual(with_rowless.inner_folds_skipped, 0)        # A0 shares its fold with A5
+        self.assertEqual(with_rowless.inner_folds_skipped, 0)        # A15 shares its fold with A6
         self.assertNotEqual(with_rowless.inner_logloss, rk.fit_with_selection(rows).inner_logloss)
         with self.assertRaises(ValueError):
             rk.fit_with_selection(rows, every[:5])                   # rows of arrangements outside the training set
